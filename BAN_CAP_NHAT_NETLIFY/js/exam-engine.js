@@ -247,7 +247,10 @@
     const up = raw.toUpperCase();
     const compact = up.replace(/[^A-Z0-9]/g, '');
 
-    // Ưu tiên nhận diện chính xác Đề ôn tập TK 3.4, KKTX 3.3 và 3.2 trước KTTX 3 để tránh nhầm lẫn
+    // Ưu tiên nhận diện chính xác Đề ôn tập TX 3.5, TK 3.4, KKTX 3.3 và 3.2 trước KTTX 3 để tránh nhầm lẫn
+    if (compact.includes('12KTTX35') || compact.includes('KTTX35') || compact.includes('KKTX35') || compact.includes('TX35') || compact.includes('TK35')) {
+      if (allDb['12_KTTX3_5_VEC']) return '12_KTTX3_5_VEC';
+    }
     if (compact.includes('12KTTX34') || compact.includes('KTTX34') || compact.includes('KKTX34') || compact.includes('TK34')) {
       if (allDb['12_KTTX3_4_VEC']) return '12_KTTX3_4_VEC';
     }
@@ -281,6 +284,7 @@
 
     if (titleHint) {
       const t = String(titleHint).toUpperCase();
+      if ((t.includes('3.5') || t.includes('TX 3.5') || t.includes('TK 3.5') || t.includes('KKTX 3.5') || t.includes('KTTX 3.5')) && allDb['12_KTTX3_5_VEC']) return '12_KTTX3_5_VEC';
       if ((t.includes('3.4') || t.includes('TK 3.4') || t.includes('KKTX 3.4') || t.includes('KTTX 3.4')) && allDb['12_KTTX3_4_VEC']) return '12_KTTX3_4_VEC';
       if ((t.includes('3.3') || t.includes('KKTX 3.3') || t.includes('KTTX 3.3')) && allDb['12_KTTX3_3_VEC']) return '12_KTTX3_3_VEC';
       if ((t.includes('3.2') || t.includes('KKTX 3.2') || t.includes('KTTX 3.2')) && allDb['12_KTTX3_2_VEC']) return '12_KTTX3_2_VEC';

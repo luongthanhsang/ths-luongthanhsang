@@ -3372,8 +3372,8 @@
 
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="js/quiz-data.js?v=20261128_01"></script>
-  <script src="js/exam-engine.js?v=20261128_01"></script>
+  <script src="js/quiz-data.js?v=20261128_02"></script>
+  <script src="js/exam-engine.js?v=20261128_02"></script>
   <script src="js/script.js"></script>
   <script>
     // SCRIPT QUẢN LÝ GIAO DIỆN GIAO BÀI (TEACHER VIEW) - NÂNG CẤP 3 DẠNG THỨC CHUẨN
@@ -4073,6 +4073,51 @@
           ],
           part3: []
         },
+        "12_KTTX3_5_VEC": {
+          id: "12_KTTX3_5_VEC",
+          config: {
+            title: "Đề ôn tập TX 3.5",
+            school: "Trường THPT Nguyễn Văn Thoại - Sở GD&ĐT An Giang",
+            grade: "12",
+            timeLimitMinutes: 15,
+            totalQuestions: 8,
+            maxScore: 10.0
+          },
+          part1: [
+            { id: 1, question: "Trong không gian với hệ tọa độ $Oxyz$, cho hai vectơ $\\vec{u} = (-3;\\; 5;\\; 1)$ và $\\vec{v} = (2;\\; -4;\\; 6)$. Tìm tọa độ của vectơ hiệu $\\vec{w} = \\vec{u} - \\vec{v}$.", options: [{ id: "A", text: "$(-1;\\; 1;\\; 7)$" }, { id: "B", text: "$(5;\\; -9;\\; 5)$" }, { id: "C", text: "$(-5;\\; 9;\\; -5)$" }, { id: "D", text: "$(-5;\\; 1;\\; -5)$" }], correctAnswer: "C" },
+            { id: 2, question: "Trong không gian với hệ tọa độ $Oxyz$, cho vectơ $\\vec{a} = (3;\\; -2;\\; 4)$. Tọa độ của vectơ $\\vec{b} = 4\\vec{a}$ là:", options: [{ id: "A", text: "$(12;\\; -8;\\; 16)$" }, { id: "B", text: "$(12;\\; 8;\\; 16)$" }, { id: "C", text: "$(-12;\\; 8;\\; -16)$" }, { id: "D", text: "$(7;\\; 2;\\; 8)$" }], correctAnswer: "A" },
+            { id: 3, question: "Trong không gian với hệ tọa độ $Oxyz$, cho hai vectơ $\\vec{u} = (-1;\\; 5;\\; -4)$ và $\\vec{v} = (6;\\; 2;\\; 3)$. Giá trị của tích vô hướng $\\vec{u} \\cdot \\vec{v}$ bằng:", options: [{ id: "A", text: "$8$" }, { id: "B", text: "$-8$" }, { id: "C", text: "$16$" }, { id: "D", text: "$-28$" }], correctAnswer: "B" },
+            { id: 4, question: "Trong không gian với hệ tọa độ $Oxyz$, cho điểm đầu $E(-2;\\; 4;\\; -3)$ và điểm cuối $F(3;\\; -1;\\; 5)$. Tọa độ của vectơ $\\vec{EF}$ là:", options: [{ id: "A", text: "$(-5;\\; 5;\\; -8)$" }, { id: "B", text: "$(1;\\; 3;\\; 2)$" }, { id: "C", text: "$(5;\\; 3;\\; 2)$" }, { id: "D", text: "$(5;\\; -5;\\; 8)$" }], correctAnswer: "D" },
+            { id: 5, question: "Trong không gian với hệ tọa độ $Oxyz$, cho hai điểm $P(7;\\; -4;\\; 9)$ và $Q(-1;\\; 8;\\; -3)$. Tọa độ trung điểm $I$ của đoạn thẳng $PQ$ là:", options: [{ id: "A", text: "$I(6;\\; 4;\\; 6)$" }, { id: "B", text: "$I(3;\\; 2;\\; 3)$" }, { id: "C", text: "$I(4;\\; -6;\\; 6)$" }, { id: "D", text: "$I(3;\\; -2;\\; 3)$" }], correctAnswer: "B" },
+            { id: 6, question: "Trong không gian với hệ tọa độ $Oxyz$, cho điểm $A(6;\\; -5;\\; -8)$. Tọa độ hình chiếu vuông góc $H$ của điểm $A$ lên trục cao $Oz$ là:", options: [{ id: "A", text: "$H(6;\\; -5;\\; 0)$" }, { id: "B", text: "$H(0;\\; -5;\\; 0)$" }, { id: "C", text: "$H(0;\\; 0;\\; -8)$" }, { id: "D", text: "$H(6;\\; 0;\\; -8)$" }], correctAnswer: "C" }
+          ],
+          part2: [
+            {
+              id: 1,
+              topic: "Tọa độ vectơ, độ dài, góc và cực trị độ dài tổng hợp vectơ trên (Oyz)",
+              question: "Trong không gian với hệ tọa độ $Oxyz$, cho ba điểm $A(1;\\; -1;\\; 2)$, $B(2;\\; 1;\\; 1)$ và $C(0;\\; 1;\\; 5)$. Xét tính đúng hoặc sai của các khẳng định sau:",
+              items: [
+                { id: "a", text: "Tọa độ của vectơ $\\vec{AB}$ là $(1;\\; 2;\\; -1)$ và độ dài đoạn thẳng $AB = \\sqrt{6}$.", correct: true },
+                { id: "b", text: "Độ dài đoạn thẳng $AC$ bằng $\\sqrt{10}$.", correct: false },
+                { id: "c", text: "Hai vectơ $\\vec{AB}$ và $\\vec{AC}$ vuông góc với nhau.", correct: true },
+                { id: "d", text: "Giả sử $N(a;\\; b;\\; c)$ thuộc mặt phẳng $(Oyz)$ sao cho độ dài vectơ $\\vec{v} = 2\\vec{AN} + 3\\vec{BN} + 7\\vec{NC}$ đạt giá trị nhỏ nhất. Khi đó $a + b - c = -11$.", correct: true }
+              ]
+            },
+            {
+              id: 2,
+              topic: "Hệ tọa độ Oxyz gắn vào hình chóp S.ABCD có đáy là hình thoi",
+              question: "Trong không gian với hệ tọa độ $Oxyz$, cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi tâm $O$ với hai đường chéo $AC = 6$ và $BD = 8$. Cạnh bên $SO$ vuông góc với mặt phẳng đáy $(ABCD)$ và $SO = 6$. Chọn hệ trục tọa độ $Oxyz$ có gốc là $O$, tia $Ox$ trùng tia $OA$, tia $Oy$ trùng tia $OB$, và tia $Oz$ trùng tia $OS$ (như hình vẽ bên dưới). Xét tính đúng hoặc sai của các khẳng định sau:",
+              svg: (typeof SVG_TOAN12_KTTX3_5_CHOPTHOI !== 'undefined' ? SVG_TOAN12_KTTX3_5_CHOPTHOI : ''),
+              items: [
+                { id: "a", text: "Tọa độ của các đỉnh $A, B, S$ lần lượt là $A(3;\\; 0;\\; 0)$, $B(0;\\; 4;\\; 0)$ và $S(0;\\; 0;\\; 6)$.", correct: true },
+                { id: "b", text: "Tọa độ trọng tâm $G$ của tam giác $SBC$ là $G(-1;\\; 1;\\; 2)$.", correct: false },
+                { id: "c", text: "Độ dài các cạnh bên của hình chóp là $SA = 3\\sqrt{5}$ và $SB = 2\\sqrt{13}$.", correct: true },
+                { id: "d", text: "Hai vectơ $\\vec{SA}$ và $\\vec{SC}$ vuông góc với nhau.", correct: false }
+              ]
+            }
+          ],
+          part3: []
+        },
         "12_BGD_0110": {
           id: "12_BGD_0110",
           config: {
@@ -4179,8 +4224,8 @@
 
         let keys = Object.keys(db);
 
-        // Ưu tiên đưa các đề kiểm tra quan trọng lên đầu: TX1, KTTX3 và Đề ôn tập KKTX 3.2, 3.3, TK 3.4
-        const priorityOrder = ['12_KTTX3_4_VEC', '12_TX1_TOAN', '12_TX1_HAMSO', '12_KTTX3_VEC', '12_KTTX3_2_VEC', '12_KTTX3_3_VEC'];
+        // Ưu tiên đưa các đề kiểm tra quan trọng lên đầu: TX 3.5, TK 3.4, TX1, KTTX3 và Đề ôn tập KKTX 3.2, 3.3
+        const priorityOrder = ['12_KTTX3_5_VEC', '12_KTTX3_4_VEC', '12_TX1_TOAN', '12_TX1_HAMSO', '12_KTTX3_VEC', '12_KTTX3_2_VEC', '12_KTTX3_3_VEC'];
         keys.sort((a, b) => {
           const idxA = priorityOrder.indexOf(a);
           const idxB = priorityOrder.indexOf(b);
@@ -4217,7 +4262,7 @@
           const durMin = cfg.timeLimitMinutes || 15;
           const grade = cfg.grade || '12';
           const isTx1 = (k === '12_TX1_TOAN' || k === '12_TX1_HAMSO');
-          const isMatrixMatch = (k === '12_KTTX3_VEC' || k === '12_KTTX3_2_VEC' || k === '12_KTTX3_3_VEC' || k === '12_KTTX3_4_VEC' || isTx1);
+          const isMatrixMatch = (k === '12_KTTX3_VEC' || k === '12_KTTX3_2_VEC' || k === '12_KTTX3_3_VEC' || k === '12_KTTX3_4_VEC' || k === '12_KTTX3_5_VEC' || isTx1);
 
           return `
             <div class="anti-quiz-card" style="${isMatrixMatch ? 'border-left: 4px solid #059669; background: #f0fdf4;' : ''}" onclick="selectAntiQuizAndOpenConfig('${k}')">

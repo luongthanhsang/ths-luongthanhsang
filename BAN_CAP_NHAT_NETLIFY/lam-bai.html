@@ -1274,8 +1274,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/quiz-data.js?v=20261128_01"></script>
-  <script src="js/exam-engine.js?v=20261128_01"></script>
+  <script src="js/quiz-data.js?v=20261128_02"></script>
+  <script src="js/exam-engine.js?v=20261128_02"></script>
   <script>
     // LOGIC PHÒNG THI ONLINE CHO HỌC SINH - 3 DẠNG THỨC + TỰ ĐỘNG HOÁN VỊ ĐỀ & ĐÁP ÁN
     (function() {
@@ -1597,7 +1597,9 @@
         }
         if (!quiz && examData && examData.title) {
           const t = examData.title.toUpperCase();
-          if (t.includes('3.4') || t.includes('TK 3.4') || t.includes('KKTX 3.4') || t.includes('KTTX 3.4')) {
+          if (t.includes('3.5') || t.includes('TX 3.5') || t.includes('TK 3.5') || t.includes('KKTX 3.5') || t.includes('KTTX 3.5')) {
+            quiz = secretDb['12_KTTX3_5_VEC'] || publicDb['12_KTTX3_5_VEC'];
+          } else if (t.includes('3.4') || t.includes('TK 3.4') || t.includes('KKTX 3.4') || t.includes('KTTX 3.4')) {
             quiz = secretDb['12_KTTX3_4_VEC'] || publicDb['12_KTTX3_4_VEC'];
           } else if (t.includes('3.3') || t.includes('KKTX 3.3') || t.includes('KTTX 3.3')) {
             quiz = secretDb['12_KTTX3_3_VEC'] || publicDb['12_KTTX3_3_VEC'];
