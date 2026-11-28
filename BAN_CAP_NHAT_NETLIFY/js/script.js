@@ -548,8 +548,8 @@ function renderDocuments() {
 
         <div>
           <div class="doc-meta-info">
-            <span><i class="fa-regular fa-file"></i> ${doc.pages} trang</span>
-            <span><i class="fa-solid fa-hard-drive"></i> ${doc.size}</span>
+            ${doc.pages ? `<span><i class="fa-regular fa-file"></i> ${doc.pages} trang</span>` : `<span><i class="fa-regular fa-file-pdf"></i> Tài liệu PDF</span>`}
+            ${doc.size ? `<span><i class="fa-solid fa-hard-drive"></i> ${doc.size}</span>` : ''}
             <span><i class="fa-regular fa-calendar"></i> ${doc.date}</span>
             <span class="doc-downloads-meta"><i class="fa-solid fa-cloud-arrow-down" style="color: #0284c7;"></i> <strong id="dl-count-${doc.id}">${((doc.downloads || 950) + (parseInt(localStorage.getItem("ths_sang_doc_dl_" + doc.id), 10) || 0)).toLocaleString("vi-VN")}</strong> lượt tải</span>
           </div>

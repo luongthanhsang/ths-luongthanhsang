@@ -568,6 +568,38 @@ const DOCUMENTS_DATA = [
     tag: "Chuyên đề 8 (Nguyên lý Dirichlet)"
   },
   {
+    id: "doc-hsg-sang-09",
+    group: "hsg",
+    grade: "all",
+    category: "hsg",
+    title: "Tài liệu Ôn thi HSG THPT | Chuyên đề 9: Dãy số (Bồi dưỡng HSG 2026 - 2027)",
+    description: "Tài liệu bồi dưỡng đội tuyển Học sinh giỏi Toán THPT năm học 2026 - 2027 do ThS. Lương Thanh Sáng biên soạn: Hệ thống kiến thức trọng tâm và bài tập chọn lọc chuyên đề Dãy số — từ phương pháp xác định số hạng tổng quát dãy truy hồi, xét tính đơn điệu và bị chặn, tìm giới hạn dãy số đến kỹ thuật xử lý bài toán dãy số nâng cao trích từ các đề thi HSG cấp Tỉnh và chọn đội tuyển.",
+    pages: null,
+    size: "Google Drive PDF",
+    type: "pdf",
+    date: "28/11/2026",
+    downloads: 120,
+    previewUrl: "https://drive.google.com/file/d/1atZefjOVkklQzHl7-ewCclTU6AUeIyEd/preview",
+    downloadUrl: "https://drive.google.com/file/d/1atZefjOVkklQzHl7-ewCclTU6AUeIyEd/view?usp=sharing",
+    tag: "Chuyên đề 9 (Dãy số BDHSG 26-27)"
+  },
+  {
+    id: "doc-hsg-sang-10",
+    group: "hsg",
+    grade: "all",
+    category: "hsg",
+    title: "Tài liệu Ôn thi HSG THPT | Chuyên đề 10: Hình học phẳng (Bồi dưỡng HSG)",
+    description: "Tài liệu bồi dưỡng đội tuyển Học sinh giỏi Toán THPT do ThS. Lương Thanh Sáng biên soạn: Chuyên đề Hình học phẳng nâng cao — tổng hợp phương pháp giải toán hình học thuần túy, góc nội tiếp, tứ giác nội tiếp, phương tích – trục đẳng phương, các định lý cổ điển (Ceva, Menelaus, Simson, Euler) và bài toán đồng quy, thẳng hàng, cực trị hình học trong đề thi HSG các cấp.",
+    pages: null,
+    size: "Google Drive PDF",
+    type: "pdf",
+    date: "28/11/2026",
+    downloads: 115,
+    previewUrl: "https://drive.google.com/file/d/1G5OTzPCFSwKGf3gV2i1MSiQVugvINXQH/preview",
+    downloadUrl: "https://drive.google.com/file/d/1G5OTzPCFSwKGf3gV2i1MSiQVugvINXQH/view?usp=sharing",
+    tag: "Chuyên đề 10 (Hình học phẳng HSG)"
+  },
+  {
     id: "doc-hsg-02",
     group: "hsg",
     grade: "all",
