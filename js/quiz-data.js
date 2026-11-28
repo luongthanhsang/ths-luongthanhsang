@@ -5776,6 +5776,358 @@ const EXAM_12_KTTX3_3_VEC = {
   part3: []
 };
 
+// ==================== ĐỀ ÔN TẬP TK 3.4 (CẤU TRÚC TK 3.3 - HÌNH LĂNG TRỤ TAM GIÁC ĐỀU & TỐI ƯU VECTƠ) ====================
+const SVG_TOAN12_KTTX3_4_LANGTRU = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" class="tikz-svg" style="max-width: 100%; height: auto; display: block; margin: 14px auto; background: #ffffff; border-radius: 10px; border: 1px solid #cbd5e1; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+  <defs>
+    <marker id="arrow-tk34-axis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+
+  <!-- Ký hiệu góc vuông tại H và trung điểm HB = HC -->
+  <polyline points="208,302 222,302 234,290" fill="none" stroke="#0284c7" stroke-width="1.3"/>
+  <polyline points="220,275 233,275 233,290" fill="none" stroke="#0284c7" stroke-width="1.3"/>
+  <line x1="162" y1="285" x2="168" y2="295" stroke="#475569" stroke-width="1.5"/>
+  <line x1="272" y1="285" x2="278" y2="295" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- Các đường khuất: cạnh BC đáy dưới, trung tuyến HA (Ox trong), phần trục Oz sau mặt trước -->
+  <line x1="110" y1="290" x2="330" y2="290" stroke="#475569" stroke-width="2" stroke-dasharray="5,4"/>
+  <line x1="220" y1="290" x2="165" y2="345" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="220" y1="290" x2="220" y2="115" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,4"/>
+
+  <!-- Trục tọa độ Ox, Oy, Oz -->
+  <line x1="165" y1="345" x2="115" y2="392" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow-tk34-axis)"/>
+  <text x="97" y="394" font-family="Times New Roman, serif" font-size="18" font-style="italic" font-weight="bold" fill="#0284c7">x</text>
+
+  <line x1="220" y1="290" x2="425" y2="290" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow-tk34-axis)"/>
+  <text x="434" y="295" font-family="Times New Roman, serif" font-size="18" font-style="italic" font-weight="bold" fill="#0284c7">y</text>
+
+  <line x1="220" y1="115" x2="220" y2="38" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow-tk34-axis)"/>
+  <text x="228" y="45" font-family="Times New Roman, serif" font-size="18" font-style="italic" font-weight="bold" fill="#0284c7">z</text>
+
+  <!-- Các cạnh nhìn thấy của lăng trụ đứng tam giác đều ABC.A'B'C' -->
+  <line x1="165" y1="345" x2="110" y2="290" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="165" y1="345" x2="330" y2="290" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="110" y1="290" x2="110" y2="115" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="165" y1="345" x2="165" y2="170" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="330" y1="290" x2="330" y2="115" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="110" y1="115" x2="330" y2="115" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="110" y1="115" x2="165" y2="170" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="165" y1="170" x2="330" y2="115" stroke="#0f172a" stroke-width="2.2"/>
+
+  <!-- Điểm H và các đỉnh -->
+  <circle cx="220" cy="290" r="3.8" fill="#0284c7"/>
+  <text x="226" y="309" font-family="Times New Roman, serif" font-size="15" font-style="italic" font-weight="bold" fill="#0284c7">H ≡ O</text>
+
+  <circle cx="165" cy="345" r="3.6" fill="#0f172a"/>
+  <text x="174" y="362" font-family="Times New Roman, serif" font-size="17" font-style="italic" font-weight="bold" fill="#0f172a">A</text>
+
+  <circle cx="110" cy="290" r="3.6" fill="#0f172a"/>
+  <text x="90" y="294" font-family="Times New Roman, serif" font-size="17" font-style="italic" font-weight="bold" fill="#0f172a">B</text>
+
+  <circle cx="330" cy="290" r="3.6" fill="#0f172a"/>
+  <text x="337" y="284" font-family="Times New Roman, serif" font-size="17" font-style="italic" font-weight="bold" fill="#0f172a">C</text>
+
+  <circle cx="165" cy="170" r="3.6" fill="#0f172a"/>
+  <text x="145" y="182" font-family="Times New Roman, serif" font-size="17" font-style="italic" font-weight="bold" fill="#0f172a">A'</text>
+
+  <circle cx="110" cy="115" r="3.6" fill="#0f172a"/>
+  <text x="88" y="114" font-family="Times New Roman, serif" font-size="17" font-style="italic" font-weight="bold" fill="#0f172a">B'</text>
+
+  <circle cx="330" cy="115" r="4.2" fill="#dc2626"/>
+  <text x="338" y="112" font-family="Times New Roman, serif" font-size="17" font-style="italic" font-weight="bold" fill="#dc2626">C'</text>
+
+  <!-- Kích thước -->
+  <text x="92" y="206" font-family="'Be Vietnam Pro', sans-serif" font-size="13" font-weight="bold" fill="#0369a1">5</text>
+  <text x="255" y="334" font-family="'Be Vietnam Pro', sans-serif" font-size="13" font-weight="bold" fill="#0369a1">4</text>
+</svg>`;
+
+const EXAM_12_KTTX3_4_VEC = {
+  id: "12_KTTX3_4_VEC",
+  config: {
+    title: "Đề ôn tập TK 3.4",
+    school: "Trường THPT Nguyễn Văn Thoại - Sở GD&ĐT An Giang",
+    schoolYear: "2026 - 2027",
+    teacher: "ThS. Lương Thanh Sáng (Tổ trưởng chuyên môn)",
+    timeLimitMinutes: 15,
+    totalQuestions: 8,
+    maxScore: 10.0,
+    grade: "12",
+    modes: {
+      all: { time: 15, label: "15 phút (Cả đề thi gồm 2 phần - 8 câu)", count: 8 },
+      part1: { time: 10, label: "10 phút (Phần I: 6 câu trắc nghiệm - 6.0 điểm)", count: 6 },
+      part2: { time: 8, label: "8 phút (Phần II: 2 câu Đúng / Sai - 4.0 điểm)", count: 2 }
+    }
+  },
+
+  // PHẦN I: (6.0 ĐIỂM) 6 CÂU TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN
+  part1: [
+    {
+      id: 1,
+      part: "I",
+      grade: "12",
+      topic: "Hiệu của hai vectơ trong không gian Oxyz",
+      question: "Trong không gian với hệ tọa độ $Oxyz$, cho hai vectơ $\\vec{u} = (4;\\; -3;\\; 2)$ và $\\vec{v} = (-1;\\; 5;\\; 6)$. Tìm tọa độ của vectơ hiệu $\\vec{w} = \\vec{u} - \\vec{v}$.",
+      svg: "",
+      options: [
+        { id: "A", text: "$(3;\\; 2;\\; 8)$" },
+        { id: "B", text: "$(5;\\; -8;\\; -4)$" },
+        { id: "C", text: "$(-5;\\; 8;\\; 4)$" },
+        { id: "D", text: "$(5;\\; 2;\\; -4)$" }
+      ],
+      correctAnswer: "B",
+      explanation: `
+<div class="solution-step">
+  <strong>Lời giải chi tiết từ ThS. Lương Thanh Sáng:</strong>
+  <p>Tọa độ hiệu của hai vectơ $\\vec{u} = (x_1;\\; y_1;\\; z_1)$ và $\\vec{v} = (x_2;\\; y_2;\\; z_2)$ là:</p>
+  <div style="text-align: center; margin: 8px 0; color: #1e3a8a;">
+    $$\\vec{w} = \\vec{u} - \\vec{v} = (x_1 - x_2;\\; y_1 - y_2;\\; z_1 - z_2).$$
+  </div>
+  <p>Thay số ta được:</p>
+  <div style="text-align: center; margin: 8px 0; color: #1e3a8a;">
+    $$\\vec{w} = (4 - (-1);\\; -3 - 5;\\; 2 - 6) = (5;\\; -8;\\; -4).$$
+  </div>
+  <p class="final-answer">&rArr; <strong>Chọn đáp án B.</strong></p>
+</div>`
+    },
+    {
+      id: 2,
+      part: "I",
+      grade: "12",
+      topic: "Tích của một số với một vectơ",
+      question: "Trong không gian với hệ tọa độ $Oxyz$, cho vectơ $\\vec{a} = (-2;\\; 3;\\; -5)$. Tọa độ của vectơ $\\vec{b} = -3\\vec{a}$ là:",
+      svg: "",
+      options: [
+        { id: "A", text: "$(-6;\\; 9;\\; -15)$" },
+        { id: "B", text: "$(6;\\; 9;\\; 15)$" },
+        { id: "C", text: "$(6;\\; -9;\\; 15)$" },
+        { id: "D", text: "$(-5;\\; 0;\\; -8)$" }
+      ],
+      correctAnswer: "C",
+      explanation: `
+<div class="solution-step">
+  <strong>Lời giải chi tiết từ ThS. Lương Thanh Sáng:</strong>
+  <p>Khi nhân số thực $k$ với vectơ $\\vec{a} = (x;\\; y;\\; z)$, ta nhân từng tọa độ với $k$:</p>
+  <div style="text-align: center; margin: 8px 0; color: #1e3a8a;">
+    $$k\\vec{a} = (kx;\\; ky;\\; kz) \\implies \\vec{b} = -3\\vec{a} = ((-3)\\cdot(-2);\\; (-3)\\cdot 3;\\; (-3)\\cdot(-5)) = (6;\\; -9;\\; 15).$$
+  </div>
+  <p class="final-answer">&rArr; <strong>Chọn đáp án C.</strong></p>
+</div>`
+    },
+    {
+      id: 3,
+      part: "I",
+      grade: "12",
+      topic: "Tích vô hướng của hai vectơ",
+      question: "Trong không gian với hệ tọa độ $Oxyz$, cho hai vectơ $\\vec{u} = (3;\\; -4;\\; 2)$ và $\\vec{v} = (2;\\; 5;\\; -3)$. Giá trị của tích vô hướng $\\vec{u} \\cdot \\vec{v}$ bằng:",
+      svg: "",
+      options: [
+        { id: "A", text: "$-20$" },
+        { id: "B", text: "$20$" },
+        { id: "C", text: "$32$" },
+        { id: "D", text: "$-8$" }
+      ],
+      correctAnswer: "A",
+      explanation: `
+<div class="solution-step">
+  <strong>Lời giải chi tiết từ ThS. Lương Thanh Sáng:</strong>
+  <p>Tích vô hướng của hai vectơ $\\vec{u} = (x_1;\\; y_1;\\; z_1)$ và $\\vec{v} = (x_2;\\; y_2;\\; z_2)$ là:</p>
+  <div style="text-align: center; margin: 8px 0; color: #1e3a8a;">
+    $$\\vec{u} \\cdot \\vec{v} = x_1 x_2 + y_1 y_2 + z_1 z_2 = 3 \\cdot 2 + (-4) \\cdot 5 + 2 \\cdot (-3) = 6 - 20 - 6 = -20.$$
+  </div>
+  <p class="final-answer">&rArr; <strong>Chọn đáp án A.</strong></p>
+</div>`
+    },
+    {
+      id: 4,
+      part: "I",
+      grade: "12",
+      topic: "Tọa độ vectơ biết điểm đầu và điểm cuối",
+      question: "Trong không gian với hệ tọa độ $Oxyz$, cho điểm đầu $M(2;\\; -5;\\; 1)$ và điểm cuối $N(-3;\\; 1;\\; 7)$. Tọa độ của vectơ $\\vec{MN}$ là:",
+      svg: "",
+      options: [
+        { id: "A", text: "$(5;\\; -6;\\; -6)$" },
+        { id: "B", text: "$(-1;\\; -4;\\; 8)$" },
+        { id: "C", text: "$(-5;\\; -4;\\; 6)$" },
+        { id: "D", text: "$(-5;\\; 6;\\; 6)$" }
+      ],
+      correctAnswer: "D",
+      explanation: `
+<div class="solution-step">
+  <strong>Lời giải chi tiết từ ThS. Lương Thanh Sáng:</strong>
+  <p>Lấy tọa độ điểm cuối $N$ trừ tọa độ điểm đầu $M$:</p>
+  <div style="text-align: center; margin: 8px 0; color: #1e3a8a;">
+    $$\\vec{MN} = (x_N - x_M;\\; y_N - y_M;\\; z_N - z_M) = (-3 - 2;\\; 1 - (-5);\\; 7 - 1) = (-5;\\; 6;\\; 6).$$
+  </div>
+  <p class="final-answer">&rArr; <strong>Chọn đáp án D.</strong></p>
+</div>`
+    },
+    {
+      id: 5,
+      part: "I",
+      grade: "12",
+      topic: "Tọa độ trung điểm của đoạn thẳng",
+      question: "Trong không gian với hệ tọa độ $Oxyz$, cho hai điểm $A(-4;\\; 7;\\; -2)$ và $B(8;\\; -3;\\; 6)$. Tọa độ trung điểm $I$ của đoạn thẳng $AB$ là:",
+      svg: "",
+      options: [
+        { id: "A", text: "$I(4;\\; 4;\\; 4)$" },
+        { id: "B", text: "$I(6;\\; -5;\\; 4)$" },
+        { id: "C", text: "$I(2;\\; 2;\\; 2)$" },
+        { id: "D", text: "$I(2;\\; 5;\\; 2)$" }
+      ],
+      correctAnswer: "C",
+      explanation: `
+<div class="solution-step">
+  <strong>Lời giải chi tiết từ ThS. Lương Thanh Sáng:</strong>
+  <p>Tọa độ trung điểm $I$ của đoạn thẳng $AB$ là trung bình cộng tọa độ hai đầu mút:</p>
+  <div style="text-align: center; margin: 8px 0; color: #1e3a8a;">
+    $$x_I = \\dfrac{-4 + 8}{2} = 2,\\quad y_I = \\dfrac{7 + (-3)}{2} = 2,\\quad z_I = \\dfrac{-2 + 6}{2} = 2.$$
+  </div>
+  <p>Vậy trung điểm $I$ có tọa độ $I(2;\\; 2;\\; 2)$.</p>
+  <p class="final-answer">&rArr; <strong>Chọn đáp án C.</strong></p>
+</div>`
+    },
+    {
+      id: 6,
+      part: "I",
+      grade: "12",
+      topic: "Hình chiếu vuông góc của điểm lên trục tọa độ",
+      question: "Trong không gian với hệ tọa độ $Oxyz$, cho điểm $P(-3;\\; 5;\\; 9)$. Tọa độ hình chiếu vuông góc $H$ của điểm $P$ lên trục tung $Oy$ là:",
+      svg: "",
+      options: [
+        { id: "A", text: "$H(0;\\; 5;\\; 0)$" },
+        { id: "B", text: "$H(-3;\\; 0;\\; 9)$" },
+        { id: "C", text: "$H(-3;\\; 5;\\; 0)$" },
+        { id: "D", text: "$H(0;\\; 0;\\; 9)$" }
+      ],
+      correctAnswer: "A",
+      explanation: `
+<div class="solution-step">
+  <strong>Lời giải chi tiết từ ThS. Lương Thanh Sáng:</strong>
+  <p>Khi chiếu vuông góc điểm $P(x_0;\\; y_0;\\; z_0)$ lên trục tung $Oy$, ta giữ nguyên tung độ $y_0$ và cho hoành độ, cao độ bằng $0$:</p>
+  <div style="text-align: center; margin: 8px 0; color: #1e3a8a;">
+    $$P(-3;\\; 5;\\; 9) \\xrightarrow{\\text{chiếu lên }Oy} H(0;\\; 5;\\; 0).$$
+  </div>
+  <p class="final-answer">&rArr; <strong>Chọn đáp án A.</strong></p>
+</div>`
+    }
+  ],
+
+  // PHẦN II: (4.0 ĐIỂM) 2 CÂU TRẮC NGHIỆM ĐÚNG / SAI
+  part2: [
+    {
+      id: 1,
+      part: "II",
+      grade: "12",
+      topic: "Tọa độ vectơ, độ dài, góc và cực trị độ dài tổng hợp vectơ trên (Oxy)",
+      question: "Trong không gian với hệ tọa độ $Oxyz$, cho ba điểm $A(1;\\; -1;\\; 2)$, $B(4;\\; -1;\\; 6)$ và $C(5;\\; 4;\\; -1)$. Xét tính đúng hoặc sai của các khẳng định sau:",
+      svg: "",
+      items: [
+        {
+          id: "a",
+          text: "Tọa độ của vectơ $\\vec{AB}$ là $(3;\\; 0;\\; 4)$ và độ dài đoạn thẳng $AB = 5$.",
+          correct: true,
+          explanation: "$\\vec{AB} = (4-1;\\; -1-(-1);\\; 6-2) = (3;\\; 0;\\; 4) \\implies AB = \\sqrt{3^2 + 0^2 + 4^2} = 5$. Khẳng định ĐÚNG."
+        },
+        {
+          id: "b",
+          text: "Độ dài đoạn thẳng $AC$ bằng $5$.",
+          correct: false,
+          explanation: "$\\vec{AC} = (5-1;\\; 4-(-1);\\; -1-2) = (4;\\; 5;\\; -3) \\implies AC = \\sqrt{4^2 + 5^2 + (-3)^2} = \\sqrt{50} = 5\\sqrt{2} \\neq 5$. Khẳng định SAI."
+        },
+        {
+          id: "c",
+          text: "Hai vectơ $\\vec{AB}$ và $\\vec{AC}$ vuông góc với nhau.",
+          correct: true,
+          explanation: "$\\vec{AB} \\cdot \\vec{AC} = 3\\cdot 4 + 0\\cdot 5 + 4\\cdot (-3) = 12 + 0 - 12 = 0 \\implies \\vec{AB} \\perp \\vec{AC}$. Khẳng định ĐÚNG."
+        },
+        {
+          id: "d",
+          text: "Điểm $M$ thuộc mặt phẳng $(Oxy)$ sao cho độ dài vectơ $\\vec{u} = 2\\vec{MA} - 3\\vec{MB} + 4\\vec{CM}$ ngắn nhất có tọa độ là $M(6;\\; 3;\\; 0)$.",
+          correct: true,
+          explanation: "Chú ý $4\\vec{CM} = -4\\vec{MC}$. Gọi $K$ thỏa mãn $2\\vec{KA} - 3\\vec{KB} - 4\\vec{KC} = \\vec{0} \\implies K = \\dfrac{-2A + 3B + 4C}{5} = (6;\\; 3;\\; 2)$. Khi đó $\\vec{u} = -5\\vec{MK} \\implies |\\vec{u}| = 5MK$ ngắn nhất khi $M$ là hình chiếu vuông góc của $K$ lên $(Oxy)$, tức $M(6;\\; 3;\\; 0)$. Khẳng định ĐÚNG."
+        }
+      ],
+      explanation: `
+<div class="solution-step">
+  <strong>Lời giải chi tiết từng ý từ ThS. Lương Thanh Sáng:</strong>
+  <ul>
+    <li><strong>Ý a) [ĐÚNG]:</strong> Ta có $\\vec{AB} = (4 - 1;\\; -1 - (-1);\\; 6 - 2) = (3;\\; 0;\\; 4)$ và $AB = \\sqrt{3^2 + 0^2 + 4^2} = \\sqrt{25} = 5$. Khẳng định đúng.</li>
+    <li><strong>Ý b) [SAI]:</strong> Vectơ $\\vec{AC} = (5 - 1;\\; 4 - (-1);\\; -1 - 2) = (4;\\; 5;\\; -3)$. Độ dài $AC = \\sqrt{4^2 + 5^2 + (-3)^2} = \\sqrt{50} = 5\\sqrt{2} \\neq 5$. Khẳng định sai.</li>
+    <li><strong>Ý c) [ĐÚNG]:</strong> Tích vô hướng $\\vec{AB} \\cdot \\vec{AC} = 3\\cdot 4 + 0\\cdot 5 + 4\\cdot (-3) = 12 - 12 = 0 \\implies \\vec{AB} \\perp \\vec{AC}$. Khẳng định đúng.</li>
+    <li><strong>Ý d) [ĐÚNG]:</strong> Gọi $M(x;\\; y;\\; 0) \\in (Oxy)$ (hoặc tìm tâm tỉ cự $K$):<br>
+      Ta có $\\vec{u} = 2\\vec{MA} - 3\\vec{MB} + 4\\vec{CM} = 2\\vec{MA} - 3\\vec{MB} - 4\\vec{MC}$.<br>
+      Chọn điểm $K$ thỏa mãn $2\\vec{KA} - 3\\vec{KB} - 4\\vec{KC} = \\vec{0} \\iff (2 - 3 - 4)K = -2A + 3B + 4C$ (với $2 - 3 - 4 = -5$), suy ra:<br>
+      $$x_K = \\dfrac{-2(1) + 3(4) + 4(5)}{5} = 6,\\quad y_K = \\dfrac{-2(-1) + 3(-1) + 4(4)}{5} = 3,\\quad z_K = \\dfrac{-2(2) + 3(6) + 4(-1)}{5} = 2.$$
+      Vậy $K(6;\\; 3;\\; 2)$ và $\\vec{u} = -5\\vec{MK} \\implies |\\vec{u}| = 5MK$.<br>
+      Vì $M \\in (Oxy)$ nên $MK$ nhỏ nhất khi $M$ là hình chiếu vuông góc của $K$ lên $(Oxy)$, tức là $M(6;\\; 3;\\; 0)$ (khi đó $|\\vec{u}|_{\\min} = 5 \\cdot 2 = 10$). Khẳng định đúng.
+    </li>
+  </ul>
+  <p class="final-answer">&rArr; <strong>Đáp án: a) Đ &bull; b) S &bull; c) Đ &bull; d) Đ.</strong></p>
+</div>`
+    },
+    {
+      id: 2,
+      part: "II",
+      grade: "12",
+      topic: "Hệ tọa độ Oxyz gắn vào hình lăng trụ tam giác đều",
+      question: "Trong không gian với hệ tọa độ $Oxyz$, cho hình lăng trụ tam giác đều $ABC.A'B'C'$ có cạnh đáy bằng $4$ và chiều cao $AA' = 5$. Gọi $H$ là trung điểm của cạnh $BC$. Chọn hệ trục tọa độ $Oxyz$ sao cho gốc $O$ trùng với $H$, tia $Ox$ trùng tia $HA$, tia $Oy$ trùng tia $HC$, và tia $Oz$ cùng hướng với $\\vec{AA'}$ (như hình vẽ bên dưới). Xét tính đúng hoặc sai của các khẳng định sau:",
+      svg: SVG_TOAN12_KTTX3_4_LANGTRU,
+      items: [
+        {
+          id: "a",
+          text: "Tọa độ của các đỉnh $A$ và $C'$ lần lượt là $A(2\\sqrt{3};\\; 0;\\; 0)$ và $C'(0;\\; 2;\\; 5)$.",
+          correct: true,
+          explanation: "Đáy $ABC$ là tam giác đều cạnh $4$, trung điểm $H \\equiv O(0;0;0)$ có $HC = 2$, $HA = \\dfrac{4\\sqrt{3}}{2} = 2\\sqrt{3} \\implies A(2\\sqrt{3};0;0)$ và $C(0;2;0)$. Vì $CC' = AA' = 5$ và song song cùng hướng $Oz$ nên $C'(0;2;5)$. Khẳng định ĐÚNG."
+        },
+        {
+          id: "b",
+          text: "Tọa độ của vectơ $\\vec{AB'}$ là $(-2\\sqrt{3};\\; 2;\\; 5)$.",
+          correct: false,
+          explanation: "Ta có $B(0;-2;0) \\implies B'(0;-2;5)$. Với $A(2\\sqrt{3};0;0)$, ta tính được $\\vec{AB'} = (0 - 2\\sqrt{3};\\; -2 - 0;\\; 5 - 0) = (-2\\sqrt{3};\\; -2;\\; 5) \\neq (-2\\sqrt{3};\\; 2;\\; 5)$. Khẳng định SAI."
+        },
+        {
+          id: "c",
+          text: "Tọa độ trọng tâm $G'$ của tam giác $A'B'C'$ là $G'\\left(\\dfrac{2\\sqrt{3}}{3};\\; 0;\\; 5\\right)$.",
+          correct: true,
+          explanation: "Với $A'(2\\sqrt{3};0;5)$, $B'(0;-2;5)$, $C'(0;2;5)$, ta có $x_{G'} = \\dfrac{2\\sqrt{3}+0+0}{3} = \\dfrac{2\\sqrt{3}}{3}$, $y_{G'} = \\dfrac{0-2+2}{3} = 0$, $z_{G'} = \\dfrac{5+5+5}{3} = 5$. Khẳng định ĐÚNG."
+        },
+        {
+          id: "d",
+          text: "Góc giữa hai vectơ $\\vec{BC'}$ và $\\vec{AA'}$ bằng $60^\\circ$.",
+          correct: false,
+          explanation: "Ta có $\\vec{BC'} = (0;4;5)$ và $\\vec{AA'} = (0;0;5) \\implies \\cos(\\vec{BC'}, \\vec{AA'}) = \\dfrac{0 + 0 + 25}{\\sqrt{4^2 + 5^2} \\cdot 5} = \\dfrac{5}{\\sqrt{41}} \\neq \\dfrac{1}{2} = \\cos 60^\\circ$. Khẳng định SAI."
+        }
+      ],
+      explanation: `
+<div class="solution-step">
+  <strong>Lời giải chi tiết từng ý từ ThS. Lương Thanh Sáng:</strong>
+  <p>Do đáy $ABC$ là tam giác đều cạnh $4$ và $H$ là trung điểm $BC$ nên $HA \\perp BC$, $HB = HC = 2$, $HA = \\dfrac{4\\sqrt{3}}{2} = 2\\sqrt{3}$. Trong hệ trục $Oxyz$:</p>
+  <ul>
+    <li>Đáy dưới: $H \\equiv O(0;\\; 0;\\; 0)$, $A(2\\sqrt{3};\\; 0;\\; 0)$, $C(0;\\; 2;\\; 0)$, $B(0;\\; -2;\\; 0)$.</li>
+    <li>Lăng trụ đứng có chiều cao $5$: $A'(2\\sqrt{3};\\; 0;\\; 5)$, $C'(0;\\; 2;\\; 5)$, $B'(0;\\; -2;\\; 5)$.</li>
+  </ul>
+  <p>Đối chiếu từng khẳng định:</p>
+  <ul>
+    <li><strong>Ý a) [ĐÚNG]:</strong> $A(2\\sqrt{3};\\; 0;\\; 0)$ và $C'(0;\\; 2;\\; 5)$. Khẳng định đúng.</li>
+    <li><strong>Ý b) [SAI]:</strong> Với $A(2\\sqrt{3};\\; 0;\\; 0)$ và $B'(0;\\; -2;\\; 5)$, ta có $\\vec{AB'} = (-2\\sqrt{3};\\; -2;\\; 5)$, không phải $(-2\\sqrt{3};\\; 2;\\; 5)$. Khẳng định sai.</li>
+    <li><strong>Ý c) [ĐÚNG]:</strong> Trọng tâm $G'$ của tam giác $A'B'C'$ có tọa độ:<br>
+      $$x_{G'} = \\dfrac{2\\sqrt{3}+0+0}{3} = \\dfrac{2\\sqrt{3}}{3},\\quad y_{G'} = \\dfrac{0-2+2}{3} = 0,\\quad z_{G'} = \\dfrac{5+5+5}{3} = 5 \\implies G'\\left(\\dfrac{2\\sqrt{3}}{3};\\; 0;\\; 5\\right).$$
+      Khẳng định đúng.
+    </li>
+    <li><strong>Ý d) [SAI]:</strong> Ta có $\\vec{BC'} = (0 - 0;\\; 2 - (-2);\\; 5 - 0) = (0;\\; 4;\\; 5)$ và $\\vec{AA'} = (0;\\; 0;\\; 5)$.<br>
+      $$\\cos(\\vec{BC'}, \\vec{AA'}) = \\dfrac{\\vec{BC'}\\cdot\\vec{AA'}}{|\\vec{BC'}|\\cdot|\\vec{AA'}|} = \\dfrac{25}{\\sqrt{41} \\cdot 5} = \\dfrac{5}{\\sqrt{41}} \\neq \\dfrac{1}{2}.$$
+      Suy ra góc giữa hai vectơ xấp xỉ $38{,}66^\\circ \\neq 60^\\circ$. Khẳng định sai.
+    </li>
+  </ul>
+  <p class="final-answer">&rArr; <strong>Đáp án: a) Đ &bull; b) S &bull; c) Đ &bull; d) S.</strong></p>
+</div>`
+    }
+  ],
+
+  part3: []
+};
+
 // Alias để tương thích mọi nơi gọi
 const EXAM_12_TX1_TOAN = EXAM_12_TX1_HAMSO;
 
@@ -5785,7 +6137,8 @@ var ANTI_SECRET_EXAMS_DATABASE = {
   "12_TX1_HAMSO": EXAM_12_TX1_HAMSO,
   "12_KTTX3_VEC": EXAM_12_KTTX3_VEC,
   "12_KTTX3_2_VEC": EXAM_12_KTTX3_2_VEC,
-  "12_KTTX3_3_VEC": EXAM_12_KTTX3_3_VEC
+  "12_KTTX3_3_VEC": EXAM_12_KTTX3_3_VEC,
+  "12_KTTX3_4_VEC": EXAM_12_KTTX3_4_VEC
 };
 
 // Bổ sung vào cả EXAMS_DATABASE để tương thích toàn diện

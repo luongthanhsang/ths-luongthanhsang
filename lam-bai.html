@@ -1274,13 +1274,17 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/quiz-data.js?v=20261127_01"></script>
-  <script src="js/exam-engine.js?v=20261127_04"></script>
+  <script src="js/quiz-data.js?v=20261128_01"></script>
+  <script src="js/exam-engine.js?v=20261128_01"></script>
   <script>
-    // LOGIC PHÒNG THI ONLINE CHO HỌC SINH - 3 DẠNG THỨC
+    // LOGIC PHÒNG THI ONLINE CHO HỌC SINH - 3 DẠNG THỨC + TỰ ĐỘNG HOÁN VỊ ĐỀ & ĐÁP ÁN
     (function() {
       const store = window.ExamEngine.store;
       let examData = null;
+      let activeShuffledQuiz = null;
+      let activeShuffledExamData = null;
+      let activeShuffleMaps = null;
+      let activeShuffleSeed = 0;
       let studentAnswers = {
         part1: {},
         part2: {},
@@ -1423,7 +1427,7 @@
         }
 
         // Tự động nhận diện thời gian làm bài chuẩn sư phạm nếu là đề KTTX (15 phút)
-        const isTxExam = /TX|THUONG\s*XUYEN|15P|15\s*PHUT/i.test((examData.title || '') + ' ' + (examData.fileName || ''));
+        const isTxExam = /TX|TK\s*3|KKTX|THUONG\s*XUYEN|15P|15\s*PHUT/i.test((examData.title || '') + ' ' + (examData.fileName || ''));
         if (!examData.durationMinutes || (parseInt(examData.durationMinutes) === 45 && isTxExam)) {
           examData.durationMinutes = isTxExam ? 15 : 45;
         }
@@ -1525,6 +1529,241 @@
         openExamRoomNow();
       };
 
+      function getDeviceSerialId() {
+        const KEY = 'THS_SANG_DEVICE_SERIAL_V1';
+        try {
+          let devId = localStorage.getItem(KEY);
+          if (!devId) {
+            const fp = [
+              navigator.userAgent || '',
+              (typeof screen !== 'undefined' ? `${screen.width}x${screen.height}x${screen.colorDepth}` : ''),
+              navigator.hardwareConcurrency || '',
+              Date.now(),
+              Math.random().toString(36).slice(2, 10)
+            ].join('|');
+            devId = 'DEV-' + hashSeedString(fp).toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+            localStorage.setItem(KEY, devId);
+          }
+          return devId;
+        } catch (e) {
+          return 'DEV-' + Math.random().toString(36).slice(2, 10).toUpperCase();
+        }
+      }
+
+      function hashSeedString(str) {
+        let h = 2166136261 >>> 0;
+        const s = String(str || '');
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0) || 1;
+      }
+
+      function createSeededRng(seed) {
+        let a = (seed >>> 0) || 1;
+        return function() {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function seededShuffleIndices(len, rng) {
+        const arr = [];
+        for (let i = 0; i < len; i++) arr.push(i);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
+      }
+
+      function resolveBaseAntiQuiz(antiQuizId) {
+        let quiz = (examData && examData.antiQuizData) ? examData.antiQuizData : null;
+        const secretDb = window.ANTI_SECRET_EXAMS_DATABASE || {};
+        const publicDb = window.EXAMS_DATABASE || {};
+
+        if (!quiz && antiQuizId) {
+          quiz = secretDb[antiQuizId] || publicDb[antiQuizId];
+        }
+        if (!quiz && window.ExamEngine && window.ExamEngine.resolveAntiExamKey) {
+          const resolvedKey = window.ExamEngine.resolveAntiExamKey(antiQuizId || (examData && examData.id), examData && examData.title);
+          if (resolvedKey) quiz = secretDb[resolvedKey] || publicDb[resolvedKey];
+        }
+        if (!quiz && examData && examData.title) {
+          const t = examData.title.toUpperCase();
+          if (t.includes('3.4') || t.includes('TK 3.4') || t.includes('KKTX 3.4') || t.includes('KTTX 3.4')) {
+            quiz = secretDb['12_KTTX3_4_VEC'] || publicDb['12_KTTX3_4_VEC'];
+          } else if (t.includes('3.3') || t.includes('KKTX 3.3') || t.includes('KTTX 3.3')) {
+            quiz = secretDb['12_KTTX3_3_VEC'] || publicDb['12_KTTX3_3_VEC'];
+          } else if (t.includes('3.2') || t.includes('KKTX 3.2') || t.includes('KTTX 3.2')) {
+            quiz = secretDb['12_KTTX3_2_VEC'] || publicDb['12_KTTX3_2_VEC'];
+          } else if (t.includes('TX1') || t.includes('LẦN 1') || t.includes('TX 1') || t.includes('HÀM SỐ')) {
+            quiz = secretDb['12_TX1_TOAN'] || secretDb['12_TX1_HAMSO'] || publicDb['12_TX1_TOAN'] || publicDb['12_TX1_HAMSO'];
+          } else if (t.includes('TX3') || t.includes('LẦN 3') || t.includes('VECTO') || t.includes('VECTƠ') || t.includes('OXYZ')) {
+            quiz = secretDb['12_KTTX3_VEC'] || publicDb['12_KTTX3_VEC'];
+          }
+        }
+        if (!quiz && antiQuizId) {
+          const qId = String(antiQuizId).toUpperCase();
+          if (qId.includes('TX1') || qId.includes('HAMSO')) {
+            quiz = secretDb['12_TX1_TOAN'] || secretDb['12_TX1_HAMSO'];
+          }
+        }
+        return quiz || null;
+      }
+
+      function prepareShuffledSession(rawQuiz, baseExam, seed) {
+        const shuffledQuiz = JSON.parse(JSON.stringify(rawQuiz));
+        const shuffledExam = JSON.parse(JSON.stringify(baseExam));
+        const maps = { p1Q: {}, p2Q: {}, p3Q: {}, p1Opt: {} };
+        const letters = ['A', 'B', 'C', 'D'];
+
+        // 1. Hoán vị câu hỏi Phần I và hoán vị cả 4 phương án A, B, C, D + cập nhật phương án đúng
+        if (Array.isArray(shuffledQuiz.part1) && shuffledQuiz.part1.length > 0) {
+          const rng1 = createSeededRng(seed ^ 0x9E3779B1);
+          const origP1 = shuffledQuiz.part1;
+          const p1Order = seededShuffleIndices(origP1.length, rng1);
+          const origP1Keys = (baseExam.part1 && baseExam.part1.answerKey) ? baseExam.part1.answerKey : {};
+          const origP1Pts = (baseExam.part1 && baseExam.part1.points) ? baseExam.part1.points : {};
+          const newP1 = [];
+          const newP1Key = {};
+          const newP1Pts = {};
+
+          p1Order.forEach((origIdx, dispIdx) => {
+            const origNum = String(origIdx + 1);
+            const dispNum = String(dispIdx + 1);
+            maps.p1Q[dispNum] = origNum;
+            const q = JSON.parse(JSON.stringify(origP1[origIdx]));
+            q.origNum = origNum;
+
+            const origCorrect = String(q.correctAnswer || origP1Keys[origNum] || '').toUpperCase().trim();
+            const opts = Array.isArray(q.options) ? q.options : [];
+            const lockOptOrder = opts.length !== 4 || opts.some(o => /cả\s+[a-d]|tất cả/i.test(String(o.text || '')));
+
+            maps.p1Opt[dispNum] = {};
+            if (!lockOptOrder && opts.length === 4) {
+              const optOrder = seededShuffleIndices(4, rng1);
+              const newOpts = [];
+              let newCorrect = origCorrect;
+              optOrder.forEach((origOptIdx, newOptIdx) => {
+                const origOpt = opts[origOptIdx];
+                const origLetter = String(origOpt.id || letters[origOptIdx]).toUpperCase().trim();
+                const newLetter = letters[newOptIdx];
+                maps.p1Opt[dispNum][newLetter] = origLetter;
+                if (origLetter === origCorrect) newCorrect = newLetter;
+                newOpts.push({ id: newLetter, text: origOpt.text });
+              });
+              q.options = newOpts;
+              q.correctAnswer = newCorrect;
+              newP1Key[dispNum] = newCorrect;
+            } else {
+              letters.forEach(l => { maps.p1Opt[dispNum][l] = l; });
+              newP1Key[dispNum] = origCorrect;
+            }
+
+            if (origP1Pts[origNum] !== undefined) newP1Pts[dispNum] = origP1Pts[origNum];
+            newP1.push(q);
+          });
+
+          shuffledQuiz.part1 = newP1;
+          if (!shuffledExam.part1) shuffledExam.part1 = {};
+          shuffledExam.part1.answerKey = newP1Key;
+          if (Object.keys(newP1Pts).length > 0) shuffledExam.part1.points = newP1Pts;
+        }
+
+        // 2. Hoán vị thứ tự câu hỏi Phần II (Đúng / Sai)
+        if (Array.isArray(shuffledQuiz.part2) && shuffledQuiz.part2.length > 0) {
+          const rng2 = createSeededRng(seed ^ 0x85EBCA6B);
+          const origP2 = shuffledQuiz.part2;
+          const p2Order = seededShuffleIndices(origP2.length, rng2);
+          const origP2Keys = (baseExam.part2 && baseExam.part2.answerKey) ? baseExam.part2.answerKey : {};
+          const origP2Custom = (baseExam.part2 && baseExam.part2.customPoints) ? baseExam.part2.customPoints : {};
+          const newP2 = [];
+          const newP2Key = {};
+          const newP2Custom = {};
+
+          p2Order.forEach((origIdx, dispIdx) => {
+            const origNum = String(origIdx + 1);
+            const dispNum = String(dispIdx + 1);
+            maps.p2Q[dispNum] = origNum;
+            const q = JSON.parse(JSON.stringify(origP2[origIdx]));
+            q.origNum = origNum;
+            if (origP2Keys[origNum]) newP2Key[dispNum] = origP2Keys[origNum];
+            else if (Array.isArray(q.items)) {
+              const objK = { a: 'S', b: 'S', c: 'S', d: 'S' };
+              q.items.forEach(it => { if (it && it.id) objK[it.id] = it.correct ? 'D' : 'S'; });
+              newP2Key[dispNum] = objK;
+            }
+            if (origP2Custom[origNum] !== undefined) newP2Custom[dispNum] = origP2Custom[origNum];
+            newP2.push(q);
+          });
+
+          shuffledQuiz.part2 = newP2;
+          if (!shuffledExam.part2) shuffledExam.part2 = {};
+          shuffledExam.part2.answerKey = newP2Key;
+          if (Object.keys(newP2Custom).length > 0) shuffledExam.part2.customPoints = newP2Custom;
+        }
+
+        // 3. Hoán vị thứ tự câu hỏi Phần III (Trả lời ngắn)
+        if (Array.isArray(shuffledQuiz.part3) && shuffledQuiz.part3.length > 0) {
+          const rng3 = createSeededRng(seed ^ 0xC2B2AE35);
+          const origP3 = shuffledQuiz.part3;
+          const p3Order = seededShuffleIndices(origP3.length, rng3);
+          const origP3Keys = (baseExam.part3 && baseExam.part3.answerKey) ? baseExam.part3.answerKey : {};
+          const origP3Pts = (baseExam.part3 && baseExam.part3.points) ? baseExam.part3.points : {};
+          const newP3 = [];
+          const newP3Key = {};
+          const newP3Pts = {};
+
+          p3Order.forEach((origIdx, dispIdx) => {
+            const origNum = String(origIdx + 1);
+            const dispNum = String(dispIdx + 1);
+            maps.p3Q[dispNum] = origNum;
+            const q = JSON.parse(JSON.stringify(origP3[origIdx]));
+            q.origNum = origNum;
+            if (origP3Keys[origNum] !== undefined) newP3Key[dispNum] = origP3Keys[origNum];
+            else if (q.answer !== undefined || q.correctAnswer !== undefined) {
+              newP3Key[dispNum] = String(q.answer || q.correctAnswer || '').trim();
+            }
+            if (origP3Pts[origNum] !== undefined) newP3Pts[dispNum] = origP3Pts[origNum];
+            newP3.push(q);
+          });
+
+          shuffledQuiz.part3 = newP3;
+          if (!shuffledExam.part3) shuffledExam.part3 = {};
+          shuffledExam.part3.answerKey = newP3Key;
+          if (Object.keys(newP3Pts).length > 0) shuffledExam.part3.points = newP3Pts;
+        }
+
+        return { shuffledQuiz, shuffledExam, maps };
+      }
+
+      function mapDisplayAnswersToCanonical(dispAns, maps) {
+        if (!maps) return dispAns;
+        const out = { part1: {}, part2: {}, part3: {} };
+        Object.keys(dispAns.part1 || {}).forEach(dispQ => {
+          const origQ = (maps.p1Q && maps.p1Q[dispQ]) || dispQ;
+          const dispOpt = String(dispAns.part1[dispQ] || '').toUpperCase().trim();
+          const origOpt = (maps.p1Opt && maps.p1Opt[dispQ] && maps.p1Opt[dispQ][dispOpt]) || dispOpt;
+          if (origOpt) out.part1[origQ] = origOpt;
+        });
+        Object.keys(dispAns.part2 || {}).forEach(dispQ => {
+          const origQ = (maps.p2Q && maps.p2Q[dispQ]) || dispQ;
+          out.part2[origQ] = dispAns.part2[dispQ];
+        });
+        Object.keys(dispAns.part3 || {}).forEach(dispQ => {
+          const origQ = (maps.p3Q && maps.p3Q[dispQ]) || dispQ;
+          out.part3[origQ] = dispAns.part3[dispQ];
+        });
+        return out;
+      }
+
       function openExamRoomNow() {
         if (waitTimerInterval) clearInterval(waitTimerInterval);
 
@@ -1536,6 +1775,29 @@
         document.getElementById('roomExamTitle').textContent = examData.title;
         document.getElementById('roomStudentDisplay').textContent = `${studentName} - ${studentClass}`;
 
+        // Phục hồi auto-save draft (bao gồm shuffleSeed của phiên làm bài đang dở)
+        const draftKey = `THS_SANG_EXAM_DRAFT_${examData.id}_${studentName}_${studentClass}`;
+        let savedDraftSeed = 0;
+        try {
+          const draft = localStorage.getItem(draftKey);
+          if (draft) {
+            const parsedDraft = JSON.parse(draft) || {};
+            studentAnswers = {
+              part1: (parsedDraft.part1 && typeof parsedDraft.part1 === 'object') ? parsedDraft.part1 : {},
+              part2: (parsedDraft.part2 && typeof parsedDraft.part2 === 'object') ? parsedDraft.part2 : {},
+              part3: (parsedDraft.part3 && typeof parsedDraft.part3 === 'object') ? parsedDraft.part3 : {}
+            };
+            if (parsedDraft.shuffleSeed) savedDraftSeed = parseInt(parsedDraft.shuffleSeed) || 0;
+          }
+        } catch (e) {}
+
+        // Sinh hạt giống hoán vị duy nhất theo số seri thiết bị + mỗi lần vào thi mới
+        const deviceSerial = getDeviceSerialId();
+        activeShuffleSeed = savedDraftSeed || hashSeedString(`${deviceSerial}|${examData.id}|${studentName}|${studentClass}|${Date.now()}|${Math.random()}`);
+        activeShuffledQuiz = null;
+        activeShuffledExamData = null;
+        activeShuffleMaps = null;
+
         const iframe = document.getElementById('studentDocIframe');
         const interactiveContainer = document.getElementById('roomInteractiveQuizContainer');
         const btnExternal = document.getElementById('btnOpenDocExternal');
@@ -1544,7 +1806,16 @@
         if (examData.sourceType === 'anti_quiz') {
           if (iframe) iframe.style.display = 'none';
           if (btnExternal) btnExternal.style.display = 'none';
-          if (docTitle) docTitle.innerHTML = `<i class="fa-solid fa-laptop-code" style="color: #0284c7;"></i> Đề thi Trắc nghiệm Online tương tác`;
+          const baseQuiz = resolveBaseAntiQuiz(examData.antiQuizId);
+          if (baseQuiz) {
+            const prep = prepareShuffledSession(baseQuiz, examData, activeShuffleSeed);
+            activeShuffledQuiz = prep.shuffledQuiz;
+            activeShuffledExamData = prep.shuffledExam;
+            activeShuffleMaps = prep.maps;
+            saveDraft();
+          }
+          const mixCode = activeShuffleSeed.toString(36).toUpperCase().slice(0, 5);
+          if (docTitle) docTitle.innerHTML = `<i class="fa-solid fa-shuffle" style="color: #0284c7;"></i> Đề Online Tương Tác <span style="background:#e0f2fe; color:#0369a1; padding:2px 8px; border-radius:999px; font-size:0.75rem; margin-left:6px;">Mã trộn: #${mixCode}</span>`;
           if (interactiveContainer) {
             interactiveContainer.style.display = 'block';
             renderInteractiveOnlineQuiz(examData.antiQuizId);
@@ -1561,19 +1832,9 @@
           }
         }
 
-        // Phục hồi auto-save draft (luôn chuẩn hóa đủ 3 phần tránh lỗi undefined)
-        const draftKey = `THS_SANG_EXAM_DRAFT_${examData.id}_${studentName}_${studentClass}`;
-        try {
-          const draft = localStorage.getItem(draftKey);
-          if (draft) {
-            const parsedDraft = JSON.parse(draft) || {};
-            studentAnswers = {
-              part1: (parsedDraft.part1 && typeof parsedDraft.part1 === 'object') ? parsedDraft.part1 : {},
-              part2: (parsedDraft.part2 && typeof parsedDraft.part2 === 'object') ? parsedDraft.part2 : {},
-              part3: (parsedDraft.part3 && typeof parsedDraft.part3 === 'object') ? parsedDraft.part3 : {}
-            };
-          }
-        } catch (e) {}
+        if (examData.sourceType !== 'anti_quiz') {
+          // Đã khôi phục draft trước đó ở trên; giữ khối đồng nhất cho đề file
+        }
 
         // Điều chỉnh thanh Tabs 3 Phần thích ứng theo các dạng thức đang bật
         const hasP1 = examData.part1 && (examData.part1.enabled !== false) && (parseInt(examData.part1.numQuestions) > 0);
@@ -1843,48 +2104,13 @@
         });
       }
 
-      // ==================== ĐỀ THI TRẮC NGHIỆM ONLINE TƯƠNG TÁC (TỪ ANTI) ====================
+      // ==================== ĐỀ THI TRẮC NGHIỆM ONLINE TƯƠNG TÁC (TỪ ANTI - ĐÃ HOÁN VỊ THEO MÁY & LƯỢT THI) ====================
       function renderInteractiveOnlineQuiz(antiQuizId) {
         const container = document.getElementById('roomInteractiveQuizContainer');
         if (!container) return;
 
-        // ƯU TIÊN 1: Lấy trực tiếp từ antiQuizData lưu trong examData khi giáo viên xuất bản
-        let exam = (examData && examData.antiQuizData) ? examData.antiQuizData : null;
-
-        // ƯU TIÊN 2: Tra cứu theo ID trong kho bí mật Anti hoặc kho công khai
-        const secretDb = window.ANTI_SECRET_EXAMS_DATABASE || {};
-        const publicDb = window.EXAMS_DATABASE || {};
-
-        if (!exam && antiQuizId) {
-          exam = secretDb[antiQuizId] || publicDb[antiQuizId];
-        }
-
-        // ƯU TIÊN 3: Ánh xạ thông minh theo ID & tên đề thi (ưu tiên KKTX 3.2 trước KTTX 3)
-        if (!exam && window.ExamEngine && window.ExamEngine.resolveAntiExamKey) {
-          const resolvedKey = window.ExamEngine.resolveAntiExamKey(antiQuizId || (examData && examData.id), examData && examData.title);
-          if (resolvedKey) exam = secretDb[resolvedKey] || publicDb[resolvedKey];
-        }
-
-        if (!exam && examData && examData.title) {
-          const t = examData.title.toUpperCase();
-          if (t.includes('3.3') || t.includes('KKTX 3.3') || t.includes('KTTX 3.3')) {
-            exam = secretDb['12_KTTX3_3_VEC'] || publicDb['12_KTTX3_3_VEC'];
-          } else if (t.includes('3.2') || t.includes('KKTX 3.2') || t.includes('KTTX 3.2')) {
-            exam = secretDb['12_KTTX3_2_VEC'] || publicDb['12_KTTX3_2_VEC'];
-          } else if (t.includes('TX1') || t.includes('LẦN 1') || t.includes('TX 1') || t.includes('HÀM SỐ')) {
-            exam = secretDb['12_TX1_TOAN'] || secretDb['12_TX1_HAMSO'] || publicDb['12_TX1_TOAN'] || publicDb['12_TX1_HAMSO'];
-          } else if (t.includes('TX3') || t.includes('LẦN 3') || t.includes('VECTO') || t.includes('VECTƠ') || t.includes('OXYZ')) {
-            exam = secretDb['12_KTTX3_VEC'] || publicDb['12_KTTX3_VEC'];
-          }
-        }
-
-        // ƯU TIÊN 4: Nếu antiQuizId có chứa từ khóa TX1 hoặc HAMSO
-        if (!exam && antiQuizId) {
-          const qId = String(antiQuizId).toUpperCase();
-          if (qId.includes('TX1') || qId.includes('HAMSO')) {
-            exam = secretDb['12_TX1_TOAN'] || secretDb['12_TX1_HAMSO'];
-          }
-        }
+        // Ưu tiên dùng phiên bản đề đã hoán vị câu hỏi & phương án đúng
+        let exam = activeShuffledQuiz || resolveBaseAntiQuiz(antiQuizId);
 
         // TUYỆT ĐỐI KHÔNG FALLBACK TÙY TIỆN VỀ '12_KTTX3_VEC'
         if (!exam) {
@@ -2129,12 +2355,13 @@
         if (!examData) return;
         const draftKey = `THS_SANG_EXAM_DRAFT_${examData.id}_${studentName}_${studentClass}`;
         try {
-          localStorage.setItem(draftKey, JSON.stringify(studentAnswers));
+          const draftObj = Object.assign({}, studentAnswers, { shuffleSeed: activeShuffleSeed || 0 });
+          localStorage.setItem(draftKey, JSON.stringify(draftObj));
         } catch (e) {}
       }
 
       function startTimer() {
-        const isTxExam = /TX|THUONG\s*XUYEN|15P|15\s*PHUT/i.test((examData.title || '') + ' ' + (examData.fileName || ''));
+        const isTxExam = /TX|TK\s*3|KKTX|THUONG\s*XUYEN|15P|15\s*PHUT/i.test((examData.title || '') + ' ' + (examData.fileName || ''));
         let durMin = parseInt(examData.durationMinutes);
         if (!durMin || (durMin === 45 && isTxExam)) {
           durMin = isTxExam ? 15 : 45;
@@ -2326,12 +2553,27 @@
 
         const durationSpent = totalDurationSeconds - Math.max(0, remainingSeconds);
 
+        // Quy chiếu câu trả lời từ thứ tự hiển thị đã hoán vị về thứ tự câu gốc để đồng bộ chấm server & thống kê giáo viên
+        const canonicalAnswers = activeShuffleMaps
+          ? mapDisplayAnswersToCanonical(studentAnswers, activeShuffleMaps)
+          : studentAnswers;
+
+        let displayDetailsOverride = null;
+        if (activeShuffledExamData && typeof store.calculateScoreFlexible === 'function') {
+          try {
+            const dispReport = store.calculateScoreFlexible(activeShuffledExamData, { studentAnswers });
+            if (dispReport && dispReport.details) displayDetailsOverride = dispReport.details;
+          } catch (eDisp) {}
+        }
+
         const payload = {
           examId: examData.id,
           shareToken: shareToken,
           studentName,
           studentClass,
-          studentAnswers,
+          studentAnswers: canonicalAnswers,
+          displayDetailsOverride: displayDetailsOverride,
+          shuffleSeed: activeShuffleSeed || 0,
           durationSeconds: durationSpent,
           tabViolations,
           password: examData.password || ''

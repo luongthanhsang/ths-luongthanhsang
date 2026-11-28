@@ -247,7 +247,10 @@
     const up = raw.toUpperCase();
     const compact = up.replace(/[^A-Z0-9]/g, '');
 
-    // Ưu tiên nhận diện chính xác Đề ôn tập KKTX 3.3 và 3.2 trước KTTX 3 để tránh nhầm lẫn
+    // Ưu tiên nhận diện chính xác Đề ôn tập TK 3.4, KKTX 3.3 và 3.2 trước KTTX 3 để tránh nhầm lẫn
+    if (compact.includes('12KTTX34') || compact.includes('KTTX34') || compact.includes('KKTX34') || compact.includes('TK34')) {
+      if (allDb['12_KTTX3_4_VEC']) return '12_KTTX3_4_VEC';
+    }
     if (compact.includes('12KTTX33') || compact.includes('KTTX33') || compact.includes('KKTX33')) {
       if (allDb['12_KTTX3_3_VEC']) return '12_KTTX3_3_VEC';
     }
@@ -278,6 +281,7 @@
 
     if (titleHint) {
       const t = String(titleHint).toUpperCase();
+      if ((t.includes('3.4') || t.includes('TK 3.4') || t.includes('KKTX 3.4') || t.includes('KTTX 3.4')) && allDb['12_KTTX3_4_VEC']) return '12_KTTX3_4_VEC';
       if ((t.includes('3.3') || t.includes('KKTX 3.3') || t.includes('KTTX 3.3')) && allDb['12_KTTX3_3_VEC']) return '12_KTTX3_3_VEC';
       if ((t.includes('3.2') || t.includes('KKTX 3.2') || t.includes('KTTX 3.2')) && allDb['12_KTTX3_2_VEC']) return '12_KTTX3_2_VEC';
       if ((t.includes('TX1') || t.includes('LẦN 1') || t.includes('HÀM SỐ')) && allDb['12_TX1_TOAN']) return '12_TX1_TOAN';
@@ -294,7 +298,7 @@
     const p3Raw = Array.isArray(anti.part3) ? anti.part3 : [];
 
     const title = (tokenCfg && tokenCfg.t) || cfg.title || anti.title || 'Đề Kiểm Tra';
-    const isTx = /TX|KKTX|THUONG\s*XUYEN|15P/i.test(title);
+    const isTx = /TX|TK\s*3|KKTX|THUONG\s*XUYEN|15P/i.test(title);
     const dur = (tokenCfg && tokenCfg.d) || cfg.timeLimitMinutes || (isTx ? 15 : 45);
 
     const p1Arr = tokenCfg && Array.isArray(tokenCfg.p1) ? tokenCfg.p1 : null;
@@ -921,7 +925,7 @@
       
       const copy = JSON.parse(JSON.stringify(exam));
       // Tự động chuẩn hóa thời gian 15 phút nếu là đề KTTX
-      if (/TX|KKTX|THUONG\s*XUYEN|15P|15\s*PHUT/i.test((copy.title || '') + ' ' + (copy.fileName || ''))) {
+      if (/TX|TK\s*3|KKTX|THUONG\s*XUYEN|15P|15\s*PHUT/i.test((copy.title || '') + ' ' + (copy.fileName || ''))) {
         if (!copy.durationMinutes || copy.durationMinutes === 45) {
           copy.durationMinutes = 15;
         }
@@ -1328,6 +1332,9 @@
             this.saveLocalSubmission(syncedSub);
             d.syncedToServer = true;
             d.receiptCode = encodeReceiptCode(syncedSub);
+            if (payload.displayDetailsOverride && d.viewResultMode === 'all') {
+              d.details = payload.displayDetailsOverride;
+            }
             return resJson;
           }
         }
@@ -1350,7 +1357,7 @@
             correctCount: localScoreReport.correctCount,
             wrongCount: localScoreReport.wrongCount,
             unansweredCount: localScoreReport.unansweredCount,
-            details: (exam.viewResultMode === 'all') ? localScoreReport.details : null,
+            details: (exam.viewResultMode === 'all') ? (payload.displayDetailsOverride || localScoreReport.details) : null,
             syncedToServer: true,
             receiptCode: receiptCodeFb
           };
@@ -1391,7 +1398,7 @@
         correctCount: scoreReport.correctCount,
         wrongCount: scoreReport.wrongCount,
         unansweredCount: scoreReport.unansweredCount,
-        details: (exam.viewResultMode === 'all') ? scoreReport.details : null,
+        details: (exam.viewResultMode === 'all') ? (payload.displayDetailsOverride || scoreReport.details) : null,
         syncedToServer: false,
         receiptCode: receiptCode
       };

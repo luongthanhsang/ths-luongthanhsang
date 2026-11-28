@@ -306,10 +306,15 @@ module.exports = async (req, res) => {
       wrongCount: totalWrong,
       unansweredCount: totalUnanswered,
       tabViolations: parseInt(tabViolations) || 0,
+      shuffleSeed: (req.body && req.body.shuffleSeed) || 0,
       studentAnswers
     };
 
     await db.saveSubmission(newSubmission);
+
+    const viewDetails = (exam.viewResultMode === 'all')
+      ? ((req.body && req.body.displayDetailsOverride) ? req.body.displayDetailsOverride : finalDetails)
+      : null;
 
     const resultPayload = {
       submissionId,
@@ -328,7 +333,7 @@ module.exports = async (req, res) => {
       correctCount: totalCorrect,
       wrongCount: totalWrong,
       unansweredCount: totalUnanswered,
-      details: (exam.viewResultMode === 'all') ? finalDetails : null
+      details: viewDetails
     };
 
     if (exam.viewResultMode === 'none') {
