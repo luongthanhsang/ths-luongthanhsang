@@ -619,6 +619,23 @@ const DOCUMENTS_DATA = [
     tag: "Chuyên đề 11 (Tổ hợp - Xác suất HSG)"
   },
   {
+    id: "doc-hsg-sang-12",
+    group: "hsg",
+    grade: "all",
+    category: "hsg",
+    title: "Tài liệu Ôn thi HSG THPT | Chuyên đề 12: Phương trình – Hệ phương trình (Bồi dưỡng HSG)",
+    description: "Tài liệu bồi dưỡng đội tuyển Học sinh giỏi Toán THPT do ThS. Lương Thanh Sáng biên soạn: Hệ thống phương pháp giải Phương trình & Hệ phương trình nâng cao gồm đặt ẩn phụ không hoàn toàn, nhân liên hợp, đánh giá hàm đơn điệu, lượng giác hóa và kỹ thuật biến đổi tương đương trong các đề thi HSG các cấp.",
+    pages: null,
+    size: "375 KB",
+    type: "pdf",
+    date: "29/11/2026",
+    downloads: 0,
+    isNew: true,
+    previewUrl: "https://drive.google.com/file/d/1LpUe7WKipNnzG_STuIcbeH2J3vrT_UdH/preview",
+    downloadUrl: "https://drive.google.com/file/d/1LpUe7WKipNnzG_STuIcbeH2J3vrT_UdH/view?usp=sharing",
+    tag: "Chuyên đề 12 (PT - Hệ PT HSG)"
+  },
+  {
     id: "doc-hsg-02",
     group: "hsg",
     grade: "all",
@@ -674,6 +691,30 @@ const DOCUMENTS_DATA = [
  * - Khi có thông báo mới / tài liệu mới (isNew: true), huy hiệu đỏ trên thẻ "Thông báo" sẽ tự động bật và cộng đúng số lượng.
  */
 const NOTIFICATIONS_DATA = [
+  {
+    id: "notif-hsg-cd12-20261129",
+    day: "29",
+    month: "Tháng 11",
+    dateStr: "29/11/2026",
+    isNew: true,
+    isRedAlert: true,
+    isPinned: true,
+    title: "Phát hành Chuyên đề 12: Phương trình – Hệ phương trình (Bồi dưỡng Học sinh giỏi THPT)",
+    excerpt: "Thầy Sáng vừa đăng tải tài liệu mới: Chuyên đề 12 — Phương trình & Hệ phương trình bồi dưỡng đội tuyển HSG THPT (đặt ẩn phụ không hoàn toàn, nhân liên hợp, đánh giá hàm đơn điệu, lượng giác hóa...). Tài liệu đã sẵn sàng xem trực tiếp và tải về tại trang Thi Học sinh giỏi và Kho tài liệu (thẻ HSG).",
+    footerMeta: "Đăng bởi: ThS. Lương Thanh Sáng • Cập nhật ngày 29/11/2026 • Học sinh giỏi & Kho tài liệu",
+    linkUrl: "thi-hsg.html",
+    linkLabel: "Xem & Tải Chuyên Đề 12 (Trang HSG)",
+    linkIcon: "fa-trophy",
+    secondaryLinkUrl: "tai-lieu.html?tab=hsg",
+    secondaryLinkLabel: "Mở Thẻ HSG Trong Kho Tài Liệu",
+    linkColor: "red",
+    tags: [
+      { text: "Tài liệu mới", tone: "red", icon: "fa-fire" },
+      { text: "Bồi dưỡng HSG", tone: "amber", icon: "fa-trophy" },
+      { text: "Chuyên đề 12", tone: "blue" }
+    ],
+    docIds: ["doc-hsg-sang-12"]
+  },
   {
     id: "notif-hsg-cd11-20261129",
     day: "29",
