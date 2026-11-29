@@ -18,7 +18,7 @@ window.LESSON_12_C1_B1_DATA = {
   teacherWelcome: {
     greetingText: "Thầy Lương Thanh Sáng thân ái chào tất cả các em học sinh lớp 12! Hôm nay chúng ta chính thức mở đầu chương trình Giải tích lớp 12 với bài học nền tảng nhưng vô cùng thú vị: Tính đơn điệu và cực trị của hàm số. Từ việc dự đoán thời điểm một vật chuyển động đảo chiều, thiết kế nhịp cầu vòm parabol sao cho chịu lực tối ưu, cho đến bài toán tối đa hóa lợi nhuận sản xuất của doanh nghiệp, tất cả đều xoay quanh đạo hàm, chiều biến thiên và các điểm cực trị. Thầy tin rằng với từng ví dụ trực quan, bảng biến thiên mạch lạc và câu hỏi tương tác ngay trong bài giảng, các em sẽ làm chủ hoàn toàn chuyên đề trọng tâm này. Chúng ta cùng bắt đầu nhé!",
     audioScript: "Thầy Lương Thanh Sáng thân ái chào tất cả các em học sinh lớp 12! Hôm nay chúng ta chính thức mở đầu chương trình Giải tích lớp 12 với bài học nền tảng nhưng vô cùng thú vị: Tính đơn điệu và cực trị của hàm số. Từ việc dự đoán thời điểm một vật chuyển động đảo chiều, thiết kế nhịp cầu vòm pa-ra-bon sao cho chịu lực tối ưu, cho đến bài toán tối đa hóa lợi nhuận sản xuất của doanh nghiệp, tất cả đều xoay quanh đạo hàm, chiều biến thiên và các điểm cực trị. Thầy tin rằng với từng ví dụ trực quan, bảng biến thiên mạch lạc và câu hỏi tương tác ngay trong bài giảng, các em sẽ làm chủ hoàn toàn chuyên đề trọng tâm này. Chúng ta cùng bắt đầu nhé!",
-    audioUrl: "",
+    audioUrl: "assets/audio/b12_1_welcome.mp3",
     buttonLabel: "Nghe lời chào truyền cảm hứng của Thầy Sáng",
     voiceLabel: "Giọng đọc AI của ThS. Lương Thanh Sáng"
   },
@@ -33,7 +33,7 @@ window.LESSON_12_C1_B1_DATA = {
     "<strong>Về năng lực số (TT 02/2025/TT-BGDĐT):</strong> Biết khai thác phần mềm vẽ đồ thị (như GeoGebra) để quan sát trực quan dáng điệu đi lên, đi xuống và xác định nhanh tọa độ điểm cực trị của đồ thị hàm số."
   ],
   goalsAudioScript: "Sau khi hoàn thành Bài 1 Tính đơn điệu và cực trị của hàm số, các em cần đạt được bốn mục tiêu trọng tâm chuẩn chương trình giáo dục phổ thông 2018. Thứ nhất, hiểu và sử dụng thành thạo dấu của đạo hàm cùng bảng biến thiên để xác định các khoảng đồng biến, nghịch biến của hàm số. Thứ hai, phân biệt rạch ròi điểm cực trị của hàm số, giá trị cực trị và điểm cực trị của đồ thị, đồng thời áp dụng đúng điều kiện đủ đổi dấu của đạo hàm khi tìm cực trị. Thứ ba, vận dụng đạo hàm vào các bài toán thực tế như khảo sát chiều chuyển động và bài toán tối ưu. Thứ tư, phát triển năng lực số khi biết sử dụng phần mềm vẽ đồ thị để kiểm chứng tính đơn điệu và cực trị.",
-  goalsAudioUrl: "",
+  goalsAudioUrl: "assets/audio/b12_1_goals.mp3",
   goalsButtonLabel: "Nghe thầy Sáng tóm tắt mục tiêu bài học",
 
   // =======================================================================================
@@ -111,7 +111,7 @@ window.LESSON_12_C1_B1_DATA = {
     illustrationCaption: "Hình 1.1 SGK Toán 12 Tập 1: Đồ thị hàm quãng đường $s(t) = t^3 - 9t^2 + 15t$ minh họa chiều chuyển động và điểm đổi chiều",
     question: "Theo em, tại sao khi vận tốc $v(t) = s'(t)$ mang dấu âm trên khoảng $(1; 5)$ thì đồ thị $s(t)$ lại đi xuống từ trái sang phải, và tại $t = 1$ hay $t = 5$ chất điểm lại có sự đổi chiều chuyển động?",
     audioScript: "Chào mừng các em đến với tình huống mở đầu của Bài 1 theo Hình 1.1 sách giáo khoa Kết nối tri thức. Một chất điểm chuyển động thẳng có quãng đường $s(t) = t^3 - 9t^2 + 15t$ với $t \\ge 0$. Khi nhìn vào đồ thị, từ 0 đến 1 giây đường cong đi lên đạt đỉnh tại 7 mét; từ 1 đến 5 giây đường cong đi xuống tận âm 25 mét; rồi từ 5 giây trở đi lại tăng mạnh. Để giải thích chính xác bằng đại số mà không cần vẽ hình, ta chỉ cần xét dấu của đạo hàm $s'(t)$ chính là vận tốc tức thời $v(t)$. Hãy cùng thầy khám phá quy luật kỳ diệu này ở Mục 1 và Mục 2 nhé!",
-    audioUrl: "",
+    audioUrl: "assets/audio/b12_1_hook.mp3",
     buttonLabel: "Nghe thầy Sáng giảng bài toán dẫn nhập",
     voiceLabel: "Giọng đọc AI của ThS. Lương Thanh Sáng",
     bridge: "Hãy cùng Thầy Sáng bước vào khám phá Mục 1: Tính đơn điệu của hàm số ngay sau đây!"
@@ -133,7 +133,7 @@ window.LESSON_12_C1_B1_DATA = {
           title: "Khái niệm tính đơn điệu của hàm số",
           summary: "Định nghĩa hàm số đồng biến, nghịch biến trên khoảng K và Định lí liên hệ giữa dấu đạo hàm f'(x) với tính đơn điệu.",
           audioScript: "Chúng ta bắt đầu Tiểu mục 1a: Khái niệm tính đơn điệu của hàm số. Trước hết, hàm số $y = f(x)$ xác định trên khoảng $K$ được gọi là đồng biến trên $K$ nếu với mọi $x_1 < x_2$ thuộc $K$ ta có $f(x_1) < f(x_2)$, tức là đồ thị đi lên từ trái sang phải. Ngược lại, hàm số nghịch biến trên $K$ nếu $x_1 < x_2$ kéo theo $f(x_1) > f(x_2)$, đồ thị đi xuống từ trái sang phải. Để xét nhanh không cần lấy hai điểm bất kỳ, Định lí 1 khẳng định: nếu đạo hàm $f'(x) > 0$ với mọi $x$ thuộc $K$ thì hàm số đồng biến trên $K$; nếu $f'(x) < 0$ với mọi $x$ thuộc $K$ thì hàm số nghịch biến trên $K$. Đặc biệt chú ý định lí mở rộng: khi $f'(x) \\ge 0$ trên $K$ và chỉ bằng 0 tại một số hữu hạn điểm thì hàm số vẫn đồng biến trên $K$, tương tự với $f'(x) \\le 0$. Cuối cùng, với những hàm như $y = |x|$ không có đạo hàm tại $x = 0$, ta vẫn xét được tính đơn điệu bằng định nghĩa trên từng nhánh.",
-          audioUrl: "",
+          audioUrl: "assets/audio/b12_1_sec1a.mp3",
           buttonLabel: "Nghe thầy Sáng giảng mục 1a",
           contentHtml: `
             <div class="sub-theory-block" style="text-align: justify;">
@@ -272,7 +272,7 @@ window.LESSON_12_C1_B1_DATA = {
           title: "Sử dụng bảng biến thiên xét tính đơn điệu của hàm số",
           summary: "Quy trình 4 bước chuẩn xác lập bảng biến thiên xét tính đơn điệu của hàm đa thức và hàm phân thức.",
           audioScript: "Bây giờ chúng ta sang Tiểu mục 1b: Sử dụng bảng biến thiên để xét tính đơn điệu của hàm số. Đây là kỹ năng giải bài tập quan trọng nhất trong toàn bộ chuyên đề khảo sát hàm số. Quy trình chuẩn của chúng ta gồm đúng bốn bước. Bước 1: Tìm tập xác định của hàm số, đặc biệt lưu ý mẫu số phải khác không ở hàm phân thức. Bước 2: Tính đạo hàm cấp một $f'(x)$ và tìm tất cả các điểm thuộc tập xác định mà tại đó $f'(x) = 0$ hoặc đạo hàm không xác định. Bước 3: Sắp xếp các điểm tìm được theo thứ tự tăng dần từ trái sang phải và lập bảng biến thiên gồm ba dòng: $x$, $f'(x)$ và $f(x)$. Ở dòng $f'(x)$ ta điền dấu cộng hoặc trừ; ở dòng $f(x)$ ta vẽ mũi tên đi lên với dấu cộng và đi xuống với dấu trừ. Bước 4: Dựa vào các khoảng mang dấu cộng và dấu trừ để kết luận khoảng đồng biến, khoảng nghịch biến. Thầy nhắc một lỗi sai kinh điển cần tránh: tuyệt đối không dùng ký hiệu hợp giữa hai khoảng đồng biến bị tách bởi điểm gián đoạn!",
-          audioUrl: "",
+          audioUrl: "assets/audio/b12_1_sec1b.mp3",
           buttonLabel: "Nghe thầy Sáng giảng mục 1b",
           contentHtml: `
             <div class="sub-theory-block" style="text-align: justify;">
@@ -450,7 +450,7 @@ window.LESSON_12_C1_B1_DATA = {
           title: "Khái niệm cực trị của hàm số",
           summary: "Định nghĩa cực đại, cực tiểu trên khoảng lân cận (a; b) và phân biệt rõ 3 thuật ngữ cực trị dễ nhầm lẫn.",
           audioScript: "Chào mừng các em đến với Tiểu mục 2a: Khái niệm cực trị của hàm số. Quan sát một ngọn đồi hay một thung lũng trên đồ thị, phần nhô cao nhất xung quanh một vùng lân cận được gọi là điểm cực đại, còn phần trũng thấp nhất trong vùng lân cận được gọi là điểm cực tiểu. Cụ thể theo định nghĩa sách giáo khoa trang 9: $x_0$ được gọi là điểm cực đại của hàm số $f$ nếu tồn tại một khoảng chứa $x_0$ sao cho $f(x) < f(x_0)$ với mọi $x$ khác $x_0$ trong khoảng đó; tương tự, $x_0$ là điểm cực tiểu nếu $f(x) > f(x_0)$ trong một khoảng chứa $x_0$. Điều các em đặc biệt hay bị bẫy trong đề thi là phân biệt ba tên gọi: Điểm cực đại của hàm số là giá trị $x_0$; Giá trị cực đại (hay cực đại) là $y = f(x_0)$; còn Điểm cực đại của đồ thị hàm số phải là một cặp tọa độ $M_0(x_0; f(x_0))$. Cuối cùng hãy nhớ: cực trị chỉ mang tính chất địa phương, nên đôi khi giá trị cực tiểu ở vùng này vẫn có thể lớn hơn giá trị cực đại ở một vùng khác!",
-          audioUrl: "",
+          audioUrl: "assets/audio/b12_1_sec2a.mp3",
           buttonLabel: "Nghe thầy Sáng giảng mục 2a",
           contentHtml: `
             <div class="sub-theory-block" style="text-align: justify;">
@@ -586,7 +586,7 @@ window.LESSON_12_C1_B1_DATA = {
           title: "Cách tìm cực trị của hàm số",
           summary: "Định lí đổi dấu của đạo hàm f'(x), quy tắc 4 bước lập bảng biến thiên tìm cực trị và lưu ý trường hợp đạo hàm không đổi dấu.",
           audioScript: "Bây giờ thầy trò ta cùng đến với Tiểu mục 2b: Cách tìm cực trị của hàm số bằng đạo hàm. Dựa vào bảng biến thiên, các em dễ dàng nhận thấy một quy luật tự nhiên theo Định lí trang 10 sách giáo khoa: Giả sử hàm số $f$ liên tục trên khoảng $(a; b)$ chứa điểm $x_0$ và có đạo hàm trên khoảng này trừ có thể tại $x_0$. Khi $x$ đi qua $x_0$: nếu $f'(x)$ đổi dấu từ dương sang âm, đồ thị đang đi lên chuyển sang đi xuống nên $x_0$ là điểm cực đại; ngược lại, nếu $f'(x)$ đổi dấu từ âm sang dương, đồ thị đang đi xuống chuyển sang đi lên nên $x_0$ là điểm cực tiểu. Còn nếu $f'(x)$ bằng 0 tại $x_0$ nhưng không đổi dấu, chẳng hạn như hàm số $y = x^3$ tại $x = 0$, thì $x_0$ hoàn toàn không phải là điểm cực trị. Ngoài ra với hàm có đạo hàm cấp hai, nếu $f'(x_0) = 0$ và $f''(x_0) < 0$ thì $x_0$ là cực đại; nếu $f''(x_0) > 0$ thì $x_0$ là cực tiểu. Quy trình 4 bước giải chuẩn mực chỉ khác mục 1 ở chỗ tại Bước 4 ta đọc trực tiếp các đỉnh và đáy từ bảng biến thiên.",
-          audioUrl: "",
+          audioUrl: "assets/audio/b12_1_sec2b.mp3",
           buttonLabel: "Nghe thầy Sáng giảng mục 2b",
           contentHtml: `
             <div class="sub-theory-block" style="text-align: justify;">
@@ -779,7 +779,7 @@ window.LESSON_12_C1_B1_DATA = {
       <p style="margin-bottom: 0;"><strong>Bước 4 (Kết luận thời điểm đổi chiều):</strong> Chất điểm đổi chiều lần đầu tại $t = 1\\text{ s}$ ở vị trí cực đại $s(1) = 7\\text{ m}$, và đổi chiều lần thứ hai tại $t = 5\\text{ s}$ ở vị trí cực tiểu $s(5) = -25\\text{ m}$.</p>
     `,
     audioScript: "Qua bài học hôm nay, các em đã có trong tay hai công cụ cực kỳ sắc bén của Giải tích 12: bảng biến thiên để xét tính đơn điệu và quy tắc đổi dấu đạo hàm để tìm cực trị. Áp dụng ngay vào bài toán chất điểm mở đầu $s(t) = t^3 - 9t^2 + 15t$: lấy đạo hàm ta thu được vận tốc $v(t) = 3t^2 - 18t + 15$, triệt tiêu tại $t = 1$ và $t = 5$. Từ đó chất điểm chuyển động theo chiều dương trên khoảng $(0; 1)$ và $(5; +\\infty)$, còn trong khoảng từ 1 đến 5 giây thì chuyển động ngược chiều âm; đồng thời hai thời điểm đổi chiều đúng bằng điểm cực đại $t = 1$ giây tại vị trí 7 mét và điểm cực tiểu $t = 5$ giây tại vị trí âm 25 mét. Bây giờ hãy cùng thầy chinh phục Phần IV luyện tập theo chuẩn đề thi 2026 nhé!",
-    audioUrl: "",
+    audioUrl: "assets/audio/b12_1_wrapup.mp3",
     buttonLabel: "Nghe thầy Sáng chốt kiến thức trọng tâm",
     checkpoints: [
       {

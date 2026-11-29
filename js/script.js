@@ -4633,6 +4633,14 @@ function initDigitalLessons() {
       "assets/audio/b10_7_sec4.mp3": 23.52,
       "assets/audio/b10_7_wrapup.mp3": 26.14,
       "assets/audio/b10_8_welcome.mp3": 18.5,
+    "assets/audio/b12_1_welcome.mp3": 36.22,
+    "assets/audio/b12_1_goals.mp3": 30.36,
+    "assets/audio/b12_1_hook.mp3": 36.17,
+    "assets/audio/b12_1_sec1a.mp3": 60.74,
+    "assets/audio/b12_1_sec1b.mp3": 58.37,
+    "assets/audio/b12_1_sec2a.mp3": 56.5,
+    "assets/audio/b12_1_sec2b.mp3": 55.9,
+    "assets/audio/b12_1_wrapup.mp3": 45.17,
       "assets/audio/b10_8_goals.mp3": 19.6,
       "assets/audio/b10_8_hook.mp3": 42.5,
       "assets/audio/b10_8_sec1.mp3": 26.9,
@@ -6051,6 +6059,14 @@ function initDigitalLessons() {
     "assets/audio/b10_7_sec4.mp3": 23.52,
     "assets/audio/b10_7_wrapup.mp3": 26.14,
     "assets/audio/b10_8_welcome.mp3": 18.5,
+    "assets/audio/b12_1_welcome.mp3": 36.22,
+    "assets/audio/b12_1_goals.mp3": 30.36,
+    "assets/audio/b12_1_hook.mp3": 36.17,
+    "assets/audio/b12_1_sec1a.mp3": 60.74,
+    "assets/audio/b12_1_sec1b.mp3": 58.37,
+    "assets/audio/b12_1_sec2a.mp3": 56.5,
+    "assets/audio/b12_1_sec2b.mp3": 55.9,
+    "assets/audio/b12_1_wrapup.mp3": 45.17,
     "assets/audio/b10_8_goals.mp3": 19.6,
     "assets/audio/b10_8_hook.mp3": 42.5,
     "assets/audio/b10_8_sec1.mp3": 26.9,
@@ -6465,6 +6481,7 @@ function initDigitalLessons() {
     if (audioUrl) {
       try {
         const audioSrc = (window.AUDIO_CACHE && window.AUDIO_CACHE[audioUrl]) ||
+                         (window.B12_1_AUDIO_CACHE && window.B12_1_AUDIO_CACHE[audioUrl]) ||
                          (window.B11_7_AUDIO_CACHE && window.B11_7_AUDIO_CACHE[audioUrl]) ||
                          (window.B11_6_AUDIO_CACHE && window.B11_6_AUDIO_CACHE[audioUrl]) ||
                          (window.B11_5_AUDIO_CACHE && window.B11_5_AUDIO_CACHE[audioUrl]) ||
