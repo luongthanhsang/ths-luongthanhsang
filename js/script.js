@@ -3555,7 +3555,7 @@ function initDigitalLessons() {
   function getDefaultLessonId(grade) {
     if (grade === "10") return "10-c4-b8"; // Mặc định mở Bài 8 (Tổng và hiệu của hai vectơ) mới biên soạn
     if (grade === "11") return "11-c4-b12";
-    if (grade === "12") return "12-c2-b6"; // Mặc định mở Bài 7 (Hệ trục toạ độ trong không gian) mới biên soạn
+    if (grade === "12") return "12-c1-b1"; // Mặc định mở Bài 1 (Tính đơn điệu và cực trị của hàm số) mới biên soạn
     const gradeData = db[grade];
     if (gradeData && gradeData.chapters && gradeData.chapters.length > 0) {
       for (const ch of gradeData.chapters) {
@@ -4712,9 +4712,13 @@ function initDigitalLessons() {
       }
       const poisAttr = (pois && pois.length > 0) ? ` data-pois='${escapeHtml(JSON.stringify(pois))}'` : "";
       const hasPois = (pois && pois.length > 0);
+      const poi1Pct = (pois && pois[0] && typeof pois[0].time === "number" && pois[0].time > 0 && pois[0].time < 1)
+        ? Math.round(pois[0].time * 100) : 35;
+      const poi2Pct = (pois && pois[1] && typeof pois[1].time === "number" && pois[1].time > 0 && pois[1].time < 1)
+        ? Math.round(pois[1].time * 100) : 75;
       const initDuration = (audioUrl && KNOWN_AUDIO_DURATIONS[audioUrl]) 
         ? formatAudioTime(KNOWN_AUDIO_DURATIONS[audioUrl]) 
-        : "00:00";
+        : (scriptText ? formatAudioTime(Math.max(10, Math.round(scriptText.replace(/<[^>]+>/g, ' ').length / 15))) : "00:00");
 
       return `
         <div class="teacher-voice-gold-box"${idAttr}>
@@ -4734,14 +4738,14 @@ function initDigitalLessons() {
           </div>
 
           <!-- THANH THỜI GIAN TIẾN ĐỘ BÀI GIẢNG (AUDIO TIMELINE) -->
-          <div class="gold-audio-timeline-wrap" data-audio-ref="${audioUrl || ''}">
+          <div class="gold-audio-timeline-wrap" data-audio-ref="${audioUrl || ''}" data-poi1-pct="${poi1Pct}" data-poi2-pct="${poi2Pct}">
             <span class="gold-audio-time gold-audio-current-time">00:00</span>
             <div class="gold-audio-seek-track" title="Kéo hoặc nhấn để tua bài giảng">
               <div class="gold-audio-seek-fill"></div>
               <div class="gold-audio-poi-container">
                 ${hasPois ? `
-                  <div class="gold-audio-poi-marker marker-poi-0" style="left: 35%;" title="Điểm dừng 1: Kiểm tra nhanh"></div>
-                  <div class="gold-audio-poi-marker marker-poi-1" style="left: 75%;" title="Điểm dừng 2: Kiểm tra nâng cao"></div>
+                  <div class="gold-audio-poi-marker marker-poi-0" style="left: ${poi1Pct}%;" title="Điểm dừng 1 (${poi1Pct}%): Kiểm tra nhận biết"></div>
+                  ${pois.length >= 2 ? `<div class="gold-audio-poi-marker marker-poi-1" style="left: ${poi2Pct}%;" title="Điểm dừng 2 (${poi2Pct}%): Kiểm tra thông hiểu"></div>` : ''}
                 ` : ''}
               </div>
               <input type="range" class="gold-audio-slider" min="0" max="100" value="0" step="0.1" aria-label="Tua thời gian">
@@ -4917,6 +4921,7 @@ function initDigitalLessons() {
               </div>
             </div>
           ` : ''}
+          ${!lesson.interactiveAudio ? renderStepNavFooterHtml('hook', lesson) : ''}
         </div>
       `;
     }
@@ -5074,7 +5079,7 @@ function initDigitalLessons() {
 
                     <!-- Khung lời giải chi tiết (Mặc định ẩn) -->
                     <div class="solution-collapse-body" id="${exId}" style="display: none;">
-                      <div class="solution-inner-wrap">
+                      <div class="solution-inner-wrap alert alert-success">
                         <div class="solution-title-tag"><i class="fa-solid fa-circle-check text-success"></i> Lời giải chi tiết chuẩn SGK:</div>
                         <div class="solution-content-text">${sub.workedExample.solution}</div>
 
@@ -5088,6 +5093,41 @@ function initDigitalLessons() {
                     </div>
                   </div>
                 ` : ""}
+
+                ${sub.practiceProblem ? (() => {
+                  const prId = `prac-${sIdx}-${subIdx}-${cleanLetter}`;
+                  return `
+                  <div class="worked-example-card practice-problem-card">
+                    <div class="worked-example-header">
+                      <span class="example-pill" style="background: #0284c7; color: #fff;"><i class="fa-solid fa-pen-ruler"></i> ${escapeHtml(sub.practiceProblem.title || "Bài luyện tập tương tự")}</span>
+                    </div>
+                    <div class="example-problem">
+                      <strong>Đề bài:</strong> ${sub.practiceProblem.problem || sub.practiceProblem.question || ''}
+                    </div>
+                    <div class="solution-toggle-bar" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px;">
+                      <button class="btn-toggle-solution" data-target="${prId}" style="background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff;">
+                        <i class="fa-solid fa-eye"></i> Hướng dẫn giải của Thầy Sáng
+                      </button>
+                      ${sub.practiceProblem.hint ? `
+                        <button class="btn-show-hint-btn" data-target="${prId}-hint" style="margin-top: 0;">
+                          <i class="fa-solid fa-lightbulb"></i> Gợi ý
+                        </button>
+                      ` : ''}
+                    </div>
+                    ${sub.practiceProblem.hint ? `
+                      <div class="exam-hint-collapse" id="${prId}-hint" style="display: none;">
+                        <strong><i class="fa-solid fa-lightbulb"></i> Gợi ý của Thầy Sáng:</strong> ${sub.practiceProblem.hint}
+                      </div>
+                    ` : ''}
+                    <div class="solution-collapse-body" id="${prId}" style="display: none;">
+                      <div class="solution-inner-wrap alert alert-info">
+                        <div class="solution-title-tag" style="color: #0369a1;"><i class="fa-solid fa-chalkboard-user"></i> Hướng dẫn giải chi tiết:</div>
+                        <div class="solution-content-text">${sub.practiceProblem.solution || ''}</div>
+                      </div>
+                    </div>
+                  </div>
+                  `;
+                })() : ""}
 
                 ${(sub.checkpoints && sub.checkpoints.length > 0) ? `
                   <div class="section-checkpoints-card" style="margin-top: 18px; padding: 14px 16px; background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px;">
@@ -5274,6 +5314,12 @@ function initDigitalLessons() {
             <p class="recap-text">${escapeHtml(lesson.realworldWrapup.recap || '')}</p>
           </div>
 
+          ${lesson.realworldWrapup.contentHtml ? `
+            <div class="wrapup-rich-summary" style="margin: 14px 0;">
+              ${lesson.realworldWrapup.contentHtml}
+            </div>
+          ` : ''}
+
           <div class="solution-toggle-bar" style="margin: 14px 0;">
             <button class="btn-toggle-solution" data-target="${wrapupSolId}">
               <i class="fa-solid fa-eye"></i> Xem lời giải chi tiết của Thầy Sáng
@@ -5371,12 +5417,18 @@ function initDigitalLessons() {
                             <i class="fa-solid fa-shuffle"></i> Bài toán tương tự
                           </button>
                         ` : ''}
+                        ${q.hint ? `
+                          <button class="btn-show-hint-btn" data-target="hint-${q.id}" style="margin-top: 0;">
+                            <i class="fa-regular fa-lightbulb"></i> Gợi ý
+                          </button>
+                        ` : ''}
                         <button class="btn-show-solution-btn" data-target="sol-${q.id}">
                           <i class="fa-solid fa-lightbulb"></i> Lời giải chi tiết
                         </button>
                       </div>
                     </div>
                     <div class="exam-item-prompt" id="prompt-${q.id}">${qPrompt}</div>
+                    ${q.hint ? `<div class="exam-hint-collapse" id="hint-${q.id}" style="display: none;"><strong><i class="fa-regular fa-lightbulb"></i> Gợi ý của Thầy Sáng:</strong> ${q.hint}</div>` : ''}
                     <div class="checkpoint-options-grid" id="options-${q.id}" style="margin-top: 12px;">
                       ${qOpts.map((opt, oIdx) => {
                         let cIdx = q.correctIndex;
@@ -5430,12 +5482,18 @@ function initDigitalLessons() {
                             <i class="fa-solid fa-shuffle"></i> Bài toán tương tự
                           </button>
                         ` : ''}
+                        ${q.hint ? `
+                          <button class="btn-show-hint-btn" data-target="hint-${qId}" style="margin-top: 0;">
+                            <i class="fa-regular fa-lightbulb"></i> Gợi ý
+                          </button>
+                        ` : ''}
                         <button class="btn-show-solution-btn" data-target="sol-${qId}">
                           <i class="fa-solid fa-lightbulb"></i> Lời giải chi tiết
                         </button>
                       </div>
                     </div>
                     <div class="exam-item-prompt">${qPrompt}</div>
+                    ${q.hint ? `<div class="exam-hint-collapse" id="hint-${qId}" style="display: none;"><strong><i class="fa-regular fa-lightbulb"></i> Gợi ý của Thầy Sáng:</strong> ${q.hint}</div>` : ''}
                     <table class="tf-4part-table">
                       <thead>
                         <tr>
@@ -5519,12 +5577,18 @@ function initDigitalLessons() {
                             <i class="fa-solid fa-shuffle"></i> Bài toán tương tự
                           </button>
                         ` : ''}
+                        ${q.hint ? `
+                          <button class="btn-show-hint-btn" data-target="hint-${q.id}" style="margin-top: 0;">
+                            <i class="fa-regular fa-lightbulb"></i> Gợi ý
+                          </button>
+                        ` : ''}
                         <button class="btn-show-solution-btn" data-target="sol-${q.id}">
                           <i class="fa-solid fa-lightbulb"></i> Lời giải chi tiết
                         </button>
                       </div>
                     </div>
                     <div class="exam-item-prompt" id="prompt-${q.id}">${saRenderedHtml}</div>
+                    ${q.hint ? `<div class="exam-hint-collapse" id="hint-${q.id}" style="display: none;"><strong><i class="fa-regular fa-lightbulb"></i> Gợi ý của Thầy Sáng:</strong> ${q.hint}</div>` : ''}
                     <div class="short-ans-row">
                       <label style="font-weight: 700; color: #1e293b;">Đáp số của em:</label>
                       <input type="text" class="short-ans-input" id="input-${q.id}" placeholder="Nhập số..." data-ans="${targetAns}">
@@ -6162,6 +6226,10 @@ function initDigitalLessons() {
     const sliderEl = playerBox.querySelector(".gold-audio-slider");
     const marker0 = playerBox.querySelector(".marker-poi-0");
     const marker1 = playerBox.querySelector(".marker-poi-1");
+    const poi1Pct = (pois && pois[0] && typeof pois[0].time === "number" && pois[0].time > 0 && pois[0].time < 1)
+      ? Math.round(pois[0].time * 100) : 35;
+    const poi2Pct = (pois && pois[1] && typeof pois[1].time === "number" && pois[1].time > 0 && pois[1].time < 1)
+      ? Math.round(pois[1].time * 100) : 75;
 
     if (durTimeEl && totalDur > 0) {
       durTimeEl.textContent = formatAudioTime(totalDur);
@@ -6178,6 +6246,9 @@ function initDigitalLessons() {
       if (!pois || !pois[idx] || pois[idx].completed) return;
       pois[idx].triggered = true;
       if (audioEl) audioEl.pause();
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        try { window.speechSynthesis.pause(); } catch (e) {}
+      }
       const m = idx === 0 ? marker0 : marker1;
       if (m) m.classList.add("pulsing");
       if (playBtn) {
@@ -6196,6 +6267,8 @@ function initDigitalLessons() {
         }
         if (audioEl && isSpeechActive) {
           audioEl.play().catch(e => console.warn("Audio resume error:", e));
+        } else if (window.speechSynthesis && isSpeechActive) {
+          try { window.speechSynthesis.resume(); } catch (e) {}
         }
       });
     }
@@ -6206,11 +6279,12 @@ function initDigitalLessons() {
       marker0.style.cursor = "pointer";
       marker0.onclick = (e) => {
         e.stopPropagation();
-        const dur = getAudioDuration(audioEl, audioUrl);
-        if (audioEl && dur > 0) audioEl.currentTime = 0.35 * dur;
-        if (fillEl) fillEl.style.width = "35%";
-        if (sliderEl) sliderEl.value = 35;
-        if (curTimeEl && dur > 0) curTimeEl.textContent = formatAudioTime(0.35 * dur);
+        const dur = audioEl ? getAudioDuration(audioEl, audioUrl) : totalDur;
+        if (audioEl && dur > 0) audioEl.currentTime = (poi1Pct / 100) * dur;
+        if (playerBox) playerBox.dataset.simPct = String(poi1Pct);
+        if (fillEl) fillEl.style.width = poi1Pct + "%";
+        if (sliderEl) sliderEl.value = poi1Pct;
+        if (curTimeEl && dur > 0) curTimeEl.textContent = formatAudioTime((poi1Pct / 100) * dur);
         triggerPoi(0);
       };
     }
@@ -6227,11 +6301,12 @@ function initDigitalLessons() {
           triggerPoi(0);
           return;
         }
-        const dur = getAudioDuration(audioEl, audioUrl);
-        if (audioEl && dur > 0) audioEl.currentTime = 0.75 * dur;
-        if (fillEl) fillEl.style.width = "75%";
-        if (sliderEl) sliderEl.value = 75;
-        if (curTimeEl && dur > 0) curTimeEl.textContent = formatAudioTime(0.75 * dur);
+        const dur = audioEl ? getAudioDuration(audioEl, audioUrl) : totalDur;
+        if (audioEl && dur > 0) audioEl.currentTime = (poi2Pct / 100) * dur;
+        if (playerBox) playerBox.dataset.simPct = String(poi2Pct);
+        if (fillEl) fillEl.style.width = poi2Pct + "%";
+        if (sliderEl) sliderEl.value = poi2Pct;
+        if (curTimeEl && dur > 0) curTimeEl.textContent = formatAudioTime((poi2Pct / 100) * dur);
         triggerPoi(1);
       };
     }
@@ -6239,32 +6314,40 @@ function initDigitalLessons() {
     // Gắn sự kiện kéo con trượt tua thời gian
     if (sliderEl) {
       sliderEl.oninput = () => {
-        const dur = getAudioDuration(audioEl, audioUrl);
+        const dur = audioEl ? getAudioDuration(audioEl, audioUrl) : totalDur;
         let targetPct = parseFloat(sliderEl.value);
 
         // Khóa không cho tua vượt qua câu hỏi chưa giải
-        if (pois && pois.length >= 1 && !pois[0].completed && targetPct > 35) {
-          targetPct = 35;
-          sliderEl.value = 35;
+        if (pois && pois.length >= 1 && !pois[0].completed && targetPct > poi1Pct) {
+          targetPct = poi1Pct;
+          sliderEl.value = poi1Pct;
           if (typeof window.showToast === "function") {
-            window.showToast("Em cần trả lời câu hỏi tương tác tại 35% trước khi nghe tiếp nhé!", "warning");
+            window.showToast(`Em cần trả lời câu hỏi tương tác tại ${poi1Pct}% trước khi nghe tiếp nhé!`, "warning");
           }
         }
-        if (pois && pois.length >= 2 && !pois[1].completed && targetPct > 75) {
-          targetPct = 75;
-          sliderEl.value = 75;
+        if (pois && pois.length >= 2 && !pois[1].completed && targetPct > poi2Pct) {
+          targetPct = poi2Pct;
+          sliderEl.value = poi2Pct;
           if (typeof window.showToast === "function") {
-            window.showToast("Em cần trả lời câu hỏi tương tác tại 75% trước khi nghe tiếp nhé!", "warning");
+            window.showToast(`Em cần trả lời câu hỏi tương tác tại ${poi2Pct}% trước khi nghe tiếp nhé!`, "warning");
           }
         }
 
         if (dur > 0) {
           const targetSec = (targetPct / 100) * dur;
           if (audioEl) audioEl.currentTime = targetSec;
+          if (playerBox) playerBox.dataset.simPct = String(targetPct);
           if (fillEl) fillEl.style.width = targetPct + "%";
           if (curTimeEl) curTimeEl.textContent = formatAudioTime(targetSec);
         }
       };
+    }
+
+    if (!audioEl) {
+      playerBox._triggerPoiFn = triggerPoi;
+      playerBox._poi1Pct = poi1Pct;
+      playerBox._poi2Pct = poi2Pct;
+      return;
     }
 
     timelineTicker = setInterval(() => {
@@ -6295,13 +6378,13 @@ function initDigitalLessons() {
           sliderEl.value = pct;
         }
 
-        // Kích hoạt POI 1 tại 35%
-        if (pois && pois.length >= 1 && !pois[0].completed && !pois[0].triggered && pct >= 35) {
+        // Kích hoạt POI 1
+        if (pois && pois.length >= 1 && !pois[0].completed && !pois[0].triggered && pct >= poi1Pct) {
           triggerPoi(0);
         }
 
-        // Kích hoạt POI 2 tại 75%
-        if (pois && pois.length >= 2 && !pois[1].completed && !pois[1].triggered && pct >= 75) {
+        // Kích hoạt POI 2
+        if (pois && pois.length >= 2 && !pois[1].completed && !pois[1].triggered && pct >= poi2Pct) {
           triggerPoi(1);
         }
       }
@@ -6459,10 +6542,10 @@ function initDigitalLessons() {
             };
             currentHtml5Audio.play().catch(err => {
               console.warn("Direct file play failed, fallback WebSpeech:", err);
-              startWebSpeechSynthesis(rawText, speed);
+              startWebSpeechSynthesis(rawText, speed, pois, playBtn);
             });
           } else {
-            startWebSpeechSynthesis(rawText, speed);
+            startWebSpeechSynthesis(rawText, speed, pois, playBtn);
           }
         });
 
@@ -6470,30 +6553,72 @@ function initDigitalLessons() {
         if (playPromise !== undefined) {
           playPromise.catch(e => {
             console.warn("HTML5 audio play blocked/rejected:", e);
-            startWebSpeechSynthesis(rawText, speed);
+            startWebSpeechSynthesis(rawText, speed, pois, playBtn);
           });
         }
         return;
       } catch (e) {
         console.warn("Cannot create HTML5 Audio:", e);
-        startWebSpeechSynthesis(rawText, speed);
+        startWebSpeechSynthesis(rawText, speed, pois, playBtn);
         return;
       }
     }
 
     // 2. NẾU KHÔNG CÓ TỆP MP3: DÙNG BỘ MÁY WEB SPEECH API CHUẨN HÓA TIẾNG VIỆT
-    startWebSpeechSynthesis(rawText, speed);
+    startWebSpeechSynthesis(rawText, speed, pois, playBtn);
   }
 
-  function startWebSpeechSynthesis(rawText, speed = 1.0) {
+  function startWebSpeechSynthesis(rawText, speed = 1.0, pois = [], playBtn = null) {
     const spokenText = mathToVietnameseSpeech(rawText);
     if (!spokenText) {
       stopTeacherSpeech();
       return;
     }
 
+    const estDur = Math.max(12, Math.round(spokenText.length / 15 / speed));
+
+    if (activeVoicePlayer) {
+      startTimelineTicker(activeVoicePlayer, null, estDur, pois, playBtn, "");
+      const durTimeEl = activeVoicePlayer.querySelector(".gold-audio-duration-time");
+      const curTimeEl = activeVoicePlayer.querySelector(".gold-audio-current-time");
+      const fillEl = activeVoicePlayer.querySelector(".gold-audio-seek-fill");
+      const sliderEl = activeVoicePlayer.querySelector(".gold-audio-slider");
+      if (durTimeEl) durTimeEl.textContent = formatAudioTime(estDur);
+      activeVoicePlayer.dataset.simPct = "0";
+      let elapsed = 0;
+      const p1 = activeVoicePlayer._poi1Pct || 35;
+      const p2 = activeVoicePlayer._poi2Pct || 75;
+      stopTimelineTicker();
+      timelineTicker = setInterval(() => {
+        if (!isSpeechActive) { stopTimelineTicker(); return; }
+        if (pois && pois.some(p => p.triggered && !p.completed)) return;
+        const simPct = parseFloat((activeVoicePlayer && activeVoicePlayer.dataset.simPct) || "0");
+        if (simPct > (elapsed / estDur) * 100) {
+          elapsed = (simPct / 100) * estDur;
+        }
+        elapsed += 0.2;
+        if (curTimeEl) curTimeEl.textContent = formatAudioTime(Math.min(estDur, elapsed));
+        const pct = Math.min(100, (elapsed / estDur) * 100);
+        if (activeVoicePlayer) activeVoicePlayer.dataset.simPct = String(pct);
+        if (fillEl) fillEl.style.width = pct + "%";
+        if (sliderEl && !sliderEl.matches(":active")) sliderEl.value = pct;
+
+        if (pois && pois.length >= 1 && !pois[0].completed && !pois[0].triggered && pct >= p1) {
+          if (activeVoicePlayer && activeVoicePlayer._triggerPoiFn) activeVoicePlayer._triggerPoiFn(0);
+        }
+        if (pois && pois.length >= 2 && !pois[1].completed && !pois[1].triggered && pct >= p2) {
+          if (activeVoicePlayer && activeVoicePlayer._triggerPoiFn) activeVoicePlayer._triggerPoiFn(1);
+        }
+        if (pct >= 100) {
+          stopTeacherSpeech();
+          if (typeof window.markCurrentStepDoneOnAudioEnd === "function") {
+            window.markCurrentStepDoneOnAudioEnd();
+          }
+        }
+      }, 200);
+    }
+
     if (!("speechSynthesis" in window)) {
-      stopTeacherSpeech();
       return;
     }
 
@@ -6506,26 +6631,14 @@ function initDigitalLessons() {
     audioIndex = 0;
     startKeepAlive();
 
-    if (activeVoicePlayer) {
-      const durTimeEl = activeVoicePlayer.querySelector(".gold-audio-duration-time");
-      const curTimeEl = activeVoicePlayer.querySelector(".gold-audio-current-time");
-      const fillEl = activeVoicePlayer.querySelector(".gold-audio-seek-fill");
-      const estDur = Math.max(10, Math.round(spokenText.length / 15 / speed));
-      if (durTimeEl) durTimeEl.textContent = formatAudioTime(estDur);
-      let elapsed = 0;
-      stopTimelineTicker();
-      timelineTicker = setInterval(() => {
-        if (!isSpeechActive) { stopTimelineTicker(); return; }
-        elapsed += 0.2;
-        if (curTimeEl) curTimeEl.textContent = formatAudioTime(elapsed);
-        const pct = Math.min(100, (elapsed / estDur) * 100);
-        if (fillEl) fillEl.style.width = pct + "%";
-      }, 200);
+    const viVoice = getVietnameseVoice();
+    if (!viVoice) {
+      console.warn("Trình duyệt chưa có giọng đọc tiếng Việt SAPI; chạy timeline tương tác.");
+      return;
     }
 
     function speakNextChunk() {
       if (!isSpeechActive || audioIndex >= audioQueue.length) {
-        stopTeacherSpeech();
         return;
       }
 
@@ -6534,15 +6647,7 @@ function initDigitalLessons() {
       utter.lang = "vi-VN";
       utter.rate = speed;
       utter.pitch = 0.95;
-
-      const viVoice = getVietnameseVoice();
-      if (viVoice) {
-        utter.voice = viVoice;
-      } else {
-        console.warn("Trình duyệt chưa có giọng đọc tiếng Việt SAPI. Không phát giọng ngoại quốc.");
-        stopTeacherSpeech();
-        return;
-      }
+      utter.voice = viVoice;
 
       utter.onend = () => {
         if (!isSpeechActive) return;
@@ -6798,7 +6903,26 @@ function initDigitalLessons() {
       });
     });
 
-    // 0c. XỬ LÝ NÚT ẨN/HIỆN LỜI GIẢI CHI TIẾT TRONG PHẦN IV
+    // 0c. XỬ LÝ NÚT ẨN/HIỆN LỜI GIẢI CHI TIẾT & GỢI Ý TRONG PHẦN IV
+    container.querySelectorAll(".btn-show-hint-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        const targetId = this.dataset.target;
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          const isHidden = targetEl.style.display === "none" || !targetEl.style.display;
+          targetEl.style.display = isHidden ? "block" : "none";
+          if (isHidden) {
+            this.innerHTML = '<i class="fa-solid fa-eye-slash"></i> Ẩn gợi ý';
+            if (window.MathJax && window.MathJax.typesetPromise) {
+              window.MathJax.typesetPromise([targetEl]).catch(e => console.warn(e));
+            }
+          } else {
+            this.innerHTML = '<i class="fa-regular fa-lightbulb"></i> Gợi ý';
+          }
+        }
+      });
+    });
+
     container.querySelectorAll(".btn-show-solution-btn").forEach(btn => {
       btn.addEventListener("click", function () {
         const targetId = this.dataset.target;
@@ -6843,6 +6967,7 @@ function initDigitalLessons() {
           window.LESSON_11_C4_B10_DATA,
           window.LESSON_11_C4_B11_DATA,
           window.LESSON_11_C4_B12_DATA,
+          window.LESSON_12_C1_B1_DATA,
           window.LESSON_12_C2_B6_DATA,
           window.LESSON_12_C2_B7_DATA,
           window.LESSON_12_C2_B8_DATA
