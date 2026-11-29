@@ -37,7 +37,7 @@
       <nav class="nav-links" id="navLinks">
         <a href="index.html" class="nav-link active"><i class="fa-solid fa-house"></i> Trang chủ</a>
         <a href="bai-hoc-so.html" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Bài học số</a>
-        <a href="thong-bao.html" class="nav-link nav-link-notice"><i class="fa-solid fa-bell"></i> Thông báo <span class="nav-notify-badge" id="navNotifyBadge">4</span></a>
+        <a href="thong-bao.html" class="nav-link nav-link-notice"><i class="fa-solid fa-bell"></i> Thông báo <span class="nav-notify-badge" id="navNotifyBadge">5</span></a>
         <a href="tai-lieu.html" class="nav-link"><i class="fa-solid fa-book-open"></i> Kho tài liệu</a>
         <a href="thi-hsg.html" class="nav-link"><i class="fa-solid fa-trophy"></i> Thi học sinh giỏi</a>
         <a href="trac-nghiem.html" class="nav-link"><i class="fa-solid fa-laptop-code"></i> Trắc nghiệm Online</a>
@@ -179,7 +179,7 @@
         <div class="portal-grid">
           <!-- Card 1: Bảng thông báo -->
           <div class="portal-card" style="position: relative;">
-            <span class="portal-card-badge-notify"><i class="fa-solid fa-bell"></i> 4 Mới</span>
+            <span class="portal-card-badge-notify" id="portalNotifyBadge"><i class="fa-solid fa-bell"></i> 5 Mới</span>
             <div class="portal-card-icon">
               <i class="fa-solid fa-bullhorn"></i>
             </div>
@@ -191,7 +191,8 @@
           </div>
 
           <!-- Card 2: Kho tài liệu -->
-          <div class="portal-card">
+          <div class="portal-card" style="position: relative;">
+            <span class="portal-card-badge-notify" id="portalDocsNewBadge"><i class="fa-solid fa-file-circle-plus"></i> +3 Tài liệu mới</span>
             <div class="portal-card-icon">
               <i class="fa-solid fa-book-open"></i>
             </div>
@@ -203,7 +204,8 @@
           </div>
 
           <!-- Card 3: Thi HSG -->
-          <div class="portal-card card-hsg">
+          <div class="portal-card card-hsg" style="position: relative;">
+            <span class="portal-card-badge-notify" id="portalHsgNewBadge"><i class="fa-solid fa-fire"></i> +3 Chuyên đề mới</span>
             <div class="portal-card-icon">
               <i class="fa-solid fa-trophy"></i>
             </div>
@@ -276,7 +278,7 @@
         </div>
 
         <div class="notice-board-container" style="max-width: 900px; margin: 0 auto;">
-          <div class="notice-list">
+          <div class="notice-list" id="homeNoticeList">
             <!-- Thông báo 1: Mới nhất - Bộ 3 Đề Cuối Kì 1 -->
             <article class="notice-card pinned">
               <div class="notice-date-box" style="background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color: #fff;">
@@ -401,7 +403,8 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Scripts -->
-  <script src="js/script.js?v=20261115_05"></script>
+  <script src="js/document-data.js?v=20261129_01"></script>
+  <script src="js/script.js?v=20261129_01"></script>
 </body>
 </html>
 

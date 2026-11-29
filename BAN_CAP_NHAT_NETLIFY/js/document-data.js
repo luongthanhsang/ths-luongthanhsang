@@ -579,6 +579,7 @@ const DOCUMENTS_DATA = [
     type: "pdf",
     date: "28/11/2026",
     downloads: 120,
+    isNew: true,
     previewUrl: "https://drive.google.com/file/d/1atZefjOVkklQzHl7-ewCclTU6AUeIyEd/preview",
     downloadUrl: "https://drive.google.com/file/d/1atZefjOVkklQzHl7-ewCclTU6AUeIyEd/view?usp=sharing",
     tag: "Chuyên đề 9 (Dãy số BDHSG 26-27)"
@@ -595,9 +596,27 @@ const DOCUMENTS_DATA = [
     type: "pdf",
     date: "28/11/2026",
     downloads: 115,
+    isNew: true,
     previewUrl: "https://drive.google.com/file/d/1G5OTzPCFSwKGf3gV2i1MSiQVugvINXQH/preview",
     downloadUrl: "https://drive.google.com/file/d/1G5OTzPCFSwKGf3gV2i1MSiQVugvINXQH/view?usp=sharing",
     tag: "Chuyên đề 10 (Hình học phẳng HSG)"
+  },
+  {
+    id: "doc-hsg-sang-11",
+    group: "hsg",
+    grade: "all",
+    category: "hsg",
+    title: "Tài liệu Ôn thi HSG THPT | Chuyên đề 11: Tổ hợp – Xác suất (Bồi dưỡng HSG)",
+    description: "Tài liệu bồi dưỡng đội tuyển Học sinh giỏi Toán THPT do ThS. Lương Thanh Sáng biên soạn: Hệ thống chuyên đề Tổ hợp – Xác suất chuyên sâu gồm quy tắc đếm, chỉnh hợp – tổ hợp – hoán vị, nguyên lý bù trừ, nhị thức Newton, phương pháp đếm bằng truy hồi và xác suất cổ điển trong các đề thi HSG các cấp.",
+    pages: null,
+    size: "474 KB",
+    type: "pdf",
+    date: "29/11/2026",
+    downloads: 0,
+    isNew: true,
+    previewUrl: "https://drive.google.com/file/d/11FetZxggccwgSKSJICIClnHC9e6vyOv-/preview",
+    downloadUrl: "https://drive.google.com/file/d/11FetZxggccwgSKSJICIClnHC9e6vyOv-/view?usp=sharing",
+    tag: "Chuyên đề 11 (Tổ hợp - Xác suất HSG)"
   },
   {
     id: "doc-hsg-02",
@@ -646,5 +665,189 @@ const DOCUMENTS_DATA = [
     previewUrl: "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs/preview",
     downloadUrl: "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs/view?usp=sharing",
     tag: "Hình học phẳng nâng cao"
+  }
+];
+
+/**
+ * DỮ LIỆU THÔNG BÁO CHUẨN HÓA TOÀN TRANG
+ * - Tự động kết hợp thêm các tài liệu mới (isNew: true) trong DOCUMENTS_DATA nếu chưa có thông báo riêng.
+ * - Khi có thông báo mới / tài liệu mới (isNew: true), huy hiệu đỏ trên thẻ "Thông báo" sẽ tự động bật và cộng đúng số lượng.
+ */
+const NOTIFICATIONS_DATA = [
+  {
+    id: "notif-hsg-cd11-20261129",
+    day: "29",
+    month: "Tháng 11",
+    dateStr: "29/11/2026",
+    isNew: true,
+    isRedAlert: true,
+    isPinned: true,
+    title: "Phát hành Chuyên đề 11: Tổ hợp – Xác suất (Bồi dưỡng Học sinh giỏi THPT)",
+    excerpt: "Thầy Sáng vừa đăng tải tài liệu mới: Chuyên đề 11 — Tổ hợp & Xác suất bồi dưỡng đội tuyển HSG THPT (quy tắc đếm, chỉnh hợp – tổ hợp – hoán vị, nguyên lý bù trừ, nhị thức Newton, đếm bằng truy hồi và xác suất cổ điển). Tài liệu đã sẵn sàng xem trực tiếp và tải về tại Kho tài liệu (nhóm Bồi dưỡng HSG) và trang Thi Học sinh giỏi.",
+    footerMeta: "Đăng bởi: ThS. Lương Thanh Sáng • Cập nhật ngày 29/11/2026 • Kho tài liệu & HSG",
+    linkUrl: "tai-lieu.html?tab=hsg",
+    linkLabel: "Xem & Tải Chuyên Đề 11 (Thẻ HSG)",
+    linkIcon: "fa-trophy",
+    secondaryLinkUrl: "thi-hsg.html",
+    secondaryLinkLabel: "Vào trang Thi HSG",
+    linkColor: "red",
+    tags: [
+      { text: "Tài liệu mới", tone: "red", icon: "fa-fire" },
+      { text: "Bồi dưỡng HSG", tone: "amber", icon: "fa-trophy" },
+      { text: "Chuyên đề 11", tone: "blue" }
+    ],
+    docIds: ["doc-hsg-sang-11"]
+  },
+  {
+    id: "notif-hsg-cd9-10-20261128",
+    day: "28",
+    month: "Tháng 11",
+    dateStr: "28/11/2026",
+    isNew: true,
+    isRedAlert: true,
+    isPinned: false,
+    title: "Cập nhật Chuyên đề 9 (Dãy số) & Chuyên đề 10 (Hình học phẳng) Bồi dưỡng HSG",
+    excerpt: "Đã cập nhật trọn bộ 2 tài liệu PDF mới nhất cho đội tuyển HSG Toán THPT 2026 - 2027: Chuyên đề 9 (Dãy số truy hồi, đơn điệu, bị chặn, giới hạn) và Chuyên đề 10 (Hình học phẳng thuần túy, phương tích, trục đẳng phương, Ceva, Menelaus, Simson) trong Kho tài liệu và trang Thi Học sinh giỏi.",
+    footerMeta: "Đăng bởi: ThS. Lương Thanh Sáng • Ngày 28/11/2026 • Đội tuyển HSG",
+    linkUrl: "thi-hsg.html",
+    linkLabel: "Mở Trang Thi Học Sinh Giỏi",
+    linkIcon: "fa-trophy",
+    linkColor: "amber",
+    tags: [
+      { text: "Tài liệu mới", tone: "red", icon: "fa-bell" },
+      { text: "Bồi dưỡng HSG", tone: "amber" },
+      { text: "Chuyên đề 9 & 10", tone: "blue" }
+    ],
+    docIds: ["doc-hsg-sang-09", "doc-hsg-sang-10"]
+  },
+  {
+    id: "notif-tx35-20261128",
+    day: "28",
+    month: "Tháng 11",
+    dateStr: "28/11/2026",
+    isNew: true,
+    isRedAlert: false,
+    isPinned: false,
+    title: "Cập nhật Đề ôn tập TX 3.5 Toán 12 (Tọa độ Oxyz & Hình chóp đáy hình thoi)",
+    excerpt: "Hệ thống Giao bài đã bổ sung Đề ôn tập TX 3.5 (15 phút — 6 câu Phần I và 2 câu Đúng/Sai Phần II kèm hình vẽ chuẩn) để Thầy cấu hình, xuất bản và giao bài thi hoán vị trực tuyến cho học sinh.",
+    footerMeta: "Toán 12 • Hệ thống Giao bài & Thi trực tuyến",
+    linkUrl: "giao-bai.html",
+    linkLabel: "Mở Hệ Thống Giao Bài",
+    linkIcon: "fa-cloud-arrow-up",
+    linkColor: "green",
+    tags: [
+      { text: "Đề thi mới", tone: "amber", icon: "fa-bolt" },
+      { text: "Toán 12", tone: "blue" },
+      { text: "TX 3.5", tone: "blue" }
+    ],
+    docIds: []
+  },
+  {
+    id: "notif-hk1-20261123",
+    day: "23",
+    month: "Tháng 11",
+    dateStr: "23/11/2026",
+    isNew: true,
+    isRedAlert: true,
+    isPinned: false,
+    title: "Công bố Bộ 3 Đề Kiểm Tra Cuối Học Kì I Năm Học 2025 - 2026 Chính Thức (Kèm Đáp Án & Lời Giải 100%)",
+    excerpt: "Thầy Sáng đã đăng tải trọn bộ 03 Đề kiểm tra Cuối Học kì I chính thức của Trường THPT Nguyễn Văn Thoại kèm đầy đủ ma trận, đáp án, bảng phân tích điểm và lời giải chi tiết công phu (Mã 0104 Khối 10, Mã 0104 Khối 11, Mã 0102 Khối 12) chuẩn định hướng Bộ GD&ĐT.",
+    footerMeta: "Đăng bởi: ThS. Lương Thanh Sáng • Ngày 23/11/2026",
+    linkUrl: "tai-lieu.html?tab=dekiemtra",
+    linkLabel: "Đến Thẻ Đề Kiểm Tra Trong Kho Tài Liệu",
+    linkIcon: "fa-file-pen",
+    linkColor: "red",
+    tags: [
+      { text: "Tài liệu mới", tone: "red", icon: "fa-fire" },
+      { text: "Đề Kiểm Tra Cuối Kì I", tone: "blue", icon: "fa-file-signature" },
+      { text: "Khối 10, 11, 12", tone: "blue" }
+    ],
+    docIds: ["doc-kt-hk1-toan12-2026", "doc-kt-hk1-toan11-2026", "doc-kt-hk1-toan10-2026"]
+  },
+  {
+    id: "notif-oxyz56-20261123",
+    day: "23",
+    month: "Tháng 11",
+    dateStr: "23/11/2026",
+    isNew: true,
+    isRedAlert: false,
+    isPinned: false,
+    title: "Phát hành Chuyên Đề: Vectơ & Hệ Trục Tọa Độ Trong Không Gian (Oxyz) - Toàn Tập 56 Trang",
+    excerpt: "Tài liệu chuyên đề 56 trang do Thầy trực tiếp biên soạn theo chuẩn Bộ GD&ĐT: Bao quát trọn vẹn Bài 6 (Vectơ không gian), Bài 7 (Hệ trục Oxyz), Bài 8 (Biểu thức tọa độ các phép toán) và hệ thống bài toán thực tế (Flycam, Boeing 787, Radar phòng không, Vệ tinh LEO).",
+    footerMeta: "Khối 12 • 56 trang PDF chất lượng cao",
+    linkUrl: "tai-lieu.html?tab=lop12",
+    linkLabel: "Xem Chuyên Đề Lớp 12 Trong Kho Tài Liệu",
+    linkIcon: "fa-book",
+    linkColor: "blue",
+    tags: [
+      { text: "Tài Liệu Mới", tone: "red", icon: "fa-star" },
+      { text: "Toán 12", tone: "blue" },
+      { text: "Chương II Oxyz", tone: "blue" }
+    ],
+    docIds: ["doc-12-05"]
+  },
+  {
+    id: "notif-kttx3-20261122",
+    day: "22",
+    month: "Tháng 11",
+    dateStr: "22/11/2026",
+    isNew: false,
+    isRedAlert: false,
+    isPinned: false,
+    title: "Khởi động Đề Kiểm Tra Thường Xuyên Lần 3 Môn Toán 12 Trực Tuyến (KTTX 3 - 15 Phút)",
+    excerpt: "Hệ thống thi trắc nghiệm đã kích hoạt Đề KTTX Lần 3 chuyên đề Tọa độ và phép toán vectơ trong không gian Oxyz (Mã đề: 12.KTTX3). Đề thi gồm 8 câu hỏi chuẩn ma trận (6 câu trắc nghiệm 4 lựa chọn, 2 câu Đúng/Sai) với hình vẽ không gian SVG chuẩn hóa.",
+    footerMeta: "Thời gian: 15 phút • Tự động tính giờ và xuất điểm",
+    linkUrl: "trac-nghiem.html?exam=12_KTTX3_VEC",
+    linkLabel: "Vào Phòng Thi Trực Tuyến Ngay",
+    linkIcon: "fa-laptop-code",
+    linkColor: "green",
+    tags: [
+      { text: "Thi Online", tone: "amber", icon: "fa-bolt" },
+      { text: "Toán 12", tone: "blue" },
+      { text: "KTTX Lần 3", tone: "blue" }
+    ],
+    docIds: []
+  },
+  {
+    id: "notif-vec10-20261122",
+    day: "22",
+    month: "Tháng 11",
+    dateStr: "22/11/2026",
+    isNew: false,
+    isRedAlert: false,
+    isPinned: false,
+    title: "Cập nhật Tuyệt Phẩm Chương IV: Vectơ Môn Toán 10 (Trọn Bộ 74 Trang Đầy Đủ)",
+    excerpt: "Cẩm nang toàn tập 74 trang bao quát trọn vẹn 5 bài học lớn của Toán 10 (Khái niệm mở đầu, Tổng & hiệu vectơ, Tích của một số với vectơ, Vectơ trong mặt phẳng Oxy, Tích vô hướng) bám sát SGK Kết nối tri thức và các dạng toán thực tế liên môn Vật lý.",
+    footerMeta: "Khối 10 • 74 trang PDF chuẩn cấu trúc mới",
+    linkUrl: "tai-lieu.html?tab=lop10",
+    linkLabel: "Xem Chuyên Đề Lớp 10 Trong Kho Tài Liệu",
+    linkIcon: "fa-book-bookmark",
+    linkColor: "blue",
+    tags: [
+      { text: "Tài Liệu Toán 10", tone: "blue", icon: "fa-book-bookmark" },
+      { text: "74 trang", tone: "blue" }
+    ],
+    docIds: ["doc-10-05"]
+  },
+  {
+    id: "notif-hsg-ag-20261114",
+    day: "14",
+    month: "Tháng 11",
+    dateStr: "14/11/2026",
+    isNew: false,
+    isRedAlert: false,
+    isPinned: false,
+    title: "Tài Liệu Độc Quyền & Kế Hoạch Ôn Luyện Đội Tuyển Học Sinh Giỏi Cấp Tỉnh Năm Học 2025 – 2026",
+    excerpt: "Thầy Sáng chia sẻ Đề thi chính thức kèm Bảng lời giải chi tiết 100% (16 trang công phu) Kỳ thi chọn HSG cấp Tỉnh môn Toán năm học 2025 – 2026 của Sở GD&ĐT An Giang: Giải mã 10 bài toán tự luận kinh điển.",
+    footerMeta: "Đội tuyển HSG • Đề thi chính thức Sở GD&ĐT An Giang",
+    linkUrl: "thi-hsg.html",
+    linkLabel: "Đến Chuyên Mục Bồi Dưỡng HSG",
+    linkIcon: "fa-trophy",
+    linkColor: "amber",
+    tags: [
+      { text: "Bồi dưỡng HSG", tone: "amber", icon: "fa-trophy" },
+      { text: "Khối 10, 11 & 12", tone: "blue" }
+    ],
+    docIds: ["doc-hsg-ag-2026"]
   }
 ];

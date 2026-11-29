@@ -13,6 +13,7 @@ function initThsSangApp() {
   initDynamicSchoolYear();
   initNavigation();
   initNavbarNotifyBadge();
+  initDynamicNotices();
   initDigitalLessons();
   initDocumentRepository();
   initQuizSystem();
@@ -64,6 +65,66 @@ function initDynamicSchoolYear() {
    ========================================================================== */
 const BASE_WEBSITE_VISITS = 52480;
 const BASE_TOTAL_DOWNLOADS = 37390;
+const DOC_FIREBASE_DB_URL = "https://luu-diem-hoc-sinh-default-rtdb.asia-southeast1.firebasedatabase.app";
+let cloudDocDownloadDeltas = {};
+let cloudTotalDownloadDelta = 0;
+
+function safeFirebaseDocKey(docId) {
+  return String(docId || "unknown").replace(/[.#$\[\]\/]/g, "_");
+}
+
+function getDocTotalDownloads(docId, fallbackInitial) {
+  const safeId = safeFirebaseDocKey(docId);
+  let baseCount = (typeof fallbackInitial === "number" && !isNaN(fallbackInitial)) ? fallbackInitial : 0;
+  if (typeof DOCUMENTS_DATA !== "undefined" && Array.isArray(DOCUMENTS_DATA)) {
+    const docObj = DOCUMENTS_DATA.find(d => d.id === docId);
+    if (docObj && typeof docObj.downloads === "number" && !isNaN(docObj.downloads)) {
+      baseCount = docObj.downloads;
+    }
+  }
+  const localDelta = parseInt(localStorage.getItem("ths_sang_doc_dl_" + docId), 10) || 0;
+  const cloudDelta = Number(cloudDocDownloadDeltas[safeId]) || 0;
+  return baseCount + Math.max(cloudDelta, localDelta);
+}
+
+function refreshVisibleDocDownloadCounts() {
+  try {
+    const countEls = document.querySelectorAll('[id^="dl-count-"]');
+    countEls.forEach(el => {
+      const docId = el.id.replace("dl-count-", "");
+      if (!docId) return;
+      const fallback = parseInt((el.textContent || "").replace(/[^\d]/g, ""), 10);
+      el.textContent = getDocTotalDownloads(docId, isNaN(fallback) ? 0 : fallback).toLocaleString("vi-VN");
+    });
+  } catch (err) {}
+}
+
+function getEffectiveTotalDownloads() {
+  const localTotal = parseInt(localStorage.getItem("ths_sang_total_downloads"), 10) || BASE_TOTAL_DOWNLOADS;
+  const cloudTotal = BASE_TOTAL_DOWNLOADS + (Number(cloudTotalDownloadDelta) || 0);
+  return Math.max(BASE_TOTAL_DOWNLOADS, localTotal, cloudTotal);
+}
+
+function syncCloudDownloadCounters() {
+  if (typeof fetch !== "function" || !DOC_FIREBASE_DB_URL) return;
+  fetch(`${DOC_FIREBASE_DB_URL}/ts_store/doc_downloads.json`, { cache: "no-store" })
+    .then(resp => (resp.ok ? resp.json() : null))
+    .then(data => {
+      if (!data || typeof data !== "object") return;
+      cloudTotalDownloadDelta = Math.max(0, Number(data.total_delta) || 0);
+      cloudDocDownloadDeltas = (data.items && typeof data.items === "object") ? data.items : {};
+
+      const effectiveTotal = getEffectiveTotalDownloads();
+      localStorage.setItem("ths_sang_total_downloads", effectiveTotal);
+
+      const totalVisits = parseInt(localStorage.getItem("ths_sang_total_visits"), 10) || BASE_WEBSITE_VISITS;
+      const onlineEl = document.getElementById("footerOnlineCount");
+      const currentOnline = onlineEl ? (parseInt(onlineEl.textContent, 10) || 24) : 24;
+      updateCounterElements(totalVisits, effectiveTotal, currentOnline);
+      refreshVisibleDocDownloadCounts();
+    })
+    .catch(() => {});
+}
 
 function initWebsiteCounters() {
   try {
@@ -82,11 +143,8 @@ function initWebsiteCounters() {
     }
 
     // 2. Download Counter
-    let totalDownloads = parseInt(localStorage.getItem("ths_sang_total_downloads"), 10);
-    if (!totalDownloads || isNaN(totalDownloads) || totalDownloads < BASE_TOTAL_DOWNLOADS) {
-      totalDownloads = BASE_TOTAL_DOWNLOADS;
-      localStorage.setItem("ths_sang_total_downloads", totalDownloads);
-    }
+    let totalDownloads = getEffectiveTotalDownloads();
+    localStorage.setItem("ths_sang_total_downloads", totalDownloads);
 
     // 3. Online Visitors (dao động thực tế giữa 18 và 36 học sinh)
     const currentHour = new Date().getHours();
@@ -96,6 +154,8 @@ function initWebsiteCounters() {
     const onlineCount = baseOnline + Math.floor(Math.sin(Date.now() / 60000) * 5) + Math.floor(Math.random() * 3);
 
     updateCounterElements(totalVisits, totalDownloads, onlineCount);
+    refreshVisibleDocDownloadCounts();
+    syncCloudDownloadCounters();
   } catch (err) {
     console.warn("Lỗi khởi tạo bộ đếm truy cập:", err);
   }
@@ -138,32 +198,54 @@ function updateCounterElements(visits, downloads, online) {
 }
 
 window.handleDocDownload = function(docId, docTitle) {
+  const displayTitle = docTitle || docId || "Tài liệu học tập";
   try {
-    // Tăng lượt tải của tài liệu cụ thể
-    let docDl = parseInt(localStorage.getItem("ths_sang_doc_dl_" + docId), 10) || 0;
-    docDl += 1;
-    localStorage.setItem("ths_sang_doc_dl_" + docId, docDl);
+    const safeId = safeFirebaseDocKey(docId || displayTitle);
 
-    // Tăng tổng lượt tải toàn trang
-    let totalDownloads = parseInt(localStorage.getItem("ths_sang_total_downloads"), 10) || BASE_TOTAL_DOWNLOADS;
-    totalDownloads += 1;
-    localStorage.setItem("ths_sang_total_downloads", totalDownloads);
+    // Cộng dồn lượt tải của tài liệu cụ thể (local + cloud)
+    const prevLocalDocDl = parseInt(localStorage.getItem("ths_sang_doc_dl_" + docId), 10) || 0;
+    const prevCloudDocDl = Number(cloudDocDownloadDeltas[safeId]) || 0;
+    const nextDocDl = Math.max(prevLocalDocDl, prevCloudDocDl) + 1;
+    localStorage.setItem("ths_sang_doc_dl_" + docId, nextDocDl);
+    cloudDocDownloadDeltas[safeId] = nextDocDl;
 
-    // Cập nhật DOM của thẻ tài liệu
+    // Cộng dồn tổng lượt tải toàn trang (local + cloud)
+    const nextTotalDownloads = getEffectiveTotalDownloads() + 1;
+    cloudTotalDownloadDelta = Math.max(cloudTotalDownloadDelta + 1, nextTotalDownloads - BASE_TOTAL_DOWNLOADS);
+    localStorage.setItem("ths_sang_total_downloads", nextTotalDownloads);
+
+    // Cập nhật DOM ngay lập tức trên cả Kho tài liệu & trang Thi HSG
     const el = document.getElementById("dl-count-" + docId);
-    if (el && typeof DOCUMENTS_DATA !== "undefined") {
-      const docObj = DOCUMENTS_DATA.find(d => d.id === docId);
-      const initial = (docObj && docObj.downloads) ? docObj.downloads : 950;
-      el.textContent = (initial + docDl).toLocaleString("vi-VN");
+    if (el) {
+      el.textContent = getDocTotalDownloads(docId).toLocaleString("vi-VN");
     }
 
-    // Cập nhật các badge counter trên trang
-    let totalVisits = parseInt(localStorage.getItem("ths_sang_total_visits"), 10) || BASE_WEBSITE_VISITS;
-    updateCounterElements(totalVisits, totalDownloads, 24);
+    const totalVisits = parseInt(localStorage.getItem("ths_sang_total_visits"), 10) || BASE_WEBSITE_VISITS;
+    const onlineEl = document.getElementById("footerOnlineCount");
+    const currentOnline = onlineEl ? (parseInt(onlineEl.textContent, 10) || 24) : 24;
+    updateCounterElements(totalVisits, nextTotalDownloads, currentOnline);
 
-    showToast(`🎉 Đang tải tài liệu: "${docTitle}". Thầy Sáng chúc em ôn tập thật tốt!`, "success");
+    // Đồng bộ cộng dồn nguyên tử lên Firebase Realtime DB (đa thiết bị)
+    if (typeof fetch === "function" && DOC_FIREBASE_DB_URL) {
+      const incPayload = { ".sv": { "increment": 1 } };
+      fetch(`${DOC_FIREBASE_DB_URL}/ts_store/doc_downloads.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ total_delta: incPayload }),
+        keepalive: true
+      }).catch(() => {});
+
+      fetch(`${DOC_FIREBASE_DB_URL}/ts_store/doc_downloads/items.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ [safeId]: incPayload }),
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    showToast(`🎉 Đang tải tài liệu: "${displayTitle}". Thầy Sáng chúc em ôn tập thật tốt!`, "success");
   } catch (e) {
-    showToast(`Đang mở tải: "${docTitle}"`, "info");
+    showToast(`Đang mở tải: "${displayTitle}"`, "info");
   }
 };
 
@@ -236,28 +318,202 @@ function initNavigation() {
 }
 
 /**
- * Tự động gắn và cập nhật Huy hiệu thông báo (Số màu đỏ ở góc phải trên thẻ Thông báo)
- * Thể hiện số lượng cập nhật mới nhất (Bộ 3 đề cuối kì 1, Oxyz 56 trang, KTTX 3, v.v.)
+ * Tổng hợp danh sách thông báo chuẩn hóa (kết hợp NOTIFICATIONS_DATA + tài liệu mới isNew trong DOCUMENTS_DATA)
+ */
+function getUnifiedNotifications() {
+  const list = [];
+  const coveredDocIds = new Set();
+
+  if (typeof NOTIFICATIONS_DATA !== "undefined" && Array.isArray(NOTIFICATIONS_DATA)) {
+    NOTIFICATIONS_DATA.forEach(item => {
+      if (!item) return;
+      list.push(item);
+      if (Array.isArray(item.docIds)) {
+        item.docIds.forEach(id => coveredDocIds.add(id));
+      }
+    });
+  }
+
+  // Tự động phát hiện bất kỳ tài liệu nào mới tải lên (isNew: true) chưa có thẻ thông báo riêng
+  if (typeof DOCUMENTS_DATA !== "undefined" && Array.isArray(DOCUMENTS_DATA)) {
+    const autoDocs = DOCUMENTS_DATA.filter(d => d && d.isNew && !coveredDocIds.has(d.id));
+    autoDocs.reverse().forEach(doc => {
+      const grp = getDocGroup(doc);
+      const parts = String(doc.date || "29/11/2026").split("/");
+      const day = parts[0] || "29";
+      const monthNum = parseInt(parts[1], 10) || 11;
+      list.unshift({
+        id: "auto-doc-" + doc.id,
+        day: day,
+        month: "Tháng " + monthNum,
+        dateStr: doc.date || "",
+        isNew: true,
+        isRedAlert: true,
+        isPinned: true,
+        title: "Tài liệu mới: " + doc.title,
+        excerpt: doc.description || "Tài liệu vừa được Thầy Sáng cập nhật lên hệ thống.",
+        footerMeta: `Đăng bởi: ThS. Lương Thanh Sáng • Ngày ${doc.date || "mới cập nhật"}`,
+        linkUrl: `tai-lieu.html?tab=${grp}`,
+        linkLabel: "Xem & Tải Tài Liệu Ngay",
+        linkIcon: "fa-folder-open",
+        secondaryLinkUrl: grp === "hsg" ? "thi-hsg.html" : "",
+        secondaryLinkLabel: grp === "hsg" ? "Trang Thi HSG" : "",
+        linkColor: "red",
+        tags: [
+          { text: "Tài liệu mới", tone: "red", icon: "fa-fire" },
+          { text: doc.tag || "Cập nhật mới", tone: "blue" }
+        ],
+        docIds: [doc.id]
+      });
+    });
+  }
+
+  return list;
+}
+
+/**
+ * Tự động gắn và cập nhật Huy hiệu thông báo (Số màu đỏ ở góc phải trên thẻ Thông báo & Portal Card)
+ * Có tài liệu mới / thông báo mới => Tự động hiển thị thông báo đỏ với đúng số lượng
  */
 function initNavbarNotifyBadge() {
   try {
-    const notifyLinks = document.querySelectorAll('a[href="thong-bao.html"], a[href*="thong-bao.html"]');
-    notifyLinks.forEach(link => {
+    const notifications = getUnifiedNotifications();
+    const newNoticesCount = notifications.filter(n => n && n.isNew).length;
+    const hasNew = newNoticesCount > 0;
+    const badgeText = hasNew ? String(newNoticesCount) : "";
+    const tooltipText = hasNew
+      ? `Có ${newNoticesCount} thông báo & tài liệu mới từ Thầy Sáng`
+      : "Chưa có thông báo mới";
+
+    // Chỉ gắn huy hiệu lên các liên kết Thông báo trên thanh điều hướng (.nav-links)
+    const navNotifyLinks = document.querySelectorAll('.nav-links a[href*="thong-bao.html"]');
+    navNotifyLinks.forEach((link, idx) => {
       link.classList.add("nav-link-notice");
       let badge = link.querySelector(".nav-notify-badge");
       if (!badge) {
         badge = document.createElement("span");
         badge.className = "nav-notify-badge";
-        badge.id = "navNotifyBadge";
-        badge.textContent = "4";
-        badge.title = "Có 4 cập nhật tài liệu & đề thi mới nhất từ Thầy Sáng";
+        if (idx === 0) badge.id = "navNotifyBadge";
         link.appendChild(badge);
+      }
+      if (hasNew) {
+        badge.textContent = badgeText;
+        badge.title = tooltipText;
+        badge.style.display = "inline-flex";
       } else {
-        badge.textContent = "4";
+        badge.textContent = "0";
+        badge.style.display = "none";
       }
     });
+
+    // Đồng bộ huy hiệu đỏ trên thẻ "Bảng Thông Báo & Tin Tức" ở Trang chủ (index.html)
+    const portalBadge = document.getElementById("portalNotifyBadge");
+    if (portalBadge) {
+      if (hasNew) {
+        portalBadge.innerHTML = `<i class="fa-solid fa-bell"></i> ${newNoticesCount} Mới`;
+        portalBadge.style.display = "inline-flex";
+      } else {
+        portalBadge.style.display = "none";
+      }
+    }
+
+    // Đồng bộ huy hiệu đỏ trên thẻ "Kho Tài Liệu" và "Thi Học Sinh Giỏi" nếu có tài liệu mới tải lên
+    if (typeof DOCUMENTS_DATA !== "undefined" && Array.isArray(DOCUMENTS_DATA)) {
+      const newDocs = DOCUMENTS_DATA.filter(d => d && d.isNew);
+      const newHsgDocs = newDocs.filter(d => getDocGroup(d) === "hsg");
+
+      const portalDocsBadge = document.getElementById("portalDocsNewBadge");
+      if (portalDocsBadge) {
+        if (newDocs.length > 0) {
+          portalDocsBadge.innerHTML = `<i class="fa-solid fa-file-circle-plus"></i> +${newDocs.length} Tài liệu mới`;
+          portalDocsBadge.style.display = "inline-flex";
+        } else {
+          portalDocsBadge.style.display = "none";
+        }
+      }
+
+      const portalHsgBadge = document.getElementById("portalHsgNewBadge");
+      if (portalHsgBadge) {
+        if (newHsgDocs.length > 0) {
+          portalHsgBadge.innerHTML = `<i class="fa-solid fa-fire"></i> +${newHsgDocs.length} Chuyên đề mới`;
+          portalHsgBadge.style.display = "inline-flex";
+        } else {
+          portalHsgBadge.style.display = "none";
+        }
+      }
+    }
   } catch (err) {
     console.warn("Lỗi gắn badge thông báo:", err);
+  }
+}
+
+function buildNoticeCardHtml(notice) {
+  const isRed = !!(notice.isRedAlert || notice.isNew);
+  const dateBoxStyle = isRed
+    ? ' style="background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color: #fff;"'
+    : "";
+  const dateDayStyle = isRed ? ' style="color: #fff;"' : "";
+  const dateMonthStyle = isRed ? ' style="color: #fee2e2;"' : "";
+  const titleStyle = isRed ? ' style="color: #b91c1c;"' : "";
+
+  const tagsHtml = (Array.isArray(notice.tags) ? notice.tags : []).map(tag => {
+    let tagStyle = "";
+    if (tag.tone === "red") tagStyle = ' style="background:#fee2e2; color:#b91c1c; border:1px solid #fecaca;"';
+    else if (tag.tone === "amber") tagStyle = ' style="background:#fef3c7; color:#b45309;"';
+    else if (tag.tone === "blue") tagStyle = ' style="background:#dbeafe; color:#1e40af;"';
+    const iconHtml = tag.icon ? `<i class="fa-solid ${tag.icon}"></i> ` : "";
+    return `<span class="notice-tag"${tagStyle}>${iconHtml}${escapeHtml(tag.text)}</span>`;
+  }).join("");
+
+  let btnBg = "";
+  if (notice.linkColor === "red") btnBg = ' style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);"';
+  else if (notice.linkColor === "green") btnBg = ' style="background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);"';
+  else if (notice.linkColor === "amber") btnBg = ' style="background: linear-gradient(135deg, #d97706 0%, #b45309 100%);"';
+
+  const secondaryBtnHtml = notice.secondaryLinkUrl
+    ? `<a href="${notice.secondaryLinkUrl}" class="notice-link-btn" style="background: linear-gradient(135deg, #d97706 0%, #b45309 100%);"><i class="fa-solid fa-award"></i> ${escapeHtml(notice.secondaryLinkLabel || "Xem thêm")} <i class="fa-solid fa-arrow-right"></i></a>`
+    : "";
+
+  return `
+    <article class="notice-card${notice.isPinned ? " pinned" : ""}">
+      <div class="notice-date-box"${dateBoxStyle}>
+        <div class="notice-date-day"${dateDayStyle}>${escapeHtml(notice.day || "")}</div>
+        <div class="notice-date-month"${dateMonthStyle}>${escapeHtml(notice.month || "")}</div>
+      </div>
+      <div class="notice-content">
+        <div class="notice-meta" style="flex-wrap: wrap;">${tagsHtml}</div>
+        <h3 class="notice-title"${titleStyle}>${escapeHtml(notice.title || "")}</h3>
+        <p class="notice-excerpt">${escapeHtml(notice.excerpt || "")}</p>
+        <div class="notice-footer" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+          <span><i class="fa-regular fa-clock"></i> ${escapeHtml(notice.footerMeta || "")}</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <a href="${notice.linkUrl || "tai-lieu.html"}" class="notice-link-btn"${btnBg}>
+              <i class="fa-solid ${notice.linkIcon || "fa-arrow-up-right-from-square"}"></i> ${escapeHtml(notice.linkLabel || "Xem chi tiết")} <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            ${secondaryBtnHtml}
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function initDynamicNotices() {
+  try {
+    const notifications = getUnifiedNotifications();
+    if (!notifications.length) return;
+
+    const fullNoticeList = document.getElementById("noticeList");
+    if (fullNoticeList) {
+      fullNoticeList.innerHTML = notifications.map(buildNoticeCardHtml).join("");
+    }
+
+    const homeNoticeList = document.getElementById("homeNoticeList");
+    if (homeNoticeList) {
+      homeNoticeList.innerHTML = notifications.slice(0, 3).map(buildNoticeCardHtml).join("");
+    }
+  } catch (err) {
+    console.warn("Lỗi render bảng thông báo:", err);
   }
 }
 
@@ -535,6 +791,7 @@ function renderDocuments() {
             </div>
             <div>
               <div class="doc-badges">
+                ${doc.isNew ? `<span class="doc-tag-badge" style="background:#dc2626; color:#ffffff; font-weight:800;"><i class="fa-solid fa-bell"></i> MỚI</span>` : ""}
                 ${categoryBadgeText ? `<span class="doc-grade-badge">${categoryBadgeText}</span>` : ""}
                 ${fileTypeBadge}
                 ${doc.tag ? `<span class="doc-tag-badge">${doc.tag}</span>` : ""}
@@ -551,7 +808,7 @@ function renderDocuments() {
             ${doc.pages ? `<span><i class="fa-regular fa-file"></i> ${doc.pages} trang</span>` : `<span><i class="fa-regular fa-file-pdf"></i> Tài liệu PDF</span>`}
             ${doc.size ? `<span><i class="fa-solid fa-hard-drive"></i> ${doc.size}</span>` : ''}
             <span><i class="fa-regular fa-calendar"></i> ${doc.date}</span>
-            <span class="doc-downloads-meta"><i class="fa-solid fa-cloud-arrow-down" style="color: #0284c7;"></i> <strong id="dl-count-${doc.id}">${((doc.downloads || 950) + (parseInt(localStorage.getItem("ths_sang_doc_dl_" + doc.id), 10) || 0)).toLocaleString("vi-VN")}</strong> lượt tải</span>
+            <span class="doc-downloads-meta"><i class="fa-solid fa-cloud-arrow-down" style="color: #0284c7;"></i> <strong id="dl-count-${doc.id}">${getDocTotalDownloads(doc.id, doc.downloads).toLocaleString("vi-VN")}</strong> lượt tải</span>
           </div>
 
           <div class="doc-actions" style="display: flex; flex-wrap: wrap; gap: 8px;">
@@ -635,6 +892,9 @@ window.openDocPreview = function(docId) {
     modalOpenExternalBtn.onclick = () => handleDocDownload(doc.id, doc.title);
   }
 
+  const gradeLabel = (doc.grade && doc.grade !== "all") ? `Khối ${doc.grade}` : "THPT / HSG";
+  const pageOrSizeLabel = doc.pages ? `${doc.pages} trang` : (doc.size || "Tài liệu PDF");
+
   // Hiển thị khung xem tài liệu:
   modalBody.innerHTML = `
     <div style="width:100%; height:100%; display:flex; flex-direction:column;">
@@ -645,7 +905,7 @@ window.openDocPreview = function(docId) {
         title="${escapeHtml(doc.title)}"
       ></iframe>
       <div style="padding: 8px 16px; background: #e2e8f0; font-size: 0.8rem; color: #475569; display: flex; justify-content: space-between; align-items: center;">
-        <span><i class="fa-solid fa-info-circle"></i> Tài liệu: ${escapeHtml(doc.title)} (Khối ${doc.grade} - ${doc.pages} trang)</span>
+        <span><i class="fa-solid fa-info-circle"></i> Tài liệu: ${escapeHtml(doc.title)} (${gradeLabel} - ${pageOrSizeLabel})</span>
         <span>Nếu khung xem trước không tải được do chặn bên ngoài, vui lòng bấm nút "Tải về máy" ở góc phải</span>
       </div>
     </div>
@@ -665,10 +925,6 @@ window.closeDocPreview = function() {
   if (modalBody) {
     modalBody.innerHTML = ""; // Dọn sạch iframe tránh chạy nền
   }
-};
-
-window.handleDocDownload = function(docTitle) {
-  showToast(`Đang chuyển đến liên kết tải tài liệu: "${docTitle}"`, "info");
 };
 
 /* ==========================================================================
