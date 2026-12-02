@@ -77,6 +77,23 @@ const DOCUMENTS_DATA = [
     downloadUrl: "https://drive.google.com/file/d/11w68qwjGldxUQuCzM2a7NixpEwwlHE-9/view?usp=sharing",
     tag: "Chương 4 Trọn bộ (74 trang)"
   },
+  {
+    id: "doc-10-06",
+    group: "lop10",
+    grade: "10",
+    category: "daiso",
+    title: "Toán 10 | Chương V: Các Số Đặc Trưng Của Mẫu Số Liệu Không Ghép Nhóm - Lý Thuyết, Bấm Máy Casio/Vinacal & Trắc Nghiệm 3 Phần (17 trang) - ThS. Lương Thanh Sáng",
+    description: "Tài liệu chuyên đề Toán 10 Chương V: Các số đặc trưng của mẫu số liệu không ghép nhóm (17 trang trọn bộ) do ThS. Lương Thanh Sáng (THPT Nguyễn Văn Thoại, Thoại Sơn, An Giang) biên soạn theo chuẩn SGK Kết nối tri thức với cuộc sống. Bao quát đầy đủ 3 bài học: Bài 12 (Số gần đúng và sai số), Bài 13 (Các số đặc trưng đo xu thế trung tâm: số trung bình cộng, mốt, trung vị và tứ phân vị Q1, Q2, Q3), Bài 14 (Các số đặc trưng đo độ phân tán: khoảng biến thiên R, khoảng tứ phân vị ΔQ, phương sai s², độ lệch chuẩn s và biểu đồ hộp phát hiện giá trị bất thường). Tích hợp hướng dẫn bấm máy Casio fx-580VN X & Vinacal 680EX Plus cùng bộ đề 20 câu Nhiều lựa chọn + 8 câu Đúng/Sai + 6 câu Trả lời ngắn và Phụ lục đáp án chi tiết.",
+    pages: 17,
+    size: "337 KB",
+    type: "pdf",
+    date: "02/12/2026",
+    downloads: 0,
+    isNew: true,
+    previewUrl: "https://drive.google.com/file/d/1nAc6OFvbHzHbY21InVzsM_yOYix421UM/preview",
+    downloadUrl: "https://drive.google.com/file/d/1nAc6OFvbHzHbY21InVzsM_yOYix421UM/view?usp=sharing",
+    tag: "Chương 5 Thống kê (17 trang)"
+  },
 
   // ==================== 2. CÁC CHƯƠNG, CÁC BÀI LỚP 11 ====================
   {
@@ -127,8 +144,59 @@ const DOCUMENTS_DATA = [
     downloadUrl: "https://drive.google.com/file/d/1L31cOiKYP9mn6IZ5yyHS-uyIXe7MUPl8/view?usp=sharing",
     tag: "Chương 4 (Hình không gian 64 trang)"
   },
+  {
+    id: "doc-11-05",
+    group: "lop11",
+    grade: "11",
+    category: "daiso",
+    title: "Toán 11 | Chuyên Đề Thống Kê (Chương III) & Giới Hạn – Hàm Số Liên Tục (Chương V) - Lý Thuyết, Kỹ Thuật Casio & 2 Bộ Đề 3 Phần (45 trang) - ThS. Lương Thanh Sáng",
+    description: "Tài liệu tổng hợp Toán 11 gồm 2 chuyên đề trọng tâm (45 trang): Phần 1 – Thống kê Chương III (Bài 8: Mẫu số liệu ghép nhóm và chuyển đổi số liệu thô; Bài 9: Các số đặc trưng đo xu thế trung tâm gồm trung bình, trung vị Me, tứ phân vị Q1, Q2, Q3, mốt Mo) và Phần 2 – Giới hạn & Hàm số liên tục Chương V (Bài 15: Giới hạn dãy số và cấp số nhân lùi vô hạn; Bài 16: Giới hạn hàm số; Bài 17: Hàm số liên tục và chứng minh phương trình có nghiệm). Kèm hướng dẫn bấm máy Casio/Vinacal cho cả Thống kê và Giới hạn (CALC), 2 bộ đề trắc nghiệm tổng hợp chuẩn 3 phần (mỗi phần 20 Nhiều lựa chọn + 8 Đúng/Sai + 6 Trả lời ngắn) cùng Phụ lục đáp án toàn chuyên đề.",
+    pages: 45,
+    size: "505 KB",
+    type: "pdf",
+    date: "02/12/2026",
+    downloads: 0,
+    isNew: true,
+    previewUrl: "https://drive.google.com/file/d/1zPXV_JfQKJuoplrNANXPb_463oSOFRxz/preview",
+    downloadUrl: "https://drive.google.com/file/d/1zPXV_JfQKJuoplrNANXPb_463oSOFRxz/view?usp=sharing",
+    tag: "Thống kê & Giới hạn (45 trang)"
+  },
 
   // ==================== 3. CÁC CHƯƠNG, CÁC BÀI LỚP 12 ====================
+  {
+    id: "doc-12-07",
+    group: "lop12",
+    grade: "12",
+    category: "giaitich",
+    title: "Toán 12 | Sách Chuyên Đề: Toán Thực Tế Lớp 12 (5 Chủ Đề – 21 Đơn Vị Bài Học & Lời Giải Chi Tiết 100%) (101 trang) - ThS. Lương Thanh Sáng",
+    description: "Sách chuyên đề 'TOÁN THỰC TẾ LỚP 12' (101 trang trọn bộ, năm học 2026–2027) do ThS. Lương Thanh Sáng trực tiếp biên soạn theo định hướng thi Tốt nghiệp THPT mới nhất. Hệ thống bài bản 5 Chủ đề – 21 Đơn vị bài học thực tiễn: CĐ1 Ứng dụng đạo hàm để khảo sát và giải quyết bài toán thực tế (Bài 1–4); CĐ2 Mẫu số liệu ghép nhóm và phân tích dữ liệu (Bài 5–7); CĐ3 Phương pháp tọa độ trong không gian Oxyz (Bài 8–11); CĐ4 Nguyên hàm – Tích phân và ứng dụng tính diện tích, thể tích, chuyển động (Bài 12–19); CĐ5 Xác suất có điều kiện và Công thức Bayes (Bài 20–21). Kèm đầy đủ Phụ lục Đáp án & Lời giải chi tiết 100% (trang 83–101).",
+    pages: 101,
+    size: "1.05 MB",
+    type: "pdf",
+    date: "02/12/2026",
+    downloads: 0,
+    isNew: true,
+    previewUrl: "https://drive.google.com/file/d/1pDMHmud2TffDy1LAQdfHfrqbO59E2d7K/preview",
+    downloadUrl: "https://drive.google.com/file/d/1pDMHmud2TffDy1LAQdfHfrqbO59E2d7K/view?usp=sharing",
+    tag: "Toán Thực Tế 12 (101 trang)"
+  },
+  {
+    id: "doc-12-06",
+    group: "lop12",
+    grade: "12",
+    category: "daiso",
+    title: "Toán 12 | Chương III: Các Số Đặc Trưng Đo Mức Độ Phân Tán Của Mẫu Số Liệu Ghép Nhóm - Casio/Vinacal & Bài Tập Biểu Đồ Ogive (14 trang) - ThS. Lương Thanh Sáng",
+    description: "Tài liệu chuyên đề Toán 12 Chương III: Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm (14 trang trọn bộ). Bao gồm: Bài 9 (Khoảng biến thiên R, ôn tập tứ phân vị lớp 11 và khoảng tứ phân vị ΔQ) và Bài 10 (Phương sai s², độ lệch chuẩn s và bài toán đánh giá mức độ rủi ro). Đặc biệt có bảng hướng dẫn phân biệt thao tác Casio fx-580VN X và Vinacal 680EX Plus ở chế độ mẫu số liệu ghép nhóm, cùng 12 câu Nhiều lựa chọn Nhận biết + 8 câu Đúng/Sai lũy tiến + 4 câu Trả lời ngắn (đọc biểu đồ cột và đường Ogive) kèm Phụ lục đáp án chi tiết.",
+    pages: 14,
+    size: "311 KB",
+    type: "pdf",
+    date: "02/12/2026",
+    downloads: 0,
+    isNew: true,
+    previewUrl: "https://drive.google.com/file/d/15zlx2nOCZEdUWWahTCWwT8QT_K4rLWzY/preview",
+    downloadUrl: "https://drive.google.com/file/d/15zlx2nOCZEdUWWahTCWwT8QT_K4rLWzY/view?usp=sharing",
+    tag: "Chương 3 Độ phân tán (14 trang)"
+  },
   {
     id: "doc-12-05",
     group: "lop12",
@@ -691,6 +759,30 @@ const DOCUMENTS_DATA = [
  * - Khi có thông báo mới / tài liệu mới (isNew: true), huy hiệu đỏ trên thẻ "Thông báo" sẽ tự động bật và cộng đúng số lượng.
  */
 const NOTIFICATIONS_DATA = [
+  {
+    id: "notif-docs-20261202",
+    day: "02",
+    month: "Tháng 12",
+    dateStr: "02/12/2026",
+    isNew: true,
+    isRedAlert: true,
+    isPinned: true,
+    title: "Phát hành bộ 4 chuyên đề mới vào Kho tài liệu: Toán 10 Chương V, Toán 11 Thống kê & Giới hạn, Toán 12 Độ phân tán & Sách Toán Thực Tế Lớp 12",
+    excerpt: "Thầy Sáng vừa cập nhật 4 tài liệu PDF chất lượng cao vào Kho tài liệu: (1) Toán 10 – Chương V: Mẫu số liệu không ghép nhóm (17 trang); (2) Toán 11 – Chuyên đề Thống kê & Giới hạn (45 trang); (3) Toán 12 – Chương III: Độ phân tán mẫu số liệu ghép nhóm (14 trang); (4) Sách Chuyên đề Toán Thực Tế Lớp 12 gồm 5 Chủ đề, 21 Đơn vị bài học kèm lời giải chi tiết 100% (101 trang).",
+    footerMeta: "Đăng bởi: ThS. Lương Thanh Sáng • Cập nhật ngày 02/12/2026 • Kho tài liệu Lớp 10, 11, 12",
+    linkUrl: "tai-lieu.html",
+    linkLabel: "Mở Kho Tài Liệu Ngay",
+    linkIcon: "fa-folder-open",
+    secondaryLinkUrl: "tai-lieu.html?tab=lop12",
+    secondaryLinkLabel: "Xem Sách Toán Thực Tế 12",
+    linkColor: "red",
+    tags: [
+      { text: "Tài liệu mới", tone: "red", icon: "fa-fire" },
+      { text: "Kho tài liệu", tone: "blue", icon: "fa-book-open" },
+      { text: "Toán 10 - 11 - 12", tone: "amber" }
+    ],
+    docIds: ["doc-10-06", "doc-11-05", "doc-12-06", "doc-12-07"]
+  },
   {
     id: "notif-hsg-cd12-20261129",
     day: "29",
