@@ -721,6 +721,23 @@ const DOCUMENTS_DATA = [
     tag: "Chuyên đề 12 (PT - Hệ PT HSG)"
   },
   {
+    id: "doc-hsg-sang-13",
+    group: "hsg",
+    grade: "all",
+    category: "hsg",
+    title: "Tài liệu Ôn thi HSG THPT | Chuyên đề 13: Hình học không gian Lớp 11 (Vận dụng – Olympiad, 45 bài giải chi tiết) (76 trang)",
+    description: "Tài liệu tự học chuyên sâu bồi dưỡng Học sinh giỏi Toán THPT do ThS. Lương Thanh Sáng biên soạn (76 trang), trích lọc và hệ thống hóa 100% từ bộ đề thi Vòng 1 (An Giang – Kiên Giang) cùng 22 nguồn đề HSG Toán 11 các tỉnh thành giai đoạn 2009–2026. Gồm Phần I – Hệ thống 7 dạng toán chuyên sâu (Quan hệ song song – đồng quy; Thiết diện song song – Pitot; Quan hệ vuông góc & Tứ diện vuông; Góc trong không gian & Góc nhị diện; Khoảng cách & Thể tích khối đa diện; Phương pháp Vector & Bất biến tỉ số đoạn thẳng; Cực trị Hình học không gian) với 45 bài toán chọn lọc giải chi tiết từng bước, hình vẽ 3D chuẩn mực và nhận xét sư phạm, cùng Phần II – Phụ lục tổng hợp công thức vàng nhớ nhanh và ghi chú sư phạm mở rộng.",
+    pages: 76,
+    size: "778 KB",
+    type: "pdf",
+    date: "06/12/2026",
+    downloads: 0,
+    isNew: true,
+    previewUrl: "https://drive.google.com/file/d/18FiWgBoT93UZ7CuKZQH4TgEQvkqZEvck/preview",
+    downloadUrl: "https://drive.google.com/file/d/18FiWgBoT93UZ7CuKZQH4TgEQvkqZEvck/view?usp=sharing",
+    tag: "Chuyên đề 13 (HHKG 11 BDHSG • 76 trang)"
+  },
+  {
     id: "doc-hsg-02",
     group: "hsg",
     grade: "all",
@@ -776,6 +793,30 @@ const DOCUMENTS_DATA = [
  * - Khi có thông báo mới / tài liệu mới (isNew: true), huy hiệu đỏ trên thẻ "Thông báo" sẽ tự động bật và cộng đúng số lượng.
  */
 const NOTIFICATIONS_DATA = [
+  {
+    id: "notif-hsg-cd13-20261206",
+    day: "06",
+    month: "Tháng 12",
+    dateStr: "06/12/2026",
+    isNew: true,
+    isRedAlert: true,
+    isPinned: true,
+    title: "Phát hành Chuyên đề 13: Hình học không gian Lớp 11 (Bồi dưỡng Học sinh giỏi – 45 bài toán chọn lọc, 76 trang)",
+    excerpt: "Thầy Sáng vừa đăng tải tài liệu mới vào thẻ Bồi dưỡng Học sinh giỏi: Chuyên đề 13 — Hình học không gian Lớp 11 (Song song, Thiết diện, Vuông góc & Tứ diện vuông, Góc nhị diện, Khoảng cách & Thể tích, Vector bất biến tỉ số, Cực trị HHKG) gồm 45 bài toán trích từ đề HSG các tỉnh thành (2009–2026) giải chi tiết 100% kèm Phụ lục công thức vàng.",
+    footerMeta: "Đăng bởi: ThS. Lương Thanh Sáng • Cập nhật ngày 06/12/2026 • Bồi dưỡng Học sinh giỏi & Kho tài liệu",
+    linkUrl: "thi-hsg.html",
+    linkLabel: "Xem & Tải Chuyên Đề 13 (Trang HSG)",
+    linkIcon: "fa-trophy",
+    secondaryLinkUrl: "tai-lieu.html?tab=hsg",
+    secondaryLinkLabel: "Mở Thẻ HSG Trong Kho Tài Liệu",
+    linkColor: "red",
+    tags: [
+      { text: "Tài liệu mới", tone: "red", icon: "fa-fire" },
+      { text: "Bồi dưỡng HSG", tone: "amber", icon: "fa-trophy" },
+      { text: "Chuyên đề 13 • HHKG 11", tone: "blue" }
+    ],
+    docIds: ["doc-hsg-sang-13"]
+  },
   {
     id: "notif-docs-20261206",
     day: "06",
