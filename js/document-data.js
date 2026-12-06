@@ -164,6 +164,23 @@ const DOCUMENTS_DATA = [
 
   // ==================== 3. CÁC CHƯƠNG, CÁC BÀI LỚP 12 ====================
   {
+    id: "doc-12-08",
+    group: "lop12",
+    grade: "12",
+    category: "giaitich",
+    title: "Toán 12 | Tuyển Tập Các Bài Toán Thực Tế Chương Hàm Số & Vector Lớp 12 (78 Bài Toán Chọn Lọc 2025–2027 & Phụ Lục Đáp Án) (37 trang) - ThS. Lương Thanh Sáng",
+    description: "Tài liệu ôn luyện chuyên sâu Toán 12 Chương trình GDPT 2018 do ThS. Lương Thanh Sáng biên soạn gồm 78 bài toán thực tế tiêu biểu (34 ví dụ minh họa có lời giải chi tiết và 44 bài tập tự luyện) tuyển chọn từ hơn 100 đề thi thử THPT, KSCL các Sở GD&ĐT và trường chuyên giai đoạn 2025–2027 (37 trang). Bao quát 2 phần trọng tâm: Phần 1 – Chương I: Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số (3 Bài, 6 Dạng toán: Tính đơn điệu; Cực trị; Tối ưu kinh tế – lợi nhuận; Tối ưu hình học – kỹ thuật – chuyển động; Đường tiệm cận; Khảo sát đồ thị & Tốc độ biến thiên) và Phần 2 – Chương II: Vectơ và hệ trục tọa độ trong không gian Oxyz (3 Bài, 4 Dạng toán: Phép toán vectơ & Tổng hợp lực; Xác định tọa độ trong Oxyz; Biểu thức tọa độ tổng hợp lực – định vị – khoảng cách; Chuyển động thẳng đều & Khoảng cách tối ưu trong Oxyz), kèm Phụ lục bảng đáp án và ghi chú kiểm tra nhanh cho toàn bộ 44 bài tập tự luyện.",
+    pages: 37,
+    size: "531 KB",
+    type: "pdf",
+    date: "06/12/2026",
+    downloads: 0,
+    isNew: true,
+    previewUrl: "https://drive.google.com/file/d/1vsAfkpzc_dP3KwdlCBIBijJtGNusx7D1/preview",
+    downloadUrl: "https://drive.google.com/file/d/1vsAfkpzc_dP3KwdlCBIBijJtGNusx7D1/view?usp=sharing",
+    tag: "Thực tế Hàm số & Oxyz (37 trang)"
+  },
+  {
     id: "doc-12-07",
     group: "lop12",
     grade: "12",
@@ -759,6 +776,30 @@ const DOCUMENTS_DATA = [
  * - Khi có thông báo mới / tài liệu mới (isNew: true), huy hiệu đỏ trên thẻ "Thông báo" sẽ tự động bật và cộng đúng số lượng.
  */
 const NOTIFICATIONS_DATA = [
+  {
+    id: "notif-docs-20261206",
+    day: "06",
+    month: "Tháng 12",
+    dateStr: "06/12/2026",
+    isNew: true,
+    isRedAlert: true,
+    isPinned: true,
+    title: "Phát hành tài liệu mới vào Kho tài liệu: Tuyển tập Các bài toán thực tế Chương Hàm số & Vector Lớp 12 (78 bài toán 2025–2027)",
+    excerpt: "Thầy Sáng vừa đăng tải tài liệu ôn luyện chuyên sâu Toán 12: Tuyển tập các bài toán thực tế Chương I (Hàm số & Ứng dụng đạo hàm) và Chương II (Vectơ & Hệ trục tọa độ Oxyz) gồm 34 ví dụ minh họa giải chi tiết + 44 bài tập tự luyện có phụ lục đáp án đối chiếu (37 trang).",
+    footerMeta: "Đăng bởi: ThS. Lương Thanh Sáng • Cập nhật ngày 06/12/2026 • Kho tài liệu Lớp 12",
+    linkUrl: "tai-lieu.html",
+    linkLabel: "Mở Kho Tài Liệu Ngay",
+    linkIcon: "fa-folder-open",
+    secondaryLinkUrl: "tai-lieu.html?tab=lop12",
+    secondaryLinkLabel: "Xem Mục Toán 12",
+    linkColor: "red",
+    tags: [
+      { text: "Tài liệu mới", tone: "red", icon: "fa-fire" },
+      { text: "Kho tài liệu", tone: "blue", icon: "fa-book-open" },
+      { text: "Toán 12 • Thực tế", tone: "amber" }
+    ],
+    docIds: ["doc-12-08"]
+  },
   {
     id: "notif-docs-20261202",
     day: "02",
