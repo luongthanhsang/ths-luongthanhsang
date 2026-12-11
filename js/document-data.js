@@ -772,6 +772,23 @@ const DOCUMENTS_DATA = [
     tag: "Chuyên đề 14 (Oxy BDHSG • 37 trang)"
   },
   {
+    id: "doc-hsg-sang-15",
+    group: "hsg",
+    grade: "all",
+    category: "hsg",
+    title: "Tài liệu Ôn thi HSG THPT | Chuyên đề 15: Phương trình hàm (Từ Thế biến đến Tư duy Olympiad, 24 Bài Rèn Luyện Có Đáp Án) (33 trang)",
+    description: "Tài liệu bồi dưỡng Học sinh giỏi Toán THPT cấp Tỉnh & Quốc gia do ThS. Lương Thanh Sáng biên soạn (33 trang), trích lọc 100% toàn bộ 12 bài toán Phương trình hàm từ 25 tệp đề thi HSG An Giang & Kiên Giang (Vòng 1 & Vòng 2, 2015–2026). Gồm Phần I: Tổng quan & Bảng đối chiếu 12 bài toán đã trích lọc; Phần II: Hệ thống 6 dạng toán từ dễ đến khó (1. Thế biến đại số & lập hệ; 2. Tập rời rạc & Cauchy cơ bản; 3. Chọn giá trị đặc biệt & PTH D'Alembert; 4. Tính liên tục, giới hạn & Dãy lặp co; 5. Phương trình hàm đa thức; 6. Đơn ánh, toàn ánh, tính chẵn lẻ & Tập không điểm) kèm bẫy sai lầm thường gặp và ví dụ giải chi tiết chuẩn thang điểm HSG; Phần III: Đáp số và hướng dẫn giải vắn tắt toàn bộ 24 bài tập rèn luyện phân bậc Mức độ 1–4 (từ Bài 1.1 đến Bài 6.4).",
+    pages: 33,
+    size: "333 KB",
+    type: "pdf",
+    date: "11/12/2026",
+    downloads: 0,
+    isNew: true,
+    previewUrl: "https://drive.google.com/file/d/1JfhdCltQnwV6Q4XOrZo0ryWmv4C8ukRz/preview",
+    downloadUrl: "https://drive.google.com/file/d/1JfhdCltQnwV6Q4XOrZo0ryWmv4C8ukRz/view?usp=sharing",
+    tag: "Chuyên đề 15 (PTH BDHSG • 33 trang)"
+  },
+  {
     id: "doc-hsg-02",
     group: "hsg",
     grade: "all",
@@ -827,6 +844,30 @@ const DOCUMENTS_DATA = [
  * - Khi có thông báo mới / tài liệu mới (isNew: true), huy hiệu đỏ trên thẻ "Thông báo" sẽ tự động bật và cộng đúng số lượng.
  */
 const NOTIFICATIONS_DATA = [
+  {
+    id: "notif-hsg-cd15-20261211",
+    day: "11",
+    month: "Tháng 12",
+    dateStr: "11/12/2026",
+    isNew: true,
+    isRedAlert: true,
+    isPinned: true,
+    title: "Phát hành Chuyên đề 15: Phương trình hàm (Bồi dưỡng HSG cấp Tỉnh & Quốc gia – 6 dạng toán & 24 bài rèn luyện, 33 trang)",
+    excerpt: "Thầy Sáng vừa cập nhật tài liệu mới vào thẻ Học sinh giỏi & Kho tài liệu: Chuyên đề 15 — Phương trình hàm (Thế biến đại số, Tập rời rạc & Cauchy, D'Alembert lượng giác, Tính liên tục & Dãy lặp co, Phương trình hàm đa thức, Đơn ánh – Toàn ánh & Tập không điểm) trích lọc từ 25 đề HSG Vòng 1 & Vòng 2 An Giang – Kiên Giang kèm 24 bài tập rèn luyện có đáp số.",
+    footerMeta: "Đăng bởi: ThS. Lương Thanh Sáng • Cập nhật ngày 11/12/2026 • Bồi dưỡng Học sinh giỏi & Kho tài liệu",
+    linkUrl: "thi-hsg.html",
+    linkLabel: "Xem & Tải Chuyên Đề 15 (Trang HSG)",
+    linkIcon: "fa-trophy",
+    secondaryLinkUrl: "tai-lieu.html?tab=hsg",
+    secondaryLinkLabel: "Mở Thẻ HSG Trong Kho Tài Liệu",
+    linkColor: "red",
+    tags: [
+      { text: "Tài liệu mới", tone: "red", icon: "fa-fire" },
+      { text: "Bồi dưỡng HSG", tone: "amber", icon: "fa-trophy" },
+      { text: "Chuyên đề 15 • PTH", tone: "blue" }
+    ],
+    docIds: ["doc-hsg-sang-15"]
+  },
   {
     id: "notif-hsg-20261211",
     day: "11",
