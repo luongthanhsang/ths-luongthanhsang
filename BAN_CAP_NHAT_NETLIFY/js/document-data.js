@@ -461,6 +461,23 @@ const DOCUMENTS_DATA = [
 
   // ==================== 6. BỒI DƯỠNG THI HỌC SINH GIỎI ====================
   {
+    id: "doc-hsg-ag-bd-2026",
+    group: "hsg",
+    grade: "all",
+    category: "hsg",
+    title: "Tuyển tập 10 Đề Bồi Dưỡng HSG Tỉnh An Giang (07–08/12/2026) – Môn Toán THPT 2026–2027 (Kèm Đáp Án & Lời Giải Chi Tiết, 87 trang)",
+    description: "Tài liệu phục vụ Tập huấn Bồi dưỡng Học sinh giỏi THPT cấp tỉnh của Sở GD&ĐT tỉnh An Giang (Kế hoạch số 8773/KH-SGDĐT ngày 18/11/2026, tổ chức ngày 07–08/12/2026 tại Trường THPT chuyên Huỳnh Mẫn Đạt), do tập thể 10 nhóm giáo viên Toán cốt cán biên soạn (87 trang). Bao gồm Phần I: Trọn bộ 10 đề ôn luyện chọn HSG THPT cấp tỉnh năm học 2026–2027 (Đề Nhóm 1 – Đề Nhóm 10, thời gian 180 phút, 10 câu/đề phủ kín lượng giác, phương trình – hệ phương trình, quy hoạch tuyến tính, dãy số, bất đẳng thức, mô hình thực tế tối ưu & đo đạc, hình học phẳng thuần túy & tọa độ Oxy, khai triển nhị thức, tổ hợp – xác suất & số học); và Phần II: Hướng dẫn giải chi tiết, đáp án, thang điểm 20,0 cùng mục Lời khuyên & Cảnh báo tránh sai sót cho toàn bộ 10 đề.",
+    pages: 87,
+    size: "962 KB",
+    type: "pdf",
+    date: "11/12/2026",
+    downloads: 0,
+    isNew: true,
+    previewUrl: "https://drive.google.com/file/d/1PAFwPv5p00eujorCcjXfoGkY4zbP4_Yw/preview",
+    downloadUrl: "https://drive.google.com/file/d/1PAFwPv5p00eujorCcjXfoGkY4zbP4_Yw/view?usp=sharing",
+    tag: "10 Đề BD HSG An Giang 2026 (87 trang)"
+  },
+  {
     id: "doc-hsg-ag-2026",
     group: "hsg",
     grade: "all",
@@ -738,6 +755,23 @@ const DOCUMENTS_DATA = [
     tag: "Chuyên đề 13 (HHKG 11 BDHSG • 76 trang)"
   },
   {
+    id: "doc-hsg-sang-14",
+    group: "hsg",
+    grade: "all",
+    category: "hsg",
+    title: "Tài liệu Ôn thi HSG THPT | Chuyên đề 14: Phương pháp Tọa độ trong Mặt phẳng Oxy (6 Dạng Toán & 24 Bài Rèn Luyện Có Đáp Án) (37 trang)",
+    description: "Tài liệu bồi dưỡng Đội tuyển Học sinh giỏi Toán THPT do ThS. Lương Thanh Sáng biên soạn (37 trang), trích lọc & hệ thống hóa 100% từ bộ 25 tệp đề thi HSG Vòng 1 & Vòng 2 (An Giang – Kiên Giang). Gồm Phần I: Rà soát 25 tệp đề và bảng đối chiếu 14 bài toán Oxy cốt lõi; Phần II: Hệ thống 6 dạng toán (Phương trình đường thẳng & cực trị diện tích; Định vị tam giác; Tam giác – Tứ giác đặc biệt gắn phân giác & đối xứng; Đường tròn: Tọa độ nguyên, cực trị & Vị tự Euler; Parabol & Tọa độ hóa bài toán thực tế; Elip: Tiêu điểm, dây cung trung điểm & tương giao) kèm hình vẽ TikZ và nhận xét sư phạm; Phần III: Đáp số và hướng dẫn giải cho 24 bài tập rèn luyện phân bậc 4 mức độ.",
+    pages: 37,
+    size: "600 KB",
+    type: "pdf",
+    date: "11/12/2026",
+    downloads: 0,
+    isNew: true,
+    previewUrl: "https://drive.google.com/file/d/1EzAfAl2NkzJsSEVJEMxTjgqA__L4hNSL/preview",
+    downloadUrl: "https://drive.google.com/file/d/1EzAfAl2NkzJsSEVJEMxTjgqA__L4hNSL/view?usp=sharing",
+    tag: "Chuyên đề 14 (Oxy BDHSG • 37 trang)"
+  },
+  {
     id: "doc-hsg-02",
     group: "hsg",
     grade: "all",
@@ -793,6 +827,30 @@ const DOCUMENTS_DATA = [
  * - Khi có thông báo mới / tài liệu mới (isNew: true), huy hiệu đỏ trên thẻ "Thông báo" sẽ tự động bật và cộng đúng số lượng.
  */
 const NOTIFICATIONS_DATA = [
+  {
+    id: "notif-hsg-20261211",
+    day: "11",
+    month: "Tháng 12",
+    dateStr: "11/12/2026",
+    isNew: true,
+    isRedAlert: true,
+    isPinned: true,
+    title: "Phát hành bộ đôi tài liệu HSG mới: Chuyên đề 14 (Phương pháp tọa độ Oxy) & Tuyển tập 10 Đề Bồi dưỡng HSG Tỉnh An Giang (07–08/12/2026)",
+    excerpt: "Thầy Sáng vừa đăng tải 2 tài liệu PDF mới phục vụ Đội tuyển Học sinh giỏi: (1) Chuyên đề 14: Phương pháp tọa độ trong mặt phẳng Oxy (6 dạng toán trích từ 25 đề Vòng 1–2 An Giang – Kiên Giang + 24 bài rèn luyện có đáp án, 37 trang); (2) Tuyển tập 10 Đề Bồi dưỡng HSG Tỉnh An Giang môn Toán 2026–2027 (Kế hoạch 8773/KH-SGDĐT) kèm đáp án, thang điểm 20 và lời giải chi tiết (87 trang).",
+    footerMeta: "Đăng bởi: ThS. Lương Thanh Sáng • Cập nhật ngày 11/12/2026 • Bồi dưỡng Học sinh giỏi & Kho tài liệu",
+    linkUrl: "thi-hsg.html",
+    linkLabel: "Xem & Tải Tại Trang HSG",
+    linkIcon: "fa-trophy",
+    secondaryLinkUrl: "tai-lieu.html?tab=hsg",
+    secondaryLinkLabel: "Mở Thẻ HSG Trong Kho Tài Liệu",
+    linkColor: "red",
+    tags: [
+      { text: "Tài liệu mới", tone: "red", icon: "fa-fire" },
+      { text: "Bồi dưỡng HSG", tone: "amber", icon: "fa-trophy" },
+      { text: "CĐ 14 Oxy & 10 Đề AG", tone: "blue" }
+    ],
+    docIds: ["doc-hsg-sang-14", "doc-hsg-ag-bd-2026"]
+  },
   {
     id: "notif-hsg-cd13-20261206",
     day: "06",
