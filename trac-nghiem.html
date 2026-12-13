@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=20261115_05.3">
+  <link rel="stylesheet" href="css/styles.css?v=20261213_01">
 
   <!-- Cấu hình MathJax 3 hiển thị công thức Toán LaTeX -->
   <script>
@@ -91,26 +91,115 @@
             <div class="catalog-hero-badge"><i class="fa-solid fa-graduation-cap"></i> PHÒNG THI &amp; KHẢO SÁT TRỰC TUYẾN CHUẨN BỘ GD&amp;ĐT 2026</div>
             <h2 class="catalog-hero-title">Kho Đề Thi Toán Trực Tuyến ThS. Lương Thanh Sáng</h2>
             <p class="catalog-hero-desc">
-              Hệ thống khảo sát năng lực Toán 11 &amp; Toán 12 bám sát cấu trúc đề thi mới nhất của Bộ GD&amp;ĐT. Đề thi tích hợp tính năng hoán vị đề ngẫu nhiên, đồng hồ đếm ngược tự động, chấm điểm chuẩn xác và trang tổng hợp nhận diện lỗi sai chi tiết giúp em khắc phục lỗ hổng kiến thức ngay tức thì.
+              Hệ thống khảo sát năng lực Toán 10, Toán 11 &amp; Toán 12 bám sát cấu trúc đề thi mới nhất của Bộ GD&amp;ĐT. Đề thi tích hợp tính năng hoán vị đề ngẫu nhiên, đồng hồ đếm ngược tự động, chấm điểm chuẩn xác và trang tổng hợp nhận diện lỗi sai chi tiết giúp em khắc phục lỗ hổng kiến thức ngay tức thì.
             </p>
 
             <!-- Thanh lọc đề theo khối lớp -->
             <div class="catalog-filter-bar">
               <span class="catalog-filter-label"><i class="fa-solid fa-filter"></i> Lọc theo khối:</span>
               <button type="button" class="catalog-filter-btn active" data-filter="all" onclick="filterCatalogExams('all')">
-                <i class="fa-solid fa-layer-group"></i> Tất cả bộ đề (6)
+                <i class="fa-solid fa-layer-group"></i> Tất cả bộ đề (8)
               </button>
               <button type="button" class="catalog-filter-btn" data-filter="12" onclick="filterCatalogExams('12')">
-                <i class="fa-solid fa-graduation-cap"></i> Toán 12 - Ôn thi &amp; KTTX (4)
+                <i class="fa-solid fa-graduation-cap"></i> Toán 12 - Ôn thi &amp; CK1 (4)
               </button>
               <button type="button" class="catalog-filter-btn" data-filter="11" onclick="filterCatalogExams('11')">
-                <i class="fa-solid fa-book-bookmark"></i> Toán 11 - Giữa kì I (2)
+                <i class="fa-solid fa-book-bookmark"></i> Toán 11 - Ôn thi &amp; CK1 (3)
+              </button>
+              <button type="button" class="catalog-filter-btn" data-filter="10" onclick="filterCatalogExams('10')">
+                <i class="fa-solid fa-shapes"></i> Toán 10 - Ôn tập CK1 (1)
               </button>
             </div>
           </div>
 
           <!-- Lưới Card đề thi trực tuyến (Grid) -->
           <div class="catalog-exams-grid" id="catalogExamsGrid">
+            <!-- Đề mới 1: 12_CK1_TK1 -->
+            <div class="catalog-exam-card" data-grade="12" data-exam="12_CK1_TK1">
+              <div class="exam-card-topbar">
+                <span class="exam-grade-pill grade-12"><i class="fa-solid fa-graduation-cap"></i> Toán 12</span>
+                <span class="exam-badge-highlight badge-fire"><i class="fa-solid fa-bolt"></i> Mới Nhất • Ôn Tập Cuối Kì I</span>
+              </div>
+              <h3 class="exam-card-title">Đề Ôn Tập Cuối Kì I - Toán 12 (Mã Đề TK1)</h3>
+              <p class="exam-card-desc">Đề ôn tập Cuối kì I năm học 2026 - 2027 chuẩn ma trận Bộ GD&amp;ĐT (Hàm số, Oxyz thực tế &amp; Thống kê) kèm đồ họa SVG sắc nét và lời giải chi tiết.</p>
+
+              <div class="exam-card-specs">
+                <div class="spec-item"><i class="fa-solid fa-barcode"></i> Mã đề: <strong>TK1</strong></div>
+                <div class="spec-item"><i class="fa-solid fa-list-check"></i> Số lượng: <strong>22 câu hỏi</strong></div>
+                <div class="spec-item"><i class="fa-solid fa-clock"></i> Thời gian: <strong>90 phút</strong></div>
+                <div class="spec-item"><i class="fa-solid fa-award"></i> Thang điểm: <strong>10.0 điểm</strong></div>
+              </div>
+
+              <div class="exam-card-features">
+                <span><i class="fa-solid fa-check"></i> Trắc nghiệm 4 lựa chọn (12 câu)</span>
+                <span><i class="fa-solid fa-check"></i> Đúng / Sai (4 câu)</span>
+                <span><i class="fa-solid fa-check"></i> Trả lời ngắn thực tế (6 câu)</span>
+              </div>
+
+              <div class="exam-card-footer">
+                <button type="button" class="btn-card-enter" onclick="openExamWorkspace('12_CK1_TK1')">
+                  <i class="fa-solid fa-play"></i> Vào Làm Bài Ngay <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Đề mới 2: 11_CK1_TK1 -->
+            <div class="catalog-exam-card" data-grade="11" data-exam="11_CK1_TK1">
+              <div class="exam-card-topbar">
+                <span class="exam-grade-pill grade-11"><i class="fa-solid fa-book-bookmark"></i> Toán 11</span>
+                <span class="exam-badge-highlight badge-fire"><i class="fa-solid fa-bolt"></i> Mới Nhất • Ôn Tập Cuối Kì I</span>
+              </div>
+              <h3 class="exam-card-title">Đề Ôn Tập Cuối Kì I - Toán 11 (Mã Đề TK1)</h3>
+              <p class="exam-card-desc">Tổng ôn Cuối kì I Toán 11: Lượng giác, Dãy số - Cấp số, Giới hạn, Hình không gian song song &amp; Thống kê ghép nhóm kèm 3 câu Tự luận chấm tự động.</p>
+
+              <div class="exam-card-specs">
+                <div class="spec-item"><i class="fa-solid fa-barcode"></i> Mã đề: <strong>TK1</strong></div>
+                <div class="spec-item"><i class="fa-solid fa-list-check"></i> Số lượng: <strong>22 câu hỏi</strong></div>
+                <div class="spec-item"><i class="fa-solid fa-clock"></i> Thời gian: <strong>90 phút</strong></div>
+                <div class="spec-item"><i class="fa-solid fa-award"></i> Thang điểm: <strong>10.0 điểm</strong></div>
+              </div>
+
+              <div class="exam-card-features">
+                <span><i class="fa-solid fa-check"></i> Trắc nghiệm 4 lựa chọn (16 câu)</span>
+                <span><i class="fa-solid fa-check"></i> Đúng / Sai (3 câu)</span>
+                <span><i class="fa-solid fa-check"></i> Tự luận có barem 1.0đ/câu (3 câu)</span>
+              </div>
+
+              <div class="exam-card-footer">
+                <button type="button" class="btn-card-enter" onclick="openExamWorkspace('11_CK1_TK1')">
+                  <i class="fa-solid fa-play"></i> Vào Làm Bài Ngay <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Đề mới 3: 10_CK1_TK1 -->
+            <div class="catalog-exam-card" data-grade="10" data-exam="10_CK1_TK1">
+              <div class="exam-card-topbar">
+                <span class="exam-grade-pill grade-10"><i class="fa-solid fa-shapes"></i> Toán 10</span>
+                <span class="exam-badge-highlight badge-fire"><i class="fa-solid fa-bolt"></i> Mới Nhất • Ôn Tập Cuối Kì I</span>
+              </div>
+              <h3 class="exam-card-title">Đề Ôn Tập Cuối Kì I - Toán 10 (Mã Đề TK1)</h3>
+              <p class="exam-card-desc">Đề ôn tập Cuối kì I Toán 10: Tập hợp, Bất phương trình 2 ẩn, Hệ thức lượng, Vectơ Oxy &amp; Thống kê kèm 3 câu Tự luận chấm tự động theo barem 0,25đ.</p>
+
+              <div class="exam-card-specs">
+                <div class="spec-item"><i class="fa-solid fa-barcode"></i> Mã đề: <strong>TK1</strong></div>
+                <div class="spec-item"><i class="fa-solid fa-list-check"></i> Số lượng: <strong>22 câu hỏi</strong></div>
+                <div class="spec-item"><i class="fa-solid fa-clock"></i> Thời gian: <strong>90 phút</strong></div>
+                <div class="spec-item"><i class="fa-solid fa-award"></i> Thang điểm: <strong>10.0 điểm</strong></div>
+              </div>
+
+              <div class="exam-card-features">
+                <span><i class="fa-solid fa-check"></i> Trắc nghiệm 4 lựa chọn (16 câu)</span>
+                <span><i class="fa-solid fa-check"></i> Đúng / Sai (3 câu)</span>
+                <span><i class="fa-solid fa-check"></i> Tự luận có barem 1.0đ/câu (3 câu)</span>
+              </div>
+
+              <div class="exam-card-footer">
+                <button type="button" class="btn-card-enter" onclick="openExamWorkspace('10_CK1_TK1')">
+                  <i class="fa-solid fa-play"></i> Vào Làm Bài Ngay <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
             <!-- Đề 1: 12_BGD_0110 -->
             <div class="catalog-exam-card" data-grade="12" data-exam="12_BGD_0110">
               <div class="exam-card-topbar">
@@ -711,9 +800,10 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- Scripts -->
-  <script src="js/quiz-data.js?v=20261115_05"></script>
-  <script src="js/document-data.js?v=20261211_02"></script>
-  <script src="js/script.js?v=20261129_01"></script>
+  <script src="js/quiz-data.js?v=20261213_01"></script>
+  <script src="js/quiz-tk1-data.js?v=20261213_01"></script>
+  <script src="js/document-data.js?v=20261213_01"></script>
+  <script src="js/script.js?v=20261213_01"></script>
 </body>
 </html>
 

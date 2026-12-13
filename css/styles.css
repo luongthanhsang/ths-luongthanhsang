@@ -7287,6 +7287,12 @@ textarea.form-control {
   border: 1px solid #bbf7d0;
 }
 
+.exam-grade-pill.grade-10 {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
 .exam-badge-highlight {
   font-size: 0.74rem;
   font-weight: 700;
@@ -7471,6 +7477,12 @@ textarea.form-control {
   background: #dcfce7;
   color: #166534;
   border: 1px solid #bbf7d0;
+}
+
+.current-grade-tag.grade-10 {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
 }
 
 .current-exam-name {

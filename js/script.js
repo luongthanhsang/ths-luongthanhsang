@@ -1101,9 +1101,9 @@ window.openExamWorkspace = function(examId) {
   const gradeTag = document.getElementById("currentGradeTag");
   const examName = document.getElementById("currentExamName");
   if (gradeTag) {
-    const isG11 = exam.config.grade === "11" || examId.startsWith("11_");
-    gradeTag.textContent = isG11 ? "Toán 11" : "Toán 12";
-    gradeTag.className = `current-grade-tag ${isG11 ? 'grade-11' : 'grade-12'}`;
+    const gradeVal = (exam.config && exam.config.grade) ? String(exam.config.grade) : (examId.startsWith("10_") ? "10" : (examId.startsWith("11_") ? "11" : "12"));
+    gradeTag.textContent = `Toán ${gradeVal}`;
+    gradeTag.className = `current-grade-tag grade-${gradeVal}`;
   }
   if (examName) {
     examName.textContent = exam.config.title;
@@ -1213,26 +1213,33 @@ function updateModeButtonsLabels() {
   const btnP2 = document.getElementById("modeBtnPart2") || document.querySelector('.quiz-mode-btn[data-mode="part2"]');
   const btnP3 = document.getElementById("modeBtnPart3") || document.querySelector('.quiz-mode-btn[data-mode="part3"]');
 
+  const p1Len = (exam.part1 || []).length;
+  const p2Len = (exam.part2 || []).length;
+  const p3Len = (exam.part3 || []).length;
+  const totalLen = p1Len + p2Len + p3Len;
+  const isEssayExam = (exam.part3 || []).some(q => q.type === "essay") || currentExamId.startsWith("10_") || currentExamId.startsWith("11_");
+  const timeLimit = (exam.config && exam.config.timeLimitMinutes) ? exam.config.timeLimitMinutes : 90;
+
   if (currentExamId === "12_KTTX3_VEC") {
     if (btnAll) btnAll.innerHTML = '<i class="fa-solid fa-file-lines"></i> Cả đề thi (8 câu - 15 phút)';
     if (btnP1) btnP1.innerHTML = '<i class="fa-solid fa-list-check"></i> Phần I: Trắc nghiệm (6 câu - 6.0đ)';
     if (btnP2) btnP2.innerHTML = '<i class="fa-solid fa-square-check"></i> Phần II: Đúng / Sai (2 câu - 4.0đ)';
     if (btnP3) btnP3.style.display = "none";
-  } else if (currentExamId.startsWith("11_")) {
-    if (btnAll) btnAll.innerHTML = '<i class="fa-solid fa-file-lines"></i> Cả đề thi (21 câu - 90 phút)';
-    if (btnP1) btnP1.innerHTML = '<i class="fa-solid fa-list-check"></i> Phần I: Trắc nghiệm (16 câu - 4.0đ)';
-    if (btnP2) btnP2.innerHTML = '<i class="fa-solid fa-square-check"></i> Phần II: Đúng / Sai (3 câu - 3.0đ)';
+  } else if (isEssayExam) {
+    if (btnAll) btnAll.innerHTML = `<i class="fa-solid fa-file-lines"></i> Cả đề thi (${totalLen} câu - ${timeLimit} phút)`;
+    if (btnP1) btnP1.innerHTML = `<i class="fa-solid fa-list-check"></i> Phần I: Trắc nghiệm (${p1Len} câu - 4.0đ)`;
+    if (btnP2) btnP2.innerHTML = `<i class="fa-solid fa-square-check"></i> Phần II: Đúng / Sai (${p2Len} câu - 3.0đ)`;
     if (btnP3) {
       btnP3.style.display = "";
-      btnP3.innerHTML = '<i class="fa-solid fa-pen-nib"></i> Phần III: Tự luận (2 câu - 3.0đ)';
+      btnP3.innerHTML = `<i class="fa-solid fa-pen-nib"></i> Phần III: Tự luận (${p3Len} câu - 3.0đ)`;
     }
   } else {
-    if (btnAll) btnAll.innerHTML = '<i class="fa-solid fa-file-lines"></i> Cả đề thi (22 câu - 90 phút)';
-    if (btnP1) btnP1.innerHTML = '<i class="fa-solid fa-list-check"></i> Phần I: Trắc nghiệm (12 câu - 3.0đ)';
-    if (btnP2) btnP2.innerHTML = '<i class="fa-solid fa-square-check"></i> Phần II: Đúng / Sai (4 câu - 4.0đ)';
+    if (btnAll) btnAll.innerHTML = `<i class="fa-solid fa-file-lines"></i> Cả đề thi (${totalLen} câu - ${timeLimit} phút)`;
+    if (btnP1) btnP1.innerHTML = `<i class="fa-solid fa-list-check"></i> Phần I: Trắc nghiệm (${p1Len} câu - 3.0đ)`;
+    if (btnP2) btnP2.innerHTML = `<i class="fa-solid fa-square-check"></i> Phần II: Đúng / Sai (${p2Len} câu - 4.0đ)`;
     if (btnP3) {
       btnP3.style.display = "";
-      btnP3.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Phần III: Trả lời ngắn (6 câu - 3.0đ)';
+      btnP3.innerHTML = `<i class="fa-solid fa-pen-to-square"></i> Phần III: Trả lời ngắn (${p3Len} câu - 3.0đ)`;
     }
   }
 }
@@ -1402,6 +1409,7 @@ function loadQuestionsForMode(mode) {
   const shuffledData = prepareShuffledQuestions(exam, mode);
   activeQuizQuestions = shuffledData.selected;
 
+  const isEssayMode = (exam.part3 || []).some(q => q.type === "essay") || currentExamId.startsWith("10_") || currentExamId.startsWith("11_");
   if (currentExamId === "12_KTTX3_VEC") {
     if (mode === "part1") {
       totalQuizSeconds = 10 * 60; // 10 phút
@@ -1418,18 +1426,18 @@ function loadQuestionsForMode(mode) {
     }
   } else if (mode === "part1") {
     totalQuizSeconds = 45 * 60; // 45 phút
-    const maxScoreP1 = currentExamId.startsWith("11_") ? "4.0 điểm" : "3.0 điểm";
+    const maxScoreP1 = isEssayMode ? "4.0 điểm" : "3.0 điểm";
     if (timeLabel) timeLabel.textContent = `45 phút (Phần I: ${activeQuizQuestions.length} câu trắc nghiệm - ${maxScoreP1} • ${currentShuffleCode})`;
     if (titleDisplay) titleDisplay.textContent = `Phần I: Câu Hỏi Trắc Nghiệm Nhiều Phương Án (${exam.config.title})`;
   } else if (mode === "part2") {
     totalQuizSeconds = 25 * 60; // 25 phút
-    const maxScoreP2 = currentExamId.startsWith("11_") ? "3.0 điểm" : "4.0 điểm";
+    const maxScoreP2 = isEssayMode ? "3.0 điểm" : "4.0 điểm";
     if (timeLabel) timeLabel.textContent = `25 phút (Phần II: ${activeQuizQuestions.length} câu Đúng / Sai - ${maxScoreP2} • ${currentShuffleCode})`;
     if (titleDisplay) titleDisplay.textContent = `Phần II: Câu Hỏi Trắc Nghiệm Đúng / Sai (${exam.config.title})`;
   } else if (mode === "part3") {
-    totalQuizSeconds = (currentExamId.startsWith("11_") ? 20 : 25) * 60;
-    const p3Type = currentExamId.startsWith("11_") ? "Tự luận" : "Trả lời ngắn";
-    if (timeLabel) timeLabel.textContent = `${currentExamId.startsWith("11_") ? "20" : "25"} phút (Phần III: ${activeQuizQuestions.length} câu ${p3Type} - 3.0 điểm • ${currentShuffleCode})`;
+    totalQuizSeconds = (isEssayMode ? 20 : 25) * 60;
+    const p3Type = isEssayMode ? "Tự luận" : "Trả lời ngắn";
+    if (timeLabel) timeLabel.textContent = `${isEssayMode ? "20" : "25"} phút (Phần III: ${activeQuizQuestions.length} câu ${p3Type} - 3.0 điểm • ${currentShuffleCode})`;
     if (titleDisplay) titleDisplay.textContent = `Phần III: Câu Hỏi ${p3Type} (${exam.config.title})`;
   } else {
     // Chế độ: Toàn bộ đề thi (Cả 3 phần)
@@ -1548,9 +1556,11 @@ function renderQuizQuestions() {
     // Render Banner phân tách từng phần khi chuyển phần
     if (currentQuizMode === "all" && qPart !== lastPart) {
       lastPart = qPart;
+      const isExam16_3 = currentExamId.startsWith("10_") || currentExamId.startsWith("11_") || activeQuizQuestions.some(item => item.part === "III" && item.type === "essay");
+      const p3ItemsCount = activeQuizQuestions.filter(item => item.part === "III").length;
       if (qPart === "I") {
-        const count = currentExamId.startsWith("11_") ? "từ câu 1 đến câu 16" : "từ câu 1 đến câu 12";
-        const score = currentExamId.startsWith("11_") ? "Tối đa 4,0 điểm" : "Tối đa 3,0 điểm";
+        const count = isExam16_3 ? "từ câu 1 đến câu 16" : "từ câu 1 đến câu 12";
+        const score = isExam16_3 ? "Tối đa 4,0 điểm" : "Tối đa 3,0 điểm";
         html += `
           <div class="quiz-part-banner">
             <h4>PHẦN I. CÂU TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN</h4>
@@ -1558,8 +1568,8 @@ function renderQuizQuestions() {
           </div>
         `;
       } else if (qPart === "II") {
-        const count = currentExamId.startsWith("11_") ? "từ câu 17 đến câu 19" : "từ câu 1 đến câu 4";
-        const score = currentExamId.startsWith("11_") ? "Tối đa 3,0 điểm" : "Tối đa 4,0 điểm";
+        const count = isExam16_3 ? "từ câu 17 đến câu 19" : "từ câu 1 đến câu 4";
+        const score = isExam16_3 ? "Tối đa 3,0 điểm" : "Tối đa 4,0 điểm";
         html += `
           <div class="quiz-part-banner" style="border-left-color: #38bdf8;">
             <h4>PHẦN II. CÂU TRẮC NGHIỆM ĐÚNG SAI</h4>
@@ -1567,11 +1577,12 @@ function renderQuizQuestions() {
           </div>
         `;
       } else if (qPart === "III") {
-        if (currentExamId.startsWith("11_")) {
+        if (isExam16_3) {
+          const essayRange = p3ItemsCount === 3 ? "từ câu 20 đến câu 22 (Mỗi câu 1,0 điểm - Tối đa 3,0 điểm)" : "câu 20 và 21 (Mỗi câu 1,5 điểm - Tối đa 3,0 điểm)";
           html += `
             <div class="quiz-part-banner" style="border-left-color: #10b981;">
               <h4>PHẦN III. CÂU TỰ LUẬN</h4>
-              <p>Thí sinh giải chi tiết câu 20 và 21 (Mỗi câu 1,5 điểm - Tối đa 3,0 điểm). Thí sinh có thể ghi nháp vào ô bên dưới, đối chiếu lời giải và barem từng bước của Thầy Sáng sau khi nộp bài.</p>
+              <p>Thí sinh giải chi tiết ${essayRange}. Thí sinh có thể ghi nháp vào ô bên dưới, đối chiếu lời giải và barem từng bước của Thầy Sáng sau khi nộp bài.</p>
             </div>
           `;
         } else {
@@ -2124,7 +2135,7 @@ function submitQuiz(isAuto = false) {
   let wrongCountTotal = 0;
   const diagnosticMistakes = [];
 
-  const isExam11 = currentExamId.startsWith("11_");
+  const isExam11 = currentExamId.startsWith("10_") || currentExamId.startsWith("11_");
   const isExamKTTX3 = (currentExamId === "12_KTTX3_VEC");
 
   activeQuizQuestions.forEach((q, index) => {

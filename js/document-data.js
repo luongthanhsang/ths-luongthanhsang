@@ -845,6 +845,30 @@ const DOCUMENTS_DATA = [
  */
 const NOTIFICATIONS_DATA = [
   {
+    id: "notif-ck1-tk1-20261213",
+    day: "13",
+    month: "Tháng 12",
+    dateStr: "13/12/2026",
+    isNew: true,
+    isRedAlert: true,
+    isPinned: true,
+    title: "Cập nhật Bộ 3 Đề Ôn Tập Cuối Kì I (Mã đề TK1) Khối 10, 11, 12 vào Phòng Thi Trắc Nghiệm Online",
+    excerpt: "Thầy Sáng vừa phát hành đầy đủ 03 Đề Ôn Tập Cuối Kì I (Mã đề TK1 - Năm học 2026–2027) cho cả 3 khối Toán 10, Toán 11 và Toán 12 trong mục Trắc nghiệm Online. Đề thi chuẩn cấu trúc Bộ GD&ĐT (tự động hoán vị câu hỏi và phương án, đồng hồ 90 phút, đồ họa SVG sắc nét, chấm Tự luận & Trả lời ngắn tự động kèm lời giải chi tiết 100%).",
+    footerMeta: "Đăng bởi: ThS. Lương Thanh Sáng • Cập nhật ngày 13/12/2026 • Trắc nghiệm Online",
+    linkUrl: "trac-nghiem.html",
+    linkLabel: "Vào Phòng Thi Trắc Nghiệm Online",
+    linkIcon: "fa-laptop-code",
+    secondaryLinkUrl: "trac-nghiem.html?exam=12_CK1_TK1",
+    secondaryLinkLabel: "Thi Thử Toán 12 TK1 Ngay",
+    linkColor: "red",
+    tags: [
+      { text: "Đề thi mới", tone: "red", icon: "fa-fire" },
+      { text: "Trắc nghiệm Online", tone: "amber", icon: "fa-laptop-code" },
+      { text: "Khối 10 • 11 • 12 (TK1)", tone: "blue" }
+    ],
+    docIds: []
+  },
+  {
     id: "notif-hsg-cd15-20261211",
     day: "11",
     month: "Tháng 12",
