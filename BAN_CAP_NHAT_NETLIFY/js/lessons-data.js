@@ -3399,6 +3399,7 @@ if (typeof window !== "undefined") {
   if (window.LESSON_12_C2_B7_DATA) autoInjectLesson(window.LESSON_12_C2_B7_DATA);
   if (window.LESSON_12_C2_B8_DATA) autoInjectLesson(window.LESSON_12_C2_B8_DATA);
   if (window.LESSON_12_C3_B9_DATA) autoInjectLesson(window.LESSON_12_C3_B9_DATA);
+  if (window.LESSON_12_C3_B10_DATA) autoInjectLesson(window.LESSON_12_C3_B10_DATA);
 }
 
 
