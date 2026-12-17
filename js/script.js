@@ -6001,7 +6001,12 @@ function initDigitalLessons() {
     s = s.replace(/\\gamma/g, " gam ma ");
     s = s.replace(/\\varphi/g, " phi ");
     s = s.replace(/\\sqrt\{([^}]+)\}/g, " căn bậc hai của $1 ");
-    s = s.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, " $1 phần $2 ");
+    s = s.replace(/\\d?frac\{([^}]+)\}\{([^}]+)\}/g, " $1 phần $2 ");
+    s = s.replace(/\\Delta_?Q/g, " đen ta Q ");
+    s = s.replace(/\\Delta/g, " đen ta ");
+    s = s.replace(/\\bar\{([a-zA-Z])\}/g, " $1 ngang ");
+    s = s.replace(/\\sigma/g, " xích ma ");
+    s = s.replace(/\\hat\{s\}/g, " s mũ ");
     s = s.replace(/\^2/g, " bình phương ");
     s = s.replace(/\^3/g, " lập phương ");
     s = s.replace(/\^\\circ/g, " độ ");
@@ -6510,6 +6515,8 @@ function initDigitalLessons() {
     if (audioUrl) {
       try {
         const audioSrc = (window.AUDIO_CACHE && window.AUDIO_CACHE[audioUrl]) ||
+                         (window.B12_10_AUDIO_CACHE && window.B12_10_AUDIO_CACHE[audioUrl]) ||
+                         (window.B12_9_AUDIO_CACHE && window.B12_9_AUDIO_CACHE[audioUrl]) ||
                          (window.B12_1_AUDIO_CACHE && window.B12_1_AUDIO_CACHE[audioUrl]) ||
                          (window.B11_7_AUDIO_CACHE && window.B11_7_AUDIO_CACHE[audioUrl]) ||
                          (window.B11_6_AUDIO_CACHE && window.B11_6_AUDIO_CACHE[audioUrl]) ||
