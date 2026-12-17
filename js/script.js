@@ -4652,6 +4652,15 @@ function initDigitalLessons() {
     "assets/audio/b12_1_sec2a.mp3": 56.5,
     "assets/audio/b12_1_sec2b.mp3": 55.9,
     "assets/audio/b12_1_wrapup.mp3": 45.17,
+    "assets/audio/b12_9_welcome.mp3": 39.41,
+    "assets/audio/b12_9_goals.mp3": 44.78,
+    "assets/audio/b12_9_hook.mp3": 47.4,
+    "assets/audio/b12_9_sec1a.mp3": 48.84,
+    "assets/audio/b12_9_sec1b.mp3": 42.14,
+    "assets/audio/b12_9_sec2a.mp3": 60.65,
+    "assets/audio/b12_9_sec2b.mp3": 39.29,
+    "assets/audio/b12_9_sec2c.mp3": 57.53,
+    "assets/audio/b12_9_wrapup.mp3": 72.36,
       "assets/audio/b10_8_goals.mp3": 19.6,
       "assets/audio/b10_8_hook.mp3": 42.5,
       "assets/audio/b10_8_sec1.mp3": 26.9,
@@ -6078,6 +6087,15 @@ function initDigitalLessons() {
     "assets/audio/b12_1_sec2a.mp3": 56.5,
     "assets/audio/b12_1_sec2b.mp3": 55.9,
     "assets/audio/b12_1_wrapup.mp3": 45.17,
+    "assets/audio/b12_9_welcome.mp3": 39.41,
+    "assets/audio/b12_9_goals.mp3": 44.78,
+    "assets/audio/b12_9_hook.mp3": 47.4,
+    "assets/audio/b12_9_sec1a.mp3": 48.84,
+    "assets/audio/b12_9_sec1b.mp3": 42.14,
+    "assets/audio/b12_9_sec2a.mp3": 60.65,
+    "assets/audio/b12_9_sec2b.mp3": 39.29,
+    "assets/audio/b12_9_sec2c.mp3": 57.53,
+    "assets/audio/b12_9_wrapup.mp3": 72.36,
     "assets/audio/b10_8_goals.mp3": 19.6,
     "assets/audio/b10_8_hook.mp3": 42.5,
     "assets/audio/b10_8_sec1.mp3": 26.9,
@@ -6999,7 +7017,8 @@ function initDigitalLessons() {
           window.LESSON_12_C2_B6_DATA,
           window.LESSON_12_C2_B7_DATA,
           window.LESSON_12_C2_B8_DATA,
-          window.LESSON_12_C3_B9_DATA
+          window.LESSON_12_C3_B9_DATA,
+          window.LESSON_12_C3_B10_DATA
         ].filter(Boolean);
 
         for (let i = 0; i < allLessons.length; i++) {

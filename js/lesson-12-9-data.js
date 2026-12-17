@@ -868,10 +868,11 @@ window.LESSON_12_C3_B9_DATA = {
   // -------------------------------------------------------------------------------------
   realworldWrapup: {
     title: "Chốt kiến thức & Giải mã Tình huống mở đầu: Tháng 6 nào ở Hà Nội nắng nóng thất thường hơn?",
-    summary: "Giải trọn vẹn bài toán nhiệt độ Hà Nội tháng 6/2021 và 6/2022 bằng cả R và ΔQ: phát hiện nghịch lý giữa khoảng biến thiên và khoảng tứ phân vị.",
+    recap: "Giải trọn vẹn bài toán nhiệt độ Hà Nội tháng 6/2021 và 6/2022 bằng cả R và ΔQ: phát hiện nghịch lý giữa khoảng biến thiên và khoảng tứ phân vị.",
     audioScript: "Bây giờ chúng ta cùng giải trọn vẹn bài toán Vận dụng ở Tình huống mở đầu về nhiệt độ cao nhất trong ngày tại Hà Nội vào tháng Sáu năm 2021 và năm 2022. Xét Khoảng biến thiên: Ở tháng Sáu năm 2021, nhóm đầu tiên có tần số là 0 nên ta phải bỏ qua, nhóm thực sự có dữ liệu là từ 30 đến 32 độ, vậy khoảng biến thiên R năm 2021 bằng 40 trừ 30 bằng 10 độ C. Còn tháng Sáu năm 2022, cả hai đầu mút đều có dữ liệu, nên R năm 2022 bằng 40 trừ 28 bằng 12 độ C. Nếu chỉ nhìn vào R, ta tưởng tháng Sáu năm 2022 biến động nhiều hơn. Nhưng khi tính tiếp Khoảng tứ phân vị delta Q: năm 2021 có delta Q bằng 119 phần 24, xấp xỉ 4 phẩy 96 độ C; trong khi năm 2022 có delta Q bằng 27 phần 8, tức là 3 phẩy 375 độ C! Như vậy, một kết luận rất thú vị được rút ra: xét tổng thể hai đầu mút biên thì năm 2022 có biên độ lớn hơn, nhưng xét phần nửa giữa gồm năm mươi phần trăm số ngày điển hình thì tháng Sáu năm 2021 lại phân tán hơn hẳn so với năm 2022!",
     audioUrl: "assets/audio/b12_9_wrapup.mp3",
-    illustrationSvg: `
+    buttonLabel: "Nghe thầy Sáng chốt kiến thức",
+    contentHtml: `
       <div class="tikz-svg-wrap" style="text-align: center; margin: 14px 0;">
         <svg viewBox="0 0 680 215" style="max-width: 660px; width: 100%; height: auto; display: block; margin: 0 auto; background: #ffffff; border-radius: 12px; border: 1.5px solid #cbd5e1; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);">
           <rect x="0" y="0" width="680" height="32" rx="10" fill="#ecfeff"/>
@@ -905,7 +906,7 @@ window.LESSON_12_C3_B9_DATA = {
         </svg>
       </div>
     `,
-    solutionHtml: `
+    solution: `
       <div class="wrapup-box" style="text-align: justify;">
         <p><strong style="color: #0e7490;">Giải trọn vẹn bài toán Vận dụng (SGK tr. 78):</strong></p>
         <div class="stat-table-wrapper" style="overflow-x:auto; margin:10px 0;">
@@ -923,13 +924,13 @@ window.LESSON_12_C3_B9_DATA = {
               <td style="border:1px solid #cbd5e1; padding:7px; font-weight:700; color:#b45309;">$R_{2022} > R_{2021}$</td>
             </tr>
             <tr>
-              <td style="border:1px solid #cbd5e1; padding:7px; font-weight:700;">$Q_1$ ($\dfrac{n}{4} = 7{,}5$)</td>
+              <td style="border:1px solid #cbd5e1; padding:7px; font-weight:700;">$Q_1$ ($\\dfrac{n}{4} = 7{,}5$)</td>
               <td style="border:1px solid #cbd5e1; padding:7px;">$32 + \\dfrac{7{,}5 - 2}{8} \\cdot 2 = 33{,}375$</td>
               <td style="border:1px solid #cbd5e1; padding:7px;">$32 + \\dfrac{7{,}5 - 5}{4} \\cdot 2 = 33{,}25$</td>
               <td style="border:1px solid #cbd5e1; padding:7px;">Tương đương nhau</td>
             </tr>
             <tr>
-              <td style="border:1px solid #cbd5e1; padding:7px; font-weight:700;">$Q_3$ ($\dfrac{3n}{4} = 22{,}5$)</td>
+              <td style="border:1px solid #cbd5e1; padding:7px; font-weight:700;">$Q_3$ ($\\dfrac{3n}{4} = 22{,}5$)</td>
               <td style="border:1px solid #cbd5e1; padding:7px;">$38 + \\dfrac{22{,}5 - 21}{9} \\cdot 2 = \\dfrac{115}{3} \\approx 38{,}33$</td>
               <td style="border:1px solid #cbd5e1; padding:7px;">$36 + \\dfrac{22{,}5 - 20}{8} \\cdot 2 = 36{,}625$</td>
               <td style="border:1px solid #cbd5e1; padding:7px;">$Q_{3,2021} > Q_{3,2022}$</td>
