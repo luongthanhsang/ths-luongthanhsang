@@ -6998,7 +6998,8 @@ function initDigitalLessons() {
           window.LESSON_12_C1_B1_DATA,
           window.LESSON_12_C2_B6_DATA,
           window.LESSON_12_C2_B7_DATA,
-          window.LESSON_12_C2_B8_DATA
+          window.LESSON_12_C2_B8_DATA,
+          window.LESSON_12_C3_B9_DATA
         ].filter(Boolean);
 
         for (let i = 0; i < allLessons.length; i++) {
